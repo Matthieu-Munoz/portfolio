@@ -1,0 +1,23 @@
+# Production stack, run on the VPS from /opt/portfolio:
+#   docker compose -f compose.prod.yml --env-file .env.production up -d --build
+# Web listens on 127.0.0.1 only; the Cloudflare Tunnel routes matthieu-mnz.fr to it (see deploy/README.md).
+name: portfolio
+
+services:
+  web:
+    build:
+      context: .
+      target: web
+      args:
+        APP_VERSION: ${APP_VERSION:-dev}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://matthieu-mnz.fr}
+        NEXT_PUBLIC_FULLPAGE_LICENSE_KEY: ${NEXT_PUBLIC_FULLPAGE_LICENSE_KEY:-}
+        NEXT_PUBLIC_MAPBOX_STYLE_ID: ${NEXT_PUBLIC_MAPBOX_STYLE_ID:-matthieumunoz/cl4ji3z2f001814mqlqqu6ndt}
+        NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN: ${NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN:-}
+        NEXT_PUBLIC_EMAILJS_PUBLIC_KEY: ${NEXT_PUBLIC_EMAILJS_PUBLIC_KEY:-}
+        NEXT_PUBLIC_EMAILJS_SERVICE_ID: ${NEXT_PUBLIC_EMAILJS_SERVICE_ID:-}
+        NEXT_PUBLIC_EMAILJS_TEMPLATE_ID: ${NEXT_PUBLIC_EMAILJS_TEMPLATE_ID:-}
+    image: portfolio-web:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3600}:3000"

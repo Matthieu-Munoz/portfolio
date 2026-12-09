@@ -2,7 +2,7 @@
 @use "./color-themes";
 @use "./utils";
 @use "./responsive-breakpoints" as media;
-@import "./_reset.css";
+@use "./reset";
 
 :root {
   --cooltipz-bg-color: hsl(165, 19%, 35%);
@@ -20,8 +20,8 @@
   border: none;
   text-decoration: none;
 }
-.fp-watermark{
-  display: none!important;
+.fp-watermark {
+  display: none !important;
 }
 body {
   margin: 0;
