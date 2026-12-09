@@ -44,25 +44,14 @@ Populate `/opt/portfolio/.env.production` with `WEB_PORT=3600` and the `NEXT_PUB
 
 ## 3. Public hostname (Cloudflare Tunnel `vps-main`)
 
-The VPS runs `cloudflared` locally using `/etc/cloudflared/config.yml` (`tunnel: vps-main`, ID `056fa8f2-c8ed-468e-bd7a-190f77724858`).
+The VPS publishes its apps through the remotely-managed Cloudflare Tunnel `vps-main` (`056fa8f2-c8ed-468e-bd7a-190f77724858`); ports 80/443 and CloudPanel are not in the path, and Cloudflare terminates HTTPS.
 
-1. Ensure `/etc/cloudflared/config.yml` includes ingress entries above the catch-all `http_status:404`:
+1. In Cloudflare DNS for `matthieu-mnz.fr`, delete the legacy Vercel `@` record (`www.matthieu-mnz.fr` CNAME to the tunnel is already created).
+2. In **Cloudflare Dashboard → Networking → Tunnels → `vps-main` → Public Hostname → Add a public hostname**:
+   - **Domain:** `matthieu-mnz.fr` → **Service:** `HTTP` `127.0.0.1:3600`
+   - **Subdomain:** `www`, **Domain:** `matthieu-mnz.fr` → **Service:** `HTTP` `127.0.0.1:3600`
 
-```yaml
-- hostname: matthieu-mnz.fr
-  service: http://127.0.0.1:3600
-- hostname: www.matthieu-mnz.fr
-  service: http://127.0.0.1:3600
-```
-
-Then reload `cloudflared`:
-
-```bash
-sudo systemctl restart cloudflared
-```
-
-2. In Cloudflare DNS for `matthieu-mnz.fr`:
-   - Point `@` (`matthieu-mnz.fr`) and `www` (`www.matthieu-mnz.fr`) proxied `CNAME` records to `056fa8f2-c8ed-468e-bd7a-190f77724858.cfargotunnel.com` (replacing the legacy Vercel DNS records).
+Cloudflare automatically pushes the new tunnel configuration to `cloudflared` on the VPS and creates the `@` DNS record.
 
 ## 4. Deploy
 
