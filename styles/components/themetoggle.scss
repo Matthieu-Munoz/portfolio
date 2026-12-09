@@ -9,7 +9,8 @@
   border-radius: 1em;
   display: flex;
   align-items: center;
-  box-shadow: inset 2px 2px 4px 0px rgb(0 0 0 / 60%),
+  box-shadow:
+    inset 2px 2px 4px 0px rgb(0 0 0 / 60%),
     rgba(0, 0, 0, 0.327) 0px 1px 4px;
   @include color-themes.themed() {
     background-color: color-themes.ask("accent-color");

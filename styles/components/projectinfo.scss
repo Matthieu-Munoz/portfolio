@@ -67,7 +67,6 @@
           display: flex;
           flex-wrap: wrap;
           &__skill {
-            width: -moz-fit-content;
             width: fit-content;
             color: vars.$deep-green;
             background-color: vars.$pale-green;
