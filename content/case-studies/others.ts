@@ -144,8 +144,8 @@ export const aphantasiaClub: CaseStudy = {
 export const pocket: CaseStudy = {
   slug: "pocket",
   lead: {
-    fr: "**Une appli de budget pour une seule personne, sur le web et sur Android.** Je l’ai écrite pour remplacer mes tableaux Notion, qui ne me disaient jamais combien il me restait vraiment, et pour apprendre le développement Android.",
-    en: "**A budgeting app for one person, on the web and on Android.** I wrote it to replace my Notion tables, which never told me how much I really had left, and to learn Android development.",
+    fr: "**Une appli de budget pour une seule personne, sur le web et sur Android.** Je l’ai conçue pour remplacer mes tableaux Notion, qui ne me disaient jamais combien il me restait vraiment, et pour apprendre le développement Android. Des agents de code en ont écrit la plus grande partie, à partir de ma spécification.",
+    en: "**A budgeting app for one person, on the web and on Android.** I designed it to replace my Notion tables, which never told me how much I really had left, and to learn Android development. Coding agents wrote most of the code, working from my spec.",
   },
   facts: [
     role("Projet personnel", "Personal project"),
@@ -237,6 +237,17 @@ export const pocket: CaseStudy = {
         en: "Source: the Pocket spec",
       },
     },
+    text(
+      { fr: "Qui a écrit quoi", en: "Who wrote what" },
+      [
+        "J’ai écrit la spécification, choisi l’architecture et posé les tests. Les agents ont écrit la plus grande partie du code, et je contrôle le résultat avant chaque mise en production. L’historique public du dépôt le montre : la plupart des commits sont cosignés par Claude.",
+        "C’est ce qui explique le rythme : le premier commit date du 7 décembre 2026, et je me sers déjà de Pocket tous les jours.",
+      ],
+      [
+        "I wrote the spec, chose the architecture and set the tests. The agents wrote most of the code, and I check the result before each release. The repository’s public history shows it: most commits are co-authored by Claude.",
+        "That explains the pace: the first commit dates from 7 December 2026, and I already use Pocket every day.",
+      ],
+    ),
     text(
       { fr: "Web et Android", en: "Web and Android" },
       [

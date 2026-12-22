@@ -191,7 +191,17 @@
     font-size: 24pt;
     line-height: 1.15;
   }
-  .row {
+  /* Positioned boxes are painted last: in a PDF's text the name would come
+   * after the whole page, and its i after the name. */
+  .line,
+  .i {
+    position: static;
+  }
+  .line {
+    container-type: normal;
+  }
+  .row,
+  .i {
     display: inline;
   }
   .letter {

@@ -82,13 +82,16 @@ export function Title({
       <Tag className={styles.title} aria-label={title}>
         {lines.map((l, i) => {
           const at = i === dottedLine ? l.indexOf("i") : -1;
+          // In the same string as the letters: Chrome leaves a space that
+          // stands alone out of a PDF, and the two names would run together.
+          const end = i < lines.length - 1 ? " " : "";
           return (
             <span
               key={l}
               className={clsx(styles.row, HANGS.test(l) && styles.hanging)}
             >
               {at < 0 ? (
-                l
+                `${l}${end}`
               ) : (
                 <>
                   {l.slice(0, at)}
@@ -96,11 +99,10 @@ export function Title({
                     <span className={styles.letter}>i</span>
                     {mark}
                   </span>
-                  {l.slice(at + 1)}
+                  {`${l.slice(at + 1)}${end}`}
                 </>
               )}
               {!dotted && i === lines.length - 1 ? mark : null}
-              {i < lines.length - 1 ? " " : null}
             </span>
           );
         })}

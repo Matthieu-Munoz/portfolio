@@ -16,6 +16,7 @@ describe("caseSections", () => {
       "list",
       "figure",
       "words",
+      "words",
     ]);
     const list = caseSections(
       caseStudies.find((c) => c.slug === "pocket")?.blocks ?? [],

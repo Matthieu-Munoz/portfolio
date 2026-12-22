@@ -37,7 +37,12 @@ export function cvFingerprint(): string {
   const { name, url, email, links } = site;
   const h = createHash("sha256");
   h.update(JSON.stringify({ cv, name, url, email, links }));
-  for (const f of ["tuiles/patterns/Cv.tsx", "tuiles/patterns/Cv.module.css"])
+  for (const f of [
+    "tuiles/patterns/Cv.tsx",
+    "tuiles/patterns/Cv.module.css",
+    "tuiles/components/Title.tsx",
+    "tuiles/components/Title.module.css",
+  ])
     h.update(readFileSync(f));
   return h.digest("hex");
 }
