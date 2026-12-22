@@ -49,11 +49,11 @@ export const icarsoftFrance: CaseStudy = {
       body: {
         fr: [
           "ALP Distribution vend des valises de diagnostic automobile à des particuliers et à des garages. Sa boutique tournait sur WiziShop, une plateforme fermée : dès qu’un besoin sortait du cadre, il fallait le contourner à la main.",
-          "J’ai proposé Shopify Plus, qui permet d’ajouter ses propres applications jusque dans l’étape de paiement. La direction a validé, et j’ai construit le nouveau thème avec notre designer. La bascule s’est faite en juillet 2026, sans accroc, avec des redirections et des données structurées pour préserver le référencement.",
+          "J’ai proposé Shopify Plus, qui permet d’ajouter ses propres applications jusque dans l’étape de paiement. La direction a validé, et j’ai construit le nouveau thème avec notre designer. La bascule s’est faite en juillet 2026, avec des redirections et des données structurées pour préserver le référencement.",
         ],
         en: [
           "ALP Distribution sells car diagnostic tools to individuals and to garages. Its store ran on WiziShop, a closed platform: as soon as a need was out of the ordinary, it had to be worked around by hand.",
-          "I suggested Shopify Plus, which lets you add your own apps right into the checkout. Management agreed, and I built the new theme with our designer. The switch happened in July 2026, without a hitch, with redirects and structured data to protect search rankings.",
+          "I suggested Shopify Plus, which lets you add your own apps right into the checkout. Management agreed, and I built the new theme with our designer. The switch happened in July 2026, with redirects and structured data to protect search rankings.",
         ],
       },
     },
@@ -80,17 +80,38 @@ export const icarsoftFrance: CaseStudy = {
       items: {
         fr: [
           "La compatibilité. « Est-ce que cette valise marche sur ma voiture ? » : c’est la question de chaque acheteur. Un programme collecte les données du fabricant, on les relit et on les traduit dans un back-office, puis un questionnaire guidé donne la réponse dans la boutique.",
-          "La livraison, l’application la plus difficile. Au moment de payer, le client voit les dates de Chronopost et une explication sous chaque mode. Chaque transporteur a ses règles, et les étiquettes et le suivi restent dans d’autres outils : il faut s’insérer entre eux sans rien perturber.",
+          "La livraison. Au moment de payer, le client voit les dates de Chronopost et une explication sous chaque mode. Chaque transporteur a ses règles, et les étiquettes et le suivi restent dans d’autres outils : l’application s’insère entre eux sans les perturber.",
           "La vente aux professionnels. La TVA entre pays européens, la vérification des numéros de TVA et de SIRET auprès des registres officiels, et des factures électroniques au format Factur-X.",
           "Les promotions et les packs. Des remises par paliers et des lots de produits, calculés directement dans le panier avec Shopify Functions.",
           "Les avis clients, et des rapports véhicules remis en PDF.",
         ],
         en: [
           "Compatibility. “Will this tool work on my car?” is every buyer’s question. A program collects the manufacturer’s data, it gets reviewed and translated in a back office, then a guided questionnaire gives the answer in the store.",
-          "Delivery, the hardest app. At checkout, customers see Chronopost’s dates and an explanation under each method. Every carrier has its own rules, and labels and tracking stay in other tools: the app has to fit in between without disrupting any of them.",
+          "Delivery. At checkout, customers see Chronopost’s dates and an explanation under each method. Every carrier has its own rules, and labels and tracking stay in other tools: the app fits in between without disrupting them.",
           "Selling to businesses. VAT between European countries, checks on VAT and SIRET (French company) numbers against the official registers, and electronic invoices in the Factur-X format.",
           "Promotions and bundles. Tiered discounts and product bundles, calculated right in the cart with Shopify Functions.",
           "Customer reviews, and vehicle reports delivered as PDFs.",
+        ],
+      },
+    },
+    {
+      type: "text",
+      title: {
+        fr: "Les décisions **qui comptent**",
+        en: "The decisions **that matter**",
+      },
+      body: {
+        fr: [
+          "Rien ne doit bloquer le paiement. Si l’application de livraison ne peut pas calculer une date, elle n’affiche rien, et la commande suit son cours. Mieux vaut une date absente qu’une date fausse.",
+          "Ces dates sont calculées dans la page de paiement, à partir de réglages enregistrés dans Shopify. Il faut composer avec les limites que Shopify y impose, mais l’affichage ne dépend pas de mon serveur.",
+          "La boutique ne questionne pas le fabricant en direct sur la compatibilité : elle lit notre propre base. Une nouveauté y arrive un peu plus tard, mais elle a pu être relue et traduite.",
+          "Quand j’ai remplacé la collecte de ces données, en novembre 2026, j’ai comparé les nouvelles réponses aux anciennes, basculé une seule marque pour commencer, puis les autres par lots.",
+        ],
+        en: [
+          "Nothing may block the payment. If the delivery app can’t work out a date, it shows nothing, and the order goes ahead. A missing date is better than a wrong one.",
+          "Those dates are worked out in the checkout page itself, from settings stored in Shopify. That means living with the limits Shopify sets there, but showing them doesn’t depend on my server.",
+          "The store doesn’t ask the manufacturer about compatibility live: it reads our own database. New data arrives there a little later, but it can be reviewed and translated first.",
+          "When I replaced the way this data is collected, in November 2026, I compared the new answers with the old ones, switched a single car make to begin with, then the others in batches.",
         ],
       },
     },

@@ -33,8 +33,8 @@ export const site = {
     },
     /** What he does, on the share images of the home page and the CV. */
     share: {
-      fr: "Shopify Plus, et les applications qu’une boutique n’a pas d’origine.",
-      en: "Shopify Plus, and the apps a store doesn’t come with.",
+      fr: "Des boutiques Shopify Plus, et les applications privées dont elles ont besoin.",
+      en: "Shopify Plus stores, and the private apps they need.",
     },
   } satisfies Record<string, L>,
 
@@ -47,12 +47,12 @@ export const site = {
 
   hero: {
     lead: {
-      fr: "**Lead développeur à Dijon : Shopify Plus, et les applications qu’une boutique n’a pas d’origine.** Seul développeur de l’équipe, j’ai fait passer la boutique iCarsoft France de WiziShop à Shopify Plus en juillet 2026, et j’ai écrit ses applications : dates de livraison, compatibilité véhicules, TVA européenne, factures Factur-X.",
-      en: "**Lead developer in Dijon, France: Shopify Plus, and the apps a store doesn’t come with.** As the team’s only developer, I moved the iCarsoft France store from WiziShop to Shopify Plus in July 2026, and wrote its apps: delivery dates, vehicle compatibility, EU VAT, Factur-X invoices.",
+      fr: "**Lead développeur à Dijon. Je construis des boutiques Shopify Plus et les applications privées dont elles ont besoin.** En juillet 2026, j’ai fait passer iCarsoft France de WiziShop à Shopify Plus, et j’ai construit ses applications : dates de livraison, compatibilité véhicules, TVA européenne, factures Factur\u2011X.",
+      en: "**Lead developer in Dijon, France. I build Shopify Plus stores and the private apps they need.** In July 2026, I moved iCarsoft France from WiziShop to Shopify Plus, and built its apps: delivery dates, vehicle compatibility, EU VAT, Factur\u2011X invoices.",
     },
     status: {
-      fr: "Ouvert aux missions en freelance à distance, le soir et le week-end : boutique Shopify, application web, outil interne ou site existant à reprendre. Je travaille aussi chez ALP Distribution.",
-      en: "Open to remote freelance projects, on evenings and weekends: a Shopify store, a web app, an internal tool or an existing site to take over. I also work at ALP Distribution.",
+      fr: "**Disponible en freelance, à distance, le soir et le week-end :** migration vers Shopify, application privée, outil interne ou site existant à reprendre. Je travaille aussi chez ALP Distribution.",
+      en: "**Available for remote freelance work, on evenings and weekends:** a move to Shopify, a private app, an internal tool or an existing site to take over. I also work at ALP Distribution.",
     },
     primary: { fr: "Voir les projets", en: "See the projects" },
     secondary: { fr: "M’écrire", en: "Get in touch" },
@@ -198,12 +198,6 @@ export const site = {
     },
     nav: { fr: "Liens de pied de page", en: "Footer links" },
     legal: { fr: "Mentions légales", en: "Legal notice" },
-    roofTitle: { fr: "Votre toit", en: "Your roof" },
-    roofLabel: {
-      fr: "Ici, chaque projet a un toit dessiné à partir de son nom. Tapez votre nom pour voir le vôtre.",
-      en: "Here, every project has a roof drawn from its name. Type your name to see yours.",
-    },
-    roofSeed: { fr: "Dijon", en: "Dijon" },
   } satisfies Record<string, L>,
 
   /** Seed of the 404 roof. */

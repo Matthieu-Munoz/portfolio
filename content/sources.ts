@@ -79,7 +79,7 @@ export const sources: readonly Source[] = [
     title: "Carrier hub (Hub Transporteurs), private Shopify app",
     path: "Shopify/Apps/carrier-hub",
     trust:
-      "What it does at checkout: Chronopost delivery dates and the text under each shipping method. Lives outside SOURCES_ROOT, so pnpm sources skips it.",
+      "What it does at checkout: Chronopost delivery dates and the text under each shipping method. How it fails: docs/02-architecture.md (« Fail open »), computeSchedule returns null and the block renders nothing; dates are computed in the checkout from shop metafields, not on the app server. Lives outside SOURCES_ROOT, so pnpm sources skips it.",
   },
   {
     id: "icarsoft-apps",
@@ -96,7 +96,7 @@ export const sources: readonly Source[] = [
     path: "iCarsoft-Diagnostics-Compatibility-Database",
     url: "https://compatibilite.icarsoft-france.fr",
     trust:
-      "How it works: a collector reads the manufacturer's coverage data, a back office to review and translate it, a public API, and a wizard embedded in the store. Not the data itself. Lives outside SOURCES_ROOT, so pnpm sources skips it.",
+      "How it works: a collector reads the manufacturer's coverage data, a back office to review and translate it, a public API, and a wizard embedded in the store. The switch to the new collector: compared with the old data, one make on 24 November 2026, then the others in batches, done on 2 December (docs/plans/2026-11-20-coverage-collector.md). Not the data itself. Lives outside SOURCES_ROOT, so pnpm sources skips it.",
   },
   {
     id: "bio-spec",
@@ -191,7 +191,7 @@ export const sources: readonly Source[] = [
     title: "Le Dé Masqué, membership app",
     path: "DeMasque/adhesions",
     trust:
-      "Why it exists (docs/specification.md §1.2: paper booklets nobody could search), the numbered decisions. Never member data.",
+      "Why it exists (docs/specification.md §1.2: paper booklets nobody could search), the numbered decisions, the duplicate check at the counter. The screenshot comes from its own fictional dataset (scripts/essai.mjs). Never member data.",
   },
   {
     id: "de-masque-trombinoscope",

@@ -2,6 +2,12 @@
 .skyline {
   view-timeline: --roofs block;
 }
+/* The row does not fit a phone, and the entries already say it all. */
+@media (width < 56rem) {
+  .skyline {
+    display: none;
+  }
+}
 
 /* Room around the row, so focus rings are not cut by the scroller. */
 .scroller {

@@ -34,10 +34,10 @@
     "width": 1600,
     "height": 1000
   },
-  "le-de-masque-accueil": {
-    "url": "https://de-masque.net",
+  "le-de-masque-adhesions": {
+    "from": "Membership app, fictional dataset (docs/sources/handoff/le-de-masque)",
     "device": "desktop",
-    "capturedAt": "2026-12-21",
+    "capturedAt": "2026-12-22",
     "width": 1600,
     "height": 1000
   },

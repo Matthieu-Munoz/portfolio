@@ -59,11 +59,14 @@ export const captures: readonly Capture[] = [
     settle: 1500,
   },
   {
-    id: "le-de-masque-accueil",
-    url: "https://de-masque.net",
+    id: "le-de-masque-adhesions",
     device: "desktop",
     shows:
-      "The café's public site. The tools on the case study are internal, the caption says so.",
+      "The membership app at the counter: the queue, and a request whose duplicates are flagged before payment. Fictional people.",
+    handoff: {
+      from: "docs/sources/handoff/le-de-masque",
+      how: "The app run from its main branch on its own fictional dataset, in a throwaway database, then shoot.mjs. Steps in manifest.json.",
+    },
   },
   {
     id: "ecm-france-accueil",

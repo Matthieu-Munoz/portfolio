@@ -47,7 +47,6 @@ export {
 } from "./components/ProjectEntry";
 export { Rive } from "./components/Rive";
 export { Roof, type RoofProps } from "./components/Roof";
-export { SeedRoof } from "./components/SeedRoof";
 export { PhoneShot, type ShotProps, WideShot } from "./components/Shot";
 export { SiteFooter, type SiteFooterProps } from "./components/SiteFooter";
 export {

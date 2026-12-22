@@ -11,7 +11,7 @@ import { ProjectEntry } from "../components/ProjectEntry";
 import { Skyline } from "../components/Skyline";
 import styles from "./patterns.module.css";
 
-/** Projets: every project as a roof on one line, then the same ones as cards, the first one wide. */
+/** Projets: every project as a card, the first one wide, then the same ones as roofs on one line. */
 export function ProjectsSection({
   locale,
   routes: r,
@@ -27,16 +27,6 @@ export function ProjectsSection({
       intro={pick(site.projects.intro, locale)}
       className={styles.projects}
     >
-      <Skyline
-        label={pick(site.projects.skyline, locale)}
-        houses={all.map((p) => ({
-          name: p.name,
-          years: pick(p.years, locale),
-          href: r.project(p.slug),
-          transitionName: `roof-${p.slug}`,
-          ...p.roof,
-        }))}
-      />
       <div className={styles.entries}>
         {all.map((p, i) => {
           const cover = coverOf(p.slug);
@@ -68,6 +58,16 @@ export function ProjectsSection({
           );
         })}
       </div>
+      <Skyline
+        label={pick(site.projects.skyline, locale)}
+        houses={all.map((p) => ({
+          name: p.name,
+          years: pick(p.years, locale),
+          href: r.project(p.slug),
+          transitionName: `roof-${p.slug}`,
+          ...p.roof,
+        }))}
+      />
     </Section>
   );
 }

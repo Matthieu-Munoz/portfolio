@@ -289,14 +289,14 @@ export const leDeMasque: CaseStudy = {
   ],
   blocks: [
     shot(
-      "le-de-masque-accueil",
+      "le-de-masque-adhesions",
       {
-        fr: "Page d’accueil de de-masque.net : le titre « Café ludique associatif dijonnais » en lettres noires épaisses, la mascotte masquée du Dé, un court texte d’accueil et deux photos de joueurs autour des tables du café.",
-        en: "Home page of de-masque.net: the title “Café ludique associatif dijonnais” in thick black letters, the Dé’s masked mascot, a short welcome text and two photos of players at the café’s tables.",
+        fr: "L’appli d’adhésion au comptoir : la file des demandes à gauche ; à droite, une demande de deux personnes, l’une qui ressemble à une fiche du registre, l’autre signalée « Déjà adhérent·e cette saison », puis le paiement de 20 € en espèces ou par carte.",
+        en: "The membership app at the counter: the queue of requests on the left; on the right, a request for two people, one who looks like an existing record, the other flagged “Déjà adhérent·e cette saison” (already a member this season), then the €20 payment in cash or by card.",
       },
       {
-        fr: "Le site public du café. Les outils présentés ici sont réservés aux bénévoles.",
-        en: "The café’s public site. The tools described here are for volunteers only.",
+        fr: "L’appli d’adhésion, en cours de développement, avec des personnes inventées. Elle signale les doublons, et l’équipe décide.",
+        en: "The membership app, still in development, with made-up people. It flags duplicates, and the team decides.",
       },
     ),
     text(

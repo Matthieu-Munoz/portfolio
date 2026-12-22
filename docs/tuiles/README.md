@@ -33,7 +33,7 @@ tuiles/
   components/             Title, Roof, Tile, Skyline, ProjectEntry, Weighted, Cote, Rive,
                           CareerDrawing, CareerList, Facts, Fiche, Figure, Shot,
                           Button, TextLink, Tag, Note, Mark, CopyButton,
-                          ContactBand, SiteHeader, SiteFooter, SeedRoof, LostRoof,
+                          ContactBand, SiteHeader, SiteFooter, LostRoof,
                           ThemeToggle, Layout (Container, Band, Section, Beside, SkipLink)
   patterns/               Document, SiteChrome, Hero, ProjectsSection, MethodSection,
                           JourneySection, AboutSection, CaseStudy (+ case-sections),

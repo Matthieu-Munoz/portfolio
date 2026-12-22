@@ -25,7 +25,7 @@ SiteHeader      mark + name · Projets Parcours Contact CV [English] ◆     (ph
   …page…
 </main>
 ContactBand     wine: « Écrire », address, copy, write      (not on the legal notice or the 404)
-SiteFooter      forge: Votre toit (home only) · GitHub, LinkedIn, Mentions légales · the name across the page
+SiteFooter      forge: GitHub, LinkedIn, Mentions légales · the name across the page
 ```
 
 Everything after the skip link, header included, sits in one `<ViewTransition>` boundary (`<div data-page>`, at least the viewport tall): each navigation dissolves the new page in over the old one, which holds still. The header is inside and needs no name of its own: identical on both pages, it never changes a pixel under a dissolve, and a named header would jump when the new page opens scrolled to an anchor. See [03](03-theming-and-motion.md#motion).
@@ -39,9 +39,9 @@ Munoz                                             ▲ small roof (steep)
 Lead, first words in black          [Voir les projets] [M’écrire] Lire le CV · Status
 
 Projets                 intro                              Section #projets, ground
-  ▟▙  ▲  ▲  ▟▙  ▲  ▲      Skyline: five houses on a line
-━━━━━━━━━━━━━━━━━━━━━━
   ProjectEntry, iCarsoft on the whole row                 then 2 columns from 56rem
+  ▟▙  ▲  ▲  ▟▙  ▲  ▲      Skyline: five houses on a line, from 56rem
+━━━━━━━━━━━━━━━━━━━━━━
 
 ▓▓ Comment je travaille ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓      Section #methode, green
    three habits: symbol + h3 + paragraph
@@ -57,8 +57,8 @@ Parcours                intro                              Section #parcours, gr
 ContactBand #contact
 ```
 
-- `Hero`: `Title size="name"` with the site's roof, the lead, two buttons (primary to `#projets`, secondary to `#contact`), a link to the CV, then the status. The buttons come before the status so they show on a phone without scrolling.
-- `ProjectsSection`: `Skyline` then one `ProjectEntry` per project, all from `sortedProjects()`. Every project has a case study; the skyline's roof travels to it (`roof-<slug>`). There is no client list, and the agency years are a job, not a project: they are in the career. The old `digitale-deluxe` addresses redirect there (`next.config.ts`).
+- `Hero`: `Title size="name"` with the site's roof, the lead, two buttons (primary to `#projets`, secondary to `#contact`), a link to the CV, then the status, its first words in black. The buttons come before the status so they show on a phone without scrolling.
+- `ProjectsSection`: one `ProjectEntry` per project, then the `Skyline`, all from `sortedProjects()`. The work comes first; the roofs close the section, from 56rem only. Every project has a case study; the skyline's roof travels to it (`roof-<slug>`). There is no client list, and the agency years are a job, not a project: they are in the career. The old `digitale-deluxe` addresses redirect there (`next.config.ts`).
 - `MethodSection`: `site.method.items`, each under a symbol: a tile, its empty place, four tiles together.
 - `JourneySection`: `CareerDrawing` and `CareerList` from `timeline`. The axis (first year, last year, years written) is set at the top of the file: move the end when the year changes.
 - `AboutSection`: `site.about.items` as `Facts`, on stone.

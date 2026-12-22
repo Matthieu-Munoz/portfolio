@@ -36,7 +36,7 @@ export interface Project {
   repo?: string;
   /** The one outside link on its card: the place that shows the work best. */
   visit: { href: string; label: L };
-  /** Under the card's screenshot, when it shows something I did not build. */
+  /** Under the card's screenshot, when it needs a word: made-up data, something I did not build. */
   coverNote?: L;
   stack: readonly string[];
   /**

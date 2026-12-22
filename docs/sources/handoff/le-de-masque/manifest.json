@@ -1,0 +1,14 @@
+[
+  {
+    "id": "le-de-masque-adhesions",
+    "file": "le-de-masque-adhesions.jpg",
+    "device": "desktop",
+    "width": 1600,
+    "height": 1000,
+    "screen": "File d'attente (/admin), request 562 open, 1280×800 CSS px at 1.25×, light theme",
+    "shows": "The counter: the queue of requests, and one request whose two people look like existing records, one of them already a member this season, before payment.",
+    "capturedAt": "2026-12-22",
+    "data": "Fictional people from the app's own dataset (scripts/essai.mjs charger). The yellow banner is the app's own warning that this data is loaded. No member data, no production access.",
+    "how": "adhesions repo at main c27faba, exported with git archive to a scratch folder. DATABASE_PATH=<scratch>/essai.db: node scripts/migrate.mjs, node scripts/essai.mjs charger, then next dev on 127.0.0.1 with DEV_AUTH_BYPASS=true and DEV_AUTH_NIVEAU=team (no Discord credentials). From this repo: node docs/sources/handoff/le-de-masque/shoot.mjs http://127.0.0.1:<port> \"LEMAIRE Noémie\" public/images/projects/le-de-masque-adhesions.jpg"
+  }
+]

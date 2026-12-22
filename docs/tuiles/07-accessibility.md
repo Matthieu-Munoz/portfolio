@@ -13,7 +13,7 @@ Target: WCAG 2.2 AA on every page, in both languages and both themes. Most of it
 | Target size (2.5.8)            | Buttons at least 44 px high, 52 or more outside the header. Inline links are exempt (in a sentence)                                                                                                                                                                  |
 | Bypass blocks (2.4.1)          | `SkipLink` to `<main id="contenu" tabindex="-1">`                                                                                                                                                                                                                    |
 | Language (3.1.1, 3.1.2)        | `<html lang>` per root layout; the other-language link has `lang` and `hreflang`                                                                                                                                                                                     |
-| Reflow (1.4.10)                | Single column at 320 px; the Fiche stacks under 40 rem. The skyline and the career drawing scroll sideways inside their own box; the same content follows in words                                                                                                   |
+| Reflow (1.4.10)                | Single column at 320 px; the Fiche stacks under 40 rem. The career drawing scrolls sideways inside its own box, with the same content in words below; the skyline is left out under 56 rem                                                                           |
 | Text spacing (1.4.12)          | No fixed heights on text containers; buttons grow; the title is fitted to its longest line and does not depend on spacing                                                                                                                                            |
 | Reduced motion (2.3.3)         | `prefers-reduced-motion: reduce` turns off the lay, tiles dropping and turning, view transitions and every transition                                                                                                                                                |
 | Status messages (4.1.3)        | `CopyButton` and the 404 roof confirm through `role="status"`                                                                                                                                                                                                        |
@@ -40,7 +40,6 @@ Target: WCAG 2.2 AA on every page, in both languages and both themes. Most of it
 | Theme toggle | Enter or Space. Label states the action                                                                                             |
 | Copy button  | Enter or Space. Focus stays on the button                                                                                           |
 | Skyline      | Tab reaches each house, which lifts and scrolls into view; Enter follows it                                                         |
-| Votre toit   | A plain text field; the roof follows the typing                                                                                     |
 | 404 tile     | One button, both ways. Focus stays on it, the status line says what happened                                                        |
 
 ## Testing before a merge

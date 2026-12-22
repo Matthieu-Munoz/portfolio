@@ -122,7 +122,7 @@ Controls and their notches have their own tokens, `--size-*`: buttons are 56 px 
 - **Container** 1280 px of content plus gutters (`Container`). Case study text sits in the right column of `Beside`, at most 68 characters wide.
 - Bands are **full bleed**; their content sits in a `Container`.
 - Breakpoints, the only ones: `40rem` (phones: titles on two lines, the Fiche stacks) and `56rem` (two columns, inline navigation).
-- The skyline and the career drawing keep a minimum width (55rem: 880 px, or 1100 px for a reader whose browser text is set to 20 px) and scroll sideways under it, inside their own box. The page itself never scrolls sideways.
+- The career drawing keeps a minimum width (55rem: 880 px, or 1100 px for a reader whose browser text is set to 20 px) and scrolls sideways under it, inside its own box. The skyline has the same minimum, and is not shown under 56rem. The page itself never scrolls sideways.
 - Alignment: everything left-aligned.
 
 ## Lines and radius

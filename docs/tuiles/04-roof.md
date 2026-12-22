@@ -44,7 +44,7 @@ A project picks its three glazes, `project.roof.glazes` in `content/projects.ts`
 
 There is no blue glaze: Pocket keeps its yellow. At night black turns to limewash, on these roofs as everywhere.
 
-The site's own roof, « Votre toit » and the 404 pick nothing: the seed decides.
+The site's own roof and the 404 pick nothing: the seed decides.
 
 ## Current seeds
 
@@ -71,7 +71,6 @@ Run `node -e 'import("./tuiles/roof/roof.ts").then(m => console.log(m.planRoof("
 | `steep`  | A narrower, steeper trapezium | The site itself, Le Dé Masqué  |
 | `gable`  | A triangle                    | Pocket, ECM France, the 404    |
 | `tower`  | Walls under a pointed top     | Aphantasia Club                |
-| `wide`   | A long, low trapezium         | « Votre toit », in the footer  |
 | `arrow`  | A band ending in a point      | « Projet suivant »             |
 | `band`   | The plain rectangle           | The phone menu, the styleguide |
 
@@ -87,7 +86,6 @@ Run `node -e 'import("./tuiles/roof/roof.ts").then(m => console.log(m.planRoof("
 | `house`   | 16   | 340 × 340  | A house of the skyline         |
 | `next`    | 28   | 1920 × 200 | « Projet suivant »             |
 | `menu`    | 16   | 840 × 64   | The phone menu                 |
-| `seed`    | 16   | 620 × 120  | « Votre toit », in the footer  |
 | `lost`    | 64   | 700 × 700  | The 404, with `missing`        |
 | `sample`  | 24   | 1280 × 96  | The styleguide only            |
 
@@ -97,7 +95,7 @@ Run `node -e 'import("./tuiles/roof/roof.ts").then(m => console.log(m.planRoof("
 
 ## Rendering
 
-`Roof` is a server component; it ships no JavaScript. One roof is drawn in the browser: `SeedRoof`, because the reader types its seed.
+`Roof` is a server component; it ships no JavaScript.
 
 - The base glaze is one SVG `<pattern>` filling a rect; only the motif glazes are paths. This keeps the HTML two to three times lighter than one path per tile.
 - Colours come from CSS classes reading `--glaze-*`, so one markup serves Chaux and Nuit.

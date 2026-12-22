@@ -29,9 +29,6 @@
 .tower {
   clip-path: polygon(50% 0, 100% 32%, 100% 100%, 0 100%, 0 32%);
 }
-.wide {
-  clip-path: polygon(9% 0, 91% 0, 100% 100%, 0 100%);
-}
 /* Points to the end. --roof-reach is how far it stops from the edge: the
  * next-project link takes it to 0 on hover. */
 .arrow {

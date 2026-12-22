@@ -114,11 +114,6 @@ export const roofVariants = {
     "width": 840,
     "height": 64
   },
-  "seed": {
-    "tile": 16,
-    "width": 620,
-    "height": 120
-  },
   "lost": {
     "tile": 64,
     "width": 700,
@@ -246,7 +241,6 @@ export const tokens = {
   "layout.lead": "44ch",
   "layout.header": "5.5rem",
   "layout.header-phone": "4.25rem",
-  "layout.footer": "40.375rem",
   "layout.skyline": "21.875rem",
   "layout.skyline-min": "55rem",
   "layout.drawing-min": "55rem",
@@ -260,7 +254,6 @@ export const tokens = {
   "tile.house": 16,
   "tile.next": 28,
   "tile.menu": 16,
-  "tile.seed": 16,
   "tile.lost": 64,
   "tile.sample": 24,
   "tile.gap": 0.08,

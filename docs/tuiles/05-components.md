@@ -65,13 +65,13 @@ Decorative: `aria-hidden`, hidden in forced colours and print.
 
 Every project as a house on one line, each a link to its case study.
 
-`houses: { name, years, href, shape, glazes?, width, height, transitionName? }[]`, `label` for the list. `width` is a share of the row, `height` px (340 at most); they come from `project.roof`, like `shape` and `glazes`. A house lifts on hover and focus. Under 900 px the row scrolls sideways in its own box.
+`houses: { name, years, href, shape, glazes?, width, height, transitionName? }[]`, `label` for the list. `width` is a share of the row, `height` px (340 at most); they come from `project.roof`, like `shape` and `glazes`. A house lifts on hover and focus. Not shown under 56rem: the row does not fit a phone, and the entries say it all.
 
 ## ProjectEntry
 
 A project as a card, under a thick line: screenshot, tile and name, role and years, two sentences, tools, two links. The tile takes the base glaze of the project's roof (`glaze`, `project.roof.glazes[0]`).
 
-- `shot`: the first wide screenshot of the case study (`coverOf(slug)`), as it is, with its own alt text. `caption` only when the picture needs a word of context: Le Dé Masqué shows the café's site, which Matthieu did not build.
+- `shot`: the first wide screenshot of the case study (`coverOf(slug)`), as it is, with its own alt text. `caption` only when the picture needs a word of context: Le Dé Masqué shows an unfinished app with made-up people.
 - `visit`: the one outside link, `project.visit`: the live site, or the public code when the live app opens on a sign-in page (Pocket).
 - `wide`: the whole row from 56rem, picture beside words. The first project only.
 - The case study link covers the card, so a click on the picture works; the outside link stays above it. Do not add a third link.
@@ -195,11 +195,7 @@ The breakpoint is fixed in CSS because there are four short links whose width is
 
 ## SiteFooter
 
-The forge at the bottom of every page: GitHub, LinkedIn and the legal notice, « Fait à Dijon, en 2026. », and the name across the whole width. Always Nuit. `seed` adds « Votre toit »; `SiteChrome` passes it on the home page only.
-
-## SeedRoof (client)
-
-« Votre toit »: type a name, get its roof. The only roof drawn in the browser. It is served with the roof of its initial word, so it stands there without JavaScript too. Nothing typed leaves the page.
+The forge at the bottom of every page: GitHub, LinkedIn and the legal notice, « Fait à Dijon, en 2026. », and the name across the whole width. Always Nuit.
 
 ## LostRoof (client)
 

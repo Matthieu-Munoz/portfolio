@@ -23,7 +23,6 @@ export const ROOF_SHAPES = [
   "steep",
   "gable",
   "tower",
-  "wide",
   "arrow",
 ] as const;
 export type RoofShape = (typeof ROOF_SHAPES)[number];

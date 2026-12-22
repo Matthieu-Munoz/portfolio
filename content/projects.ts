@@ -107,8 +107,8 @@ export const projects: readonly Project[] = [
       label: { fr: "Voir le site du café", en: "Visit the café’s site" },
     },
     coverNote: {
-      fr: "Le site public du café. Mes outils sont réservés aux bénévoles.",
-      en: "The café’s public site. My tools are for volunteers only.",
+      fr: "L’appli d’adhésion, en cours de développement. Les personnes sont inventées.",
+      en: "The membership app, still in development. The people are made up.",
     },
     stack: ["Next.js", "TypeScript", "SQLite", "Drizzle", "discord.js"],
     roof: {

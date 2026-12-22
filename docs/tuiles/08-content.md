@@ -44,7 +44,7 @@ Meta lines join with commas, never middle dots: « Lead développeur, depuis 202
 Defined in `content/types.ts`.
 
 - `L<T>`: `{ fr, en }`. Every visible string.
-- `Project`: `slug`, `name` (also the roof seed), `kind`, `org?`, `role`, `years`, `summary` (one or two sentences), `url` (null when no public site), `visit` (the outside link on its card), `coverNote?` (under the card's screenshot, when it shows something he did not build), `stack`, `roof` (its house on the skyline: `shape`, `width` as a share of the row, `height` in px, 340 at most, `glazes`: base and two motif glazes, the closest to its own colours), `order`.
+- `Project`: `slug`, `name` (also the roof seed), `kind`, `org?`, `role`, `years`, `summary` (one or two sentences), `url` (null when no public site), `visit` (the outside link on its card), `coverNote?` (under the card's screenshot, when it needs a word: made-up data, something he did not build), `stack`, `roof` (its house on the skyline: `shape`, `width` as a share of the row, `height` in px, 340 at most, `glazes`: base and two motif glazes, the closest to its own colours), `order`.
 - `CaseStudy`: `slug`, `lead`, `facts` (term/detail, detail null → « à compléter »), `blocks`, `next` (slug).
 - `Block`: `text`, `list`, `figure` (value, caption, `source`, an id from `content/sources.ts`, and `sourceLabel`, the same source in words for the reader), `tools`, `image` (src under `/images/projects/`, width, height, alt, caption).
 - `TimelineEntry`: `period`, `title`, `org`, `place?`, `text?`, `glaze` (vert web work, noir workshop, ocre training, lie associations), `bar` (its place on the career drawing: `lane`, `label`, `from` and `to` in years with decimals, `to: null` when it still goes on, `measure?`, `selfTaughtUntil?`, `above?`).
@@ -53,7 +53,7 @@ Defined in `content/types.ts`.
 
 **Two weights.** In titles, leads, facts and figure captions, `**` around a few words sets them in black, the rest in regular weight: `Comment **je travaille**`. Mark the words that carry the sentence, once per text, separately in each language. A test checks that the marks are paired.
 
-`content/site.ts` holds site-wide copy: name, seed, url, email, links, role, SEO texts, nav, hero, section titles and intros, the three habits of « Comment je travaille », the four facts of « En bref », contact band, case study labels, footer and « Votre toit », 404, interface labels.
+`content/site.ts` holds site-wide copy: name, seed, url, email, links, role, SEO texts, nav, hero, section titles and intros, the three habits of « Comment je travaille », the four facts of « En bref », contact band, case study labels, footer, 404, interface labels.
 
 ## The pending workflow
 
@@ -66,7 +66,7 @@ A fact you cannot source is dropped, not guessed: a missing team row is better t
 
 - `Project.url: null`: the project has no public site (none today).
 
-Today there is no gap. `site.email` is the public address from the CV. Screenshots are taken by `pnpm capture` (1600 × 1000 desktop, 780 × 1688 phone, cookie banners refused) and logged in `content/captures.log.json`; `pnpm test` checks every image block against that log. Pocket's shots were made in its own repo on demo data and handed over (`docs/sources/handoff/pocket/`), because its live app holds real budgets.
+Today there is no gap. `site.email` is the public address from the CV. Screenshots are taken by `pnpm capture` (1600 × 1000 desktop, 780 × 1688 phone, cookie banners refused) and logged in `content/captures.log.json`; `pnpm test` checks every image block against that log. Pocket's shots were made in its own repo on demo data and handed over (`docs/sources/handoff/pocket/`), because its live app holds real budgets. Le Dé Masqué's is the membership app on its own fictional dataset (`docs/sources/handoff/le-de-masque/`).
 
 ## Facts that would make it better
 

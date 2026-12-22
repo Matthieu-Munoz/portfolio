@@ -16,7 +16,6 @@ import { Note, Pending } from "@/tuiles/components/Note";
 import { PrivateContact } from "@/tuiles/components/PrivateContact";
 import { ProjectEntry } from "@/tuiles/components/ProjectEntry";
 import { Roof } from "@/tuiles/components/Roof";
-import { SeedRoof } from "@/tuiles/components/SeedRoof";
 import { Skyline } from "@/tuiles/components/Skyline";
 import { Tag, TagList } from "@/tuiles/components/Tag";
 import { TextLink } from "@/tuiles/components/TextLink";
@@ -796,7 +795,7 @@ export default function StyleguidePage() {
 
             <Sample
               title="Ligne de toits"
-              note="Tous les projets sur une ligne. Le toit se soulève au survol et mène à l’étude de cas. Sous 900 px, elle défile."
+              note="Tous les projets sur une ligne. Le toit se soulève au survol et mène à l’étude de cas. Sous 56 rem, elle disparaît : les cartes suffisent."
               code={`<Skyline label="Les projets" houses={[{ name, years, href, shape, width, height }]} />`}
             >
               <Skyline
@@ -1034,25 +1033,6 @@ export default function StyleguidePage() {
             source="Source : la spécification de Pocket"
             edge="ground"
           />
-
-          <Container>
-            <h3 className={styles.sub}>Votre toit</h3>
-            <p className={styles.lede}>
-              Le seul toit dessiné dans le navigateur. Toujours sur la forge,
-              toujours en Nuit.
-            </p>
-          </Container>
-          <Band as="div" tone="forge">
-            <Container className={styles.block}>
-              <div data-scheme="dark">
-                <SeedRoof
-                  title={pick(site.footer.roofTitle, "fr")}
-                  label={pick(site.footer.roofLabel, "fr")}
-                  initial={pick(site.footer.roofSeed, "fr")}
-                />
-              </div>
-            </Container>
-          </Band>
 
           <Container>
             <h3 className={styles.sub}>Bande contact</h3>

@@ -8,15 +8,15 @@ Measured on the production build, home page and one case study, mobile profile (
 | ------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | LCP                       | < 1.8 s                       | The LCP element is the title (system font fallback, then Rubik with metric-matched fallback), server rendered                   |
 | CLS                       | < 0.02                        | Roofs have a fixed box and titles a size computed on the server; images have width and height; font fallback is metric-adjusted |
-| INP                       | < 100 ms                      | Client JS is the theme switch, the menu auto-close, the copy button, « Votre toit » and the 404 tile                            |
+| INP                       | < 100 ms                      | Client JS is the theme switch, the menu auto-close, the copy button and the 404 tile                                            |
 | HTML, home                | < 120 kB gzip                 | Roof base glaze is one SVG pattern; only motif tiles are paths                                                                  |
-| Client JS added by Tuiles | < 5 kB gzip                   | A few tiny client components, and the roof generator for « Votre toit »                                                         |
+| Client JS added by Tuiles | < 5 kB gzip                   | A few tiny client components                                                                                                    |
 | Fonts                     | 1 variable file, Latin subset | `next/font` self-hosts and preloads Rubik                                                                                       |
 
 Rules:
 
 - Every page is static (`generateStaticParams`, `dynamicParams = false`). No request-time data.
-- Roofs are server rendered SVG, never a canvas, never a bitmap on the site. « Votre toit » is the one exception drawn in the browser.
+- Roofs are server rendered SVG, never a canvas, never a bitmap on the site.
 - Images through `next/image` with `sizes` matching the place (see `Shot.tsx`). The first screenshot of a case study is below the fold: no `preload`.
 - No analytics, no third-party scripts, no cookies. Nothing to consent to.
 

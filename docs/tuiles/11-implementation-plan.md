@@ -7,11 +7,11 @@ What was done to put Tuiles live, and what is left before and after deploying. E
 The same tiles, bolder. What changed from the first version:
 
 - The ochre plaque and the full-width roofs are gone. The title is now big black letters on a line, with one tile as the dot of its i and a small roof beside it (`Title`).
-- Projects are houses on one line (`Skyline`), then entries in words (`ProjectEntry`), in place of the covers. Each has its own outline (`project.roof`).
+- Projects are cards (`ProjectEntry`), then houses on one line (`Skyline`), on wide screens only. Each has its own outline (`project.roof`).
 - Glazes fill whole bands that end in tile tips (`Band`, `Rive`): green, ochre, wine, forge.
 - The career is drawn to scale (`CareerDrawing`) and told in words (`CareerList`), in place of the Faîtage.
 - Case studies are grouped into bands (`caseSections`), and end on the next project, without the contact band.
-- The footer has a roof to try (« Votre toit »); the 404 has a tile to put back.
+- The 404 has a tile to put back.
 - Removed: `Plaque`, `ProjectCover`, `Ridge`, `--color-plaque`, the `featured` flag.
 
 The mockups are on a private canvas; the living reference is `/styleguide`.

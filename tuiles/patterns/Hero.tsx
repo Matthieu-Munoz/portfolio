@@ -11,6 +11,7 @@ export interface HeroProps {
   name: string;
   /** `**` marks its opening words. */
   lead: string;
+  /** Availability. `**` marks its opening words. */
   status?: string;
   primary?: { href: string; label: string };
   secondary?: { href: string; label: string };
@@ -58,7 +59,11 @@ export function Hero({
               ) : null}
             </div>
           ) : null}
-          {status ? <p className={styles.status}>{status}</p> : null}
+          {status ? (
+            <p className={styles.status}>
+              <Weighted>{status}</Weighted>
+            </p>
+          ) : null}
         </div>
       </div>
     </Container>

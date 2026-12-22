@@ -11,37 +11,12 @@
   flex-direction: column;
   color: var(--color-ink);
 }
-@media (width >= 56rem) {
-  .night:has(.withRoof) {
-    min-block-size: var(--layout-footer);
-  }
-}
 
 .inner {
   display: grid;
   gap: var(--space-7) 5rem;
   padding-block-start: clamp(3.5rem, 6vw, 5rem);
 }
-@media (width >= 56rem) {
-  .withRoof {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  }
-  /* Without the roof, one row: the links, then the note at the end. */
-  .inner:not(.withRoof) .nav {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-8);
-  }
-  .inner:not(.withRoof) .links {
-    display: flex;
-    gap: var(--space-7);
-  }
-  .inner:not(.withRoof) .note {
-    margin-block-start: 0;
-  }
-}
-
 .links {
   display: grid;
   gap: 0.875rem;
@@ -61,6 +36,23 @@
   margin-block-start: 1.75rem;
   font-size: var(--font-size-meta);
   color: var(--color-ink-soft);
+}
+
+@media (width >= 56rem) {
+  /* One row: the links, then the note at the end. */
+  .nav {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-8);
+  }
+  .links {
+    display: flex;
+    gap: var(--space-7);
+  }
+  .note {
+    margin-block-start: 0;
+  }
 }
 
 .wordmark {
