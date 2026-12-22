@@ -44,7 +44,7 @@
   inline-size: var(--long);
   display: flex;
   align-items: center;
-  padding-inline: var(--space-3);
+  padding-inline: var(--space-2);
   overflow: hidden;
   font-size: var(--font-size-caption);
   font-weight: var(--font-weight-bold);

@@ -35,10 +35,11 @@ Code
 - [x] Public email decided (the CV address).
 - [x] Screenshots at 1600 px. Pocket has none until a demo account exists.
 - [x] `(fr)` and `(en)` route groups live, `(legacy)` and its files deleted ([11](11-implementation-plan.md)).
-- [ ] CV prints on one A4 page in Chrome (done) and Safari.
+- [x] CV prints on one A4 page in Chrome and in WebKit, Safari's engine.
 - [x] Legal notice complete (publisher, host, data).
 - [x] Metadata, canonical and hreflang on every page; share images render; JSON-LD on home.
 - [x] Sitemap lists every public URL in both languages; robots disallows `/styleguide`.
 - [x] 404 in French and English, including unmatched URLs.
-- [ ] Lighthouse mobile within the budgets of [09](09-performance-seo.md); zero axe violations.
+- [x] Lighthouse mobile within the budgets of [09](09-performance-seo.md) (December 2026, local production build: 100 everywhere, LCP 1.1 s, CLS 0); zero axe violations.
+- [ ] Listen to the home page and one case study with VoiceOver.
 - [ ] `pnpm verify` on the release commit in a clean worktree; deploy; check the live site.

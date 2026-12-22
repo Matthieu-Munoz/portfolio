@@ -114,7 +114,7 @@ ContactBand
 - Two columns from 56rem, one below. Entries are `period | content` from 40rem.
 - `PrintButton` (client) calls `window.print()`; the browser dialog also saves a PDF.
 - Paper: `@page` A4 in `base.css`; the CV's own `@media print` block sets every size in points and lays out with flex and block, because Chrome overlaps grid items split across pages. Header, contact band and footer carry `data-print="hide"`; roofs and tiles are hidden too, and the title prints as plain letters. Headings get a little more room between letters and words, so software that reads the PDF does not glue them together. Contact links carry `data-bare` so print does not repeat their URL.
-- Check after any change to `content/cv.ts`: both languages must print on one page (Chrome headless: `--print-to-pdf`, then count pages).
+- Check after any change to `content/cv.ts`: both languages must print on one page, in Chrome (headless: `--print-to-pdf`, then count pages) and in Safari (File, Print). Safari is the tight one: it prints the same points about 6 % larger, and an overflow sends both columns to page 2.
 
 ## Legal notice
 

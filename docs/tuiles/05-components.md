@@ -24,7 +24,7 @@ The page's h1: black letters standing on a thick line, one glazed tile, a small 
 
 - The tile is the dot of the first i. A title without an i gets it at the end, like a full stop.
 - The size is computed on the server from the width of the longest line (`title-lines.ts`), so the title fills its room without any script. Two lines when one would be too small.
-- The real words are in the page once, i included; CSS draws a dotless i over it. `aria-label` gives screen readers the title whole. Print and forced colours show plain letters.
+- The real words are in the page once, i included; CSS draws a dotless i over it, with an empty text alternative so it is never read. `aria-label` gives screen readers the title whole. Print and forced colours show plain letters.
 
 | Do                             | Don't                                           |
 | ------------------------------ | ----------------------------------------------- |
@@ -82,7 +82,7 @@ A dimension line with a slash at each end: `<Cote>4 ans</Cote>`, or `vertical` a
 
 `CareerDrawing` draws the career to scale: one year, one length; two lanes; a dashed line for the turn of late 2021; a scale. Studies and jobs share one lane, a single unbroken band where each bar starts exactly where the last one ends (a test checks it). `selfTaughtUntil` adds a hatched stretch for learning alone after a course. `above` writes the label over a bar too short to hold it. Its bars come from `TimelineEntry.bar`. A bar still going on ends in a point.
 
-`CareerList` is the same career in words, an ordered list, most recent first. The drawing's details are hidden from screen readers because the list says all of it; never use the drawing without the list. Under 980 px the drawing scrolls sideways in its own box.
+`CareerList` is the same career in words, an ordered list, most recent first. The drawing's details are hidden from screen readers because the list says all of it; never use the drawing without the list. Under 880 px (55rem, so more with larger browser text) the drawing scrolls sideways in its own box. That is the least that holds the tightest bar label, « Design diploma » in English: a longer label needs `above`, or a larger `--layout-drawing-min`.
 
 Glazes: green web work, brown-black workshop, ochre training, wine associations. The category is always also in words.
 

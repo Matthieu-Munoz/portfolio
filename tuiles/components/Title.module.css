@@ -114,6 +114,12 @@
 .i::before {
   content: "ı";
 }
+/* The drawn one has an empty text alternative, so it is never read out. */
+@supports (content: "ı" / "") {
+  .i::before {
+    content: "ı" / "";
+  }
+}
 .letter {
   font-size: 0;
 }

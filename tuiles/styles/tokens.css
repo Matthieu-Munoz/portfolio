@@ -108,8 +108,8 @@
   --layout-header-phone: 4.25rem;
   --layout-footer: 40.375rem;
   --layout-skyline: 21.875rem;
-  --layout-skyline-min: 56.25rem;
-  --layout-drawing-min: 61.25rem;
+  --layout-skyline-min: 55rem;
+  --layout-drawing-min: 55rem;
   --layout-edge: 1.75rem;
   --breakpoint-sm: 40rem;
   --breakpoint-md: 56rem;

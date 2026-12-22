@@ -272,12 +272,12 @@
 }
 
 .code {
-  overflow-x: auto;
   padding: var(--space-4);
   background: var(--color-stone);
   font-size: var(--font-size-caption);
   line-height: 1.6;
-  white-space: pre;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .previews {

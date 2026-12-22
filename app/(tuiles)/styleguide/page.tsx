@@ -295,7 +295,12 @@ export default function StyleguidePage() {
               <code>tuiles/tokens/contrast.test.ts</code>. Une association
               absente de cette liste n’est pas autorisée.
             </p>
-            <div className={styles.tableWrap}>
+            <section
+              className={styles.tableWrap}
+              aria-label="Tableau des contrastes"
+              // biome-ignore lint/a11y/noNoninteractiveTabindex: it scrolls sideways on narrow screens, so the keyboard needs to reach it
+              tabIndex={0}
+            >
               <table className={styles.table}>
                 <caption className="visually-hidden">
                   Rapports de contraste WCAG par thème
@@ -347,7 +352,7 @@ export default function StyleguidePage() {
                   })}
                 </tbody>
               </table>
-            </div>
+            </section>
             <Note title="Interdit" tone="private">
               {BANNED.map((b) => (
                 <p key={b.why}>
@@ -487,7 +492,12 @@ export default function StyleguidePage() {
               La variante fixe la taille des tuiles et du dessin ; la boîte qui
               contient le toit fixe sa place. Le dessin la couvre toujours.
             </p>
-            <div className={styles.tableWrap}>
+            <section
+              className={styles.tableWrap}
+              aria-label="Tableau des variantes de toit"
+              // biome-ignore lint/a11y/noNoninteractiveTabindex: it scrolls sideways on narrow screens, so the keyboard needs to reach it
+              tabIndex={0}
+            >
               <table className={styles.table}>
                 <caption className="visually-hidden">Variantes de toit</caption>
                 <thead>
@@ -511,7 +521,7 @@ export default function StyleguidePage() {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </section>
           </Container>
           <Container>
             <h3 className={styles.sub}>Thème Nuit</h3>
