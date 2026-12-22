@@ -1,6 +1,6 @@
 import type { TimelineEntry } from "./types";
 
-/** The career, most recent first: the list, and the bars of the drawing above it. Sources: the biography spec and the CV. */
+/** The career, most recent first: the list, and the bars of the drawing above it. Sources: the biography spec, the CV and matthieu-career-2026-12. School years run from September to the end of August. */
 export const timeline: readonly TimelineEntry[] = [
   {
     period: { fr: "Avril 2025 – aujourd’hui", en: "April 2025 – today" },
@@ -13,7 +13,7 @@ export const timeline: readonly TimelineEntry[] = [
     },
     glaze: "vert",
     bar: {
-      lane: "work",
+      lane: "path",
       label: { fr: "ALP", en: "ALP" },
       from: 2025.25,
       to: null,
@@ -41,8 +41,8 @@ export const timeline: readonly TimelineEntry[] = [
   },
   {
     period: {
-      fr: "Octobre 2022 – début 2025",
-      en: "October 2022 – early 2025",
+      fr: "Octobre 2022 – avril 2025",
+      en: "October 2022 – April 2025",
     },
     title: {
       fr: "Développeur intégrateur web, puis chef de projet",
@@ -56,31 +56,38 @@ export const timeline: readonly TimelineEntry[] = [
     },
     glaze: "vert",
     bar: {
-      lane: "work",
+      lane: "path",
       label: { fr: "Digitale Deluxe", en: "Digitale Deluxe" },
       from: 2022.75,
-      to: 2025.08,
+      to: 2025.25,
       measure: { fr: "2 ans ½", en: "2½ years" },
     },
   },
   {
-    period: { fr: "Décembre 2021 – mai 2022", en: "December 2021 – May 2022" },
+    period: {
+      fr: "Décembre 2021 – juillet 2022",
+      en: "December 2021 – July 2022",
+    },
     title: {
       fr: "Titre professionnel Développeur web et web mobile",
       en: "Web and mobile web developer certificate",
     },
     org: "École O’clock",
     text: {
-      fr: "Ma reconversion, juste après mon arrivée à Dijon : 798 heures de formation, en PHP puis en React.",
-      en: "My career change, just after moving to Dijon: 798 hours of training, in PHP then React.",
+      fr: "Ma reconversion, juste après mon arrivée à Dijon : 798 heures de formation, en PHP puis en React. Ensuite, j’ai continué à me former seul, jusqu’à mon entrée chez Digitale Deluxe en octobre.",
+      en: "My career change, just after moving to Dijon: 798 hours of training, in PHP then React. After that I kept learning on my own, until I joined Digitale Deluxe in October.",
     },
     glaze: "ocre",
     bar: {
-      lane: "training",
-      label: { fr: "O’clock, 798 h", en: "O’clock, 798 hours" },
+      lane: "path",
+      label: {
+        fr: "O’clock, puis en autodidacte",
+        en: "O’clock, then self-taught",
+      },
       from: 2021.92,
-      to: 2022.42,
-      below: true,
+      to: 2022.58,
+      selfTaughtUntil: 2022.75,
+      above: true,
     },
   },
   {
@@ -95,7 +102,7 @@ export const timeline: readonly TimelineEntry[] = [
     bar: {
       lane: "associations",
       label: { fr: "Aphantasia Club", en: "Aphantasia Club" },
-      from: 2021,
+      from: 2021.65,
       to: null,
     },
   },
@@ -113,10 +120,10 @@ export const timeline: readonly TimelineEntry[] = [
     },
     glaze: "noir",
     bar: {
-      lane: "work",
+      lane: "path",
       label: { fr: "Ateliers Saint-Jacques", en: "Ateliers Saint-Jacques" },
-      from: 2017,
-      to: 2021,
+      from: 2017.67,
+      to: 2021.92,
       measure: { fr: "4 ans", en: "4 years" },
     },
   },
@@ -130,10 +137,10 @@ export const timeline: readonly TimelineEntry[] = [
     place: "Versailles",
     glaze: "ocre",
     bar: {
-      lane: "training",
+      lane: "path",
       label: { fr: "BTS CPI", en: "Design diploma" },
-      from: 2015,
-      to: 2017,
+      from: 2015.67,
+      to: 2017.67,
     },
   },
   {
@@ -146,10 +153,10 @@ export const timeline: readonly TimelineEntry[] = [
     place: "Rambouillet",
     glaze: "ocre",
     bar: {
-      lane: "training",
+      lane: "path",
       label: { fr: "Bac STI", en: "Technical baccalauréat" },
-      from: 2012,
-      to: 2015,
+      from: 2012.67,
+      to: 2015.67,
     },
   },
 ];

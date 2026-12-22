@@ -204,7 +204,7 @@ export const cv = {
 
   education: [
     {
-      period: { fr: "Déc. 2021 – mai 2022", en: "Dec. 2021 – May 2022" },
+      period: { fr: "Déc. 2021 – juil. 2022", en: "Dec. 2021 – July 2022" },
       title: {
         fr: "Titre professionnel Développeur web et web mobile (798 h)",
         en: "Web and mobile web developer certificate (798 hours)",

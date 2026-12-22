@@ -50,10 +50,6 @@
   font-weight: var(--font-weight-bold);
   white-space: nowrap;
 }
-/* A joint of ground colour between two bars that touch. */
-.bar + .bar {
-  border-inline-start: var(--border-frame) solid var(--color-ground);
-}
 .ongoing {
   --head: 1.375rem;
   clip-path: polygon(
@@ -72,6 +68,15 @@
   background: var(--color-highlight);
   color: var(--color-on-highlight);
 }
+/* Learning alone, between a course and a job. */
+.selfTaught {
+  padding: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-highlight) 0 3px,
+    var(--color-ground) 3px 5px
+  );
+}
 .vert {
   background: var(--glaze-vert);
   color: var(--color-on-method);
@@ -85,6 +90,24 @@
   color: var(--color-on-forge);
 }
 
+/* Two bars of one glaze that touch: a thin dark joint, so they never look apart. */
+.ocre + .ocre,
+.vert + .vert {
+  border-inline-start: var(--border-rule) solid var(--color-on-highlight);
+}
+
+/* On the line of the lane's name, lined up with the words of the marker. */
+.above {
+  position: absolute;
+  inset-block-end: calc(100% + 0.25rem);
+  inset-inline-start: var(--at);
+  padding-inline-start: calc(0.625rem + var(--border-rule));
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
 .notes {
   block-size: 1.375rem;
   margin-block-start: 0.5rem;
@@ -94,14 +117,10 @@
   inset-inline-start: var(--at);
   inline-size: var(--long);
   display: grid;
-  justify-content: center;
   font-size: var(--font-size-caption);
   font-weight: var(--font-weight-bold);
   line-height: 1.375rem;
   white-space: nowrap;
-}
-.note:has(> div) {
-  justify-content: stretch;
 }
 
 .marker {

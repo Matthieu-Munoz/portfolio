@@ -44,6 +44,13 @@ export const sources: readonly Source[] = [
       "His own account of each project, his role and what may be said publicly. Notes kept outside this repo.",
   },
   {
+    id: "matthieu-career-2026-12",
+    kind: "statement",
+    title: "Matthieu's corrections to the career dates, 22 December 2026",
+    trust:
+      "O'clock started as soon as he arrived in Dijon and ended in July 2022 (not May). He then kept training on his own until he started at Digitale Deluxe in October 2022. He left Digitale Deluxe and started at ALP directly, with no gap. Supersedes the dates in bio-spec and cv-pdf.",
+  },
+  {
     id: "aphantasia-club-association",
     kind: "page",
     title: "Aphantasia Club, the association page",

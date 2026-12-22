@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import type { CSSProperties } from "react";
+import { type CSSProperties, Fragment } from "react";
 import type { Glaze } from "../roof/roof";
 import styles from "./CareerDrawing.module.css";
 import { Cote } from "./Cote";
@@ -11,8 +11,10 @@ export interface CareerBar {
   /** null: still going on. The bar ends in a point. */
   to: number | null;
   glaze: Glaze;
-  /** Writes the label under the bar, when the bar is too short for it. */
-  below?: boolean;
+  /** Learning alone after `to`, until this date: a hatched stretch. */
+  selfTaughtUntil?: number;
+  /** Writes the label above the bar, when the bar is too short for it. */
+  above?: boolean;
   /** Dimension line under the bar: « 4 ans ». */
   measure?: string;
 }
@@ -54,27 +56,39 @@ export function CareerDrawing({
   const row = (bars: readonly CareerBar[], key?: string) => (
     <div key={key} className={styles.row}>
       {bars.map((b) => (
-        <div
-          key={b.label}
-          className={clsx(
-            styles.bar,
-            styles[b.glaze],
-            b.to === null && styles.ongoing,
-          )}
-          style={span(b.from, b.to)}
-        >
-          {b.below ? null : <span className={styles.text}>{b.label}</span>}
-        </div>
+        <Fragment key={b.label}>
+          {b.above ? (
+            <span className={styles.above} style={span(b.from, b.to)}>
+              {b.label}
+            </span>
+          ) : null}
+          <div
+            className={clsx(
+              styles.bar,
+              styles[b.glaze],
+              b.to === null && styles.ongoing,
+            )}
+            style={span(b.from, b.to)}
+          >
+            {b.above ? null : <span>{b.label}</span>}
+          </div>
+          {b.to !== null && b.selfTaughtUntil ? (
+            <div
+              className={clsx(styles.bar, styles.selfTaught)}
+              style={span(b.to, b.selfTaughtUntil)}
+            />
+          ) : null}
+        </Fragment>
       ))}
     </div>
   );
   const notes = (bars: readonly CareerBar[]) => {
-    const under = bars.filter((b) => b.below || b.measure);
+    const under = bars.filter((b) => b.measure);
     return under.length ? (
       <div className={styles.notes}>
         {under.map((b) => (
           <div key={b.label} className={styles.note} style={span(b.from, b.to)}>
-            {b.measure ? <Cote>{b.measure}</Cote> : <span>{b.label}</span>}
+            <Cote>{b.measure}</Cote>
           </div>
         ))}
       </div>

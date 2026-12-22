@@ -410,7 +410,7 @@ export const digitaleDeluxe: CaseStudy = {
       "Développeur intégrateur, puis chef de projet",
       "Web developer, then project lead",
     ),
-    period("Octobre 2022 – début 2025", "October 2022 – early 2025"),
+    period("Octobre 2022 – avril 2025", "October 2022 – April 2025"),
     online("digitaledeluxe.fr"),
   ],
   blocks: [

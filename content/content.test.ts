@@ -125,6 +125,15 @@ describe("content", () => {
     }
   });
 
+  it("draws studies and jobs without a gap or an overlap", () => {
+    const path = timeline
+      .map((e) => e.bar)
+      .filter((b) => b.lane === "path")
+      .toSorted((a, b) => a.from - b.from);
+    for (const [i, b] of path.slice(1).entries())
+      assert.equal(path[i].selfTaughtUntil ?? path[i].to, b.from, b.label.fr);
+  });
+
   it("gives a well-formed public email, or none", () => {
     assert.ok(
       site.email === null || /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(site.email),

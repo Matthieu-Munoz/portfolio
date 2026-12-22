@@ -7,9 +7,9 @@ import styles from "./patterns.module.css";
 /** The axis: from the baccalauréat to the end of the current year. */
 const FROM = 2012;
 const TO = 2027;
-const YEARS = [2012, 2015, 2017, 2021, 2023, 2025, 2027];
-/** Dijon, and a new career. */
-const TURN = 2021;
+const YEARS = [2012, 2015, 2018, 2021, 2024, 2027];
+/** Dijon, and a new career: December 2021, when O’clock starts. */
+const TURN = 2021.92;
 
 /** Parcours: the career drawn to scale, then told entry by entry. */
 export function JourneySection({
@@ -28,7 +28,8 @@ export function JourneySection({
         from: bar.from,
         to: bar.to,
         glaze,
-        below: bar.below,
+        selfTaughtUntil: bar.selfTaughtUntil,
+        above: bar.above,
         measure: bar.measure ? pick(bar.measure, locale) : undefined,
       }));
   return (
@@ -48,11 +49,7 @@ export function JourneySection({
           name: pick(site.journey.scale, locale),
         }}
         lanes={[
-          {
-            label: pick(site.journey.training, locale),
-            bars: bars("training"),
-          },
-          { label: pick(site.journey.work, locale), bars: bars("work") },
+          { label: pick(site.journey.path, locale), bars: bars("path") },
           {
             label: pick(site.journey.associations, locale),
             bars: bars("associations"),

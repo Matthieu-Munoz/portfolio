@@ -117,11 +117,10 @@ export const site = {
       en: "The career drawn to scale, from 2012 to today",
     },
     turn: {
-      fr: "2021 : Dijon, nouveau métier",
-      en: "2021: Dijon, a new career",
+      fr: "Fin 2021 : Dijon, nouveau métier",
+      en: "Late 2021: Dijon, a new career",
     },
-    training: { fr: "Formation", en: "Training" },
-    work: { fr: "Métier", en: "Work" },
+    path: { fr: "Formation et métier", en: "Training and work" },
     associations: { fr: "Associations", en: "Associations" },
     year: { fr: "1 an", en: "1 year" },
     scale: {

@@ -51,15 +51,18 @@ export interface TimelineEntry {
   glaze: Glaze;
   /** Its bar on the career drawing. Years with decimals: April 2025 is 2025.25. */
   bar: {
-    lane: "training" | "work" | "associations";
+    /** path: studies and jobs, one after the other, in one unbroken band. */
+    lane: "path" | "associations";
     label: L;
     from: number;
     /** null: still going on. */
     to: number | null;
     /** Length written under the bar: « 4 ans ». */
     measure?: L;
-    /** The bar is too short for its label, which goes under it. */
-    below?: boolean;
+    /** Learning alone after `to`, until this date: a hatched stretch. */
+    selfTaughtUntil?: number;
+    /** The bar is too short for its label, which goes above it. */
+    above?: boolean;
   };
 }
 

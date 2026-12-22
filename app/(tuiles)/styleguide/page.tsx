@@ -899,7 +899,7 @@ export default function StyleguidePage() {
                       },
                       {
                         label: "Un poste en cours",
-                        from: 2024.2,
+                        from: 2024,
                         to: null,
                         glaze: "vert",
                       },
