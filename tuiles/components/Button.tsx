@@ -48,7 +48,7 @@ export function Button({
   );
 }
 
-/** A link that looks like a button: goes somewhere. Internal paths use next/link. */
+/** A link that looks like a button: goes somewhere. Internal paths use next/link, except a file to download. */
 export function ButtonLink({
   href,
   variant,
@@ -61,7 +61,7 @@ export function ButtonLink({
     "href"
   >) {
   const cls = buttonClass(variant, className, size);
-  if (href.startsWith("/") && !href.startsWith("//")) {
+  if (href.startsWith("/") && !href.startsWith("//") && !rest.download) {
     return (
       <Link href={href} className={cls} {...rest}>
         {children}

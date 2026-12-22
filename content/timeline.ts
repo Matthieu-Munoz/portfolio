@@ -51,8 +51,8 @@ export const timeline: readonly TimelineEntry[] = [
     org: "Digitale Deluxe",
     place: "Besançon",
     text: {
-      fr: "Refontes, reprises de code et maintenance pour les clients de l’agence. Entré intégrateur, je suis devenu chef de projet, notamment sur la refonte de l’ECM.",
-      en: "Redesigns, code takeovers and maintenance for the agency’s clients. I joined as a web developer and became a project lead, notably on the ECM redesign.",
+      fr: "Refontes, reprises de code et maintenance sur plus de quinze plateformes web, de SPIP à Next.js. Entré intégrateur, je suis devenu chef de projet, notamment sur la refonte de l’ECM.",
+      en: "Redesigns, code takeovers and maintenance on more than fifteen web platforms, from SPIP to Next.js. I joined as a web developer and became a project lead, notably on the ECM redesign.",
     },
     glaze: "vert",
     bar: {

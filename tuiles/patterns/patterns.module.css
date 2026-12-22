@@ -32,7 +32,8 @@
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
 }
 
 @media (width >= 56rem) {
@@ -50,9 +51,13 @@
 
 .entries {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(21.25rem, 100%), 1fr));
-  gap: 3.5rem 3rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+  gap: clamp(3.5rem, 6vw, 5rem) 3rem;
   margin-block-start: clamp(3.5rem, 7vw, 6rem);
+}
+/* The first project takes the whole row. */
+.entries > :first-child {
+  grid-column: 1 / -1;
 }
 
 /* ---------- Comment je travaille ---------- */

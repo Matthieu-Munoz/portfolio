@@ -5,10 +5,11 @@ import {
   cv,
   type Locale,
   pick,
+  routes,
   site,
 } from "../../content";
+import { ButtonLink } from "../components/Button";
 import { Container } from "../components/Layout";
-import { PrintButton } from "../components/PrintButton";
 import { Title } from "../components/Title";
 import styles from "./Cv.module.css";
 
@@ -44,7 +45,14 @@ export function Cv({ locale }: { locale: Locale }) {
         </Title>
         <div className={styles.head}>
           <p className={styles.headline}>{t(cv.headline)}</p>
-          <PrintButton>{t(cv.print)}</PrintButton>
+          <ButtonLink
+            href={routes(locale).cvPdf}
+            variant="secondary"
+            download
+            data-print="hide"
+          >
+            {t(cv.download)}
+          </ButtonLink>
         </div>
         <p className={styles.summary}>{t(cv.summary)}</p>
         <ul

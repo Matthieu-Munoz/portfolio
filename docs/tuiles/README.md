@@ -32,7 +32,7 @@ tuiles/
   styles/base.css         reset, type, links, focus, theme mapping, forced colours, print
   components/             Title, Roof, Tile, Skyline, ProjectEntry, Weighted, Cote, Rive,
                           CareerDrawing, CareerList, Facts, Fiche, Figure, Shot,
-                          Button, TextLink, Tag, Note, Mark, CopyButton, PrintButton,
+                          Button, TextLink, Tag, Note, Mark, CopyButton,
                           ContactBand, SiteHeader, SiteFooter, SeedRoof, LostRoof,
                           ThemeToggle, Layout (Container, Band, Section, Beside, SkipLink)
   patterns/               Document, SiteChrome, Hero, ProjectsSection, MethodSection,

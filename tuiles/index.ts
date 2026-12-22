@@ -37,7 +37,6 @@ export {
 export { LostRoof } from "./components/LostRoof";
 export { Mark, type MarkProps } from "./components/Mark";
 export { Note, type NoteProps, Pending } from "./components/Note";
-export { PrintButton } from "./components/PrintButton";
 export {
   ProjectEntry,
   type ProjectEntryProps,

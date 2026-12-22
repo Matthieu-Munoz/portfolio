@@ -34,6 +34,10 @@ export interface Project {
   /** Public site. null when there is none any more. */
   url: string | null;
   repo?: string;
+  /** The one outside link on its card: the place that shows the work best. */
+  visit: { href: string; label: L };
+  /** Under the card's screenshot, when it shows something I did not build. */
+  coverNote?: L;
   stack: readonly string[];
   /** Its house on the skyline: outline, share of the width, height in px (340 at most). */
   roof: { shape: RoofShape; width: number; height: number };

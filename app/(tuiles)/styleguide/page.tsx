@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
-import { pick, site, sortedProjects, timeline } from "@/content";
+import { coverOf, pick, site, sortedProjects, timeline } from "@/content";
 import { Button, ButtonLink } from "@/tuiles/components/Button";
 import { CareerDrawing } from "@/tuiles/components/CareerDrawing";
 import { CareerList } from "@/tuiles/components/CareerList";
@@ -204,6 +204,18 @@ const TYPE: {
 const LAY_FRAMES = [1, 2, 3, 5, 7, 9] as const;
 
 const SPACE = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
+
+const sampleShot = (slug: string) => {
+  const c = coverOf(slug);
+  return (
+    c && {
+      src: c.src,
+      width: c.width,
+      height: c.height,
+      alt: pick(c.alt, "fr"),
+    }
+  );
+};
 
 export default function StyleguidePage() {
   const projects = sortedProjects();
@@ -790,11 +802,11 @@ export default function StyleguidePage() {
 
             <Sample
               title="Projet"
-              note="Le même projet en mots. La tuile prend la glaçure de fond de son toit."
-              code={`<ProjectEntry name="Pocket" meta="Projet personnel, 2026" summary="…" tags={["…"]} href="/projets/pocket" labels={labels} />`}
+              note="Le même projet en carte. La capture vient de l’étude de cas, la tuile prend la glaçure de fond de son toit. Un clic n’importe où ouvre le projet."
+              code={`<ProjectEntry name="Pocket" meta="Projet personnel, 2026" summary="…" tags={["…"]} href="/projets/pocket" shot={shot} visit={{ href: "…", label: "Voir le code" }} labels={labels} />`}
             >
               <div className={styles.covers}>
-                {projects.slice(0, 2).map((p) => (
+                {projects.slice(1, 3).map((p) => (
                   <ProjectEntry
                     key={p.slug}
                     name={p.name}
@@ -802,6 +814,11 @@ export default function StyleguidePage() {
                     summary={pick(p.summary, "fr")}
                     tags={p.stack}
                     href={`/projets/${p.slug}`}
+                    shot={sampleShot(p.slug)}
+                    visit={{
+                      href: p.visit.href,
+                      label: pick(p.visit.label, "fr"),
+                    }}
                     labels={{ read: "Lire le projet", tools: "Outils" }}
                   />
                 ))}

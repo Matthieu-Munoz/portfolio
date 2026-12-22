@@ -42,7 +42,6 @@ The seed is the project `name` from `content/projects.ts`, exactly. Renaming a p
 | Pocket                | zigzag  | ochre | green, black | 6, 5          |
 | Le Dé Masqué          | lozenge | ochre | green, black | 12, 6         |
 | ECM France            | zigzag  | green | wine, ochre  | 8, 4          |
-| Digitale Deluxe       | zigzag  | green | wine, black  | 10, 5         |
 
 Run `node -e 'import("./tuiles/roof/roof.ts").then(m => console.log(m.planRoof("Name")))'` to see the plan for a new name. If two projects end up with nearly the same roof, change nothing in the generator: their outlines tell them apart.
 
@@ -50,15 +49,15 @@ Run `node -e 'import("./tuiles/roof/roof.ts").then(m => console.log(m.planRoof("
 
 `shape` cuts the drawing with a `clip-path` (`Roof.module.css`). A project keeps the same one everywhere: it is content, `project.roof` in `content/projects.ts`, with its share of the skyline's width and its height.
 
-| Shape    | Looks like                    | Used by                          |
-| -------- | ----------------------------- | -------------------------------- |
-| `hipped` | A wide trapezium              | iCarsoft France                  |
-| `steep`  | A narrower, steeper trapezium | The site itself, Le Dé Masqué    |
-| `gable`  | A triangle                    | Pocket, ECM France, the 404      |
-| `tower`  | Walls under a pointed top     | Aphantasia Club, Digitale Deluxe |
-| `wide`   | A long, low trapezium         | « Votre toit », in the footer    |
-| `arrow`  | A band ending in a point      | « Projet suivant »               |
-| `band`   | The plain rectangle           | The phone menu, the styleguide   |
+| Shape    | Looks like                    | Used by                        |
+| -------- | ----------------------------- | ------------------------------ |
+| `hipped` | A wide trapezium              | iCarsoft France                |
+| `steep`  | A narrower, steeper trapezium | The site itself, Le Dé Masqué  |
+| `gable`  | A triangle                    | Pocket, ECM France, the 404    |
+| `tower`  | Walls under a pointed top     | Aphantasia Club                |
+| `wide`   | A long, low trapezium         | « Votre toit », in the footer  |
+| `arrow`  | A band ending in a point      | « Projet suivant »             |
+| `band`   | The plain rectangle           | The phone menu, the styleguide |
 
 ## Variants
 

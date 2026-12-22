@@ -13,7 +13,7 @@ export interface SiteChromeProps {
   otherHref: string;
   /** URL prefix, for previews. */
   base?: string;
-  /** The contact band closes the home page and the CV. */
+  /** The contact band closes every page but the legal notice and the 404. */
   contact?: boolean;
   children: ReactNode;
 }

@@ -1,12 +1,6 @@
-import type { CaseStudy } from "../types";
+import type { Block, CaseStudy } from "../types";
 import { icarsoftFrance } from "./icarsoft-france.ts";
-import {
-  aphantasiaClub,
-  digitaleDeluxe,
-  ecmFrance,
-  leDeMasque,
-  pocket,
-} from "./others.ts";
+import { aphantasiaClub, ecmFrance, leDeMasque, pocket } from "./others.ts";
 
 export const caseStudies: readonly CaseStudy[] = [
   icarsoftFrance,
@@ -14,8 +8,14 @@ export const caseStudies: readonly CaseStudy[] = [
   pocket,
   leDeMasque,
   ecmFrance,
-  digitaleDeluxe,
 ];
 
 export const caseStudyBySlug = (slug: string) =>
   caseStudies.find((c) => c.slug === slug);
+
+/** The first wide screenshot of a case study, also shown on the project's card. */
+export const coverOf = (slug: string) =>
+  caseStudyBySlug(slug)?.blocks.find(
+    (b): b is Extract<Block, { type: "image" }> =>
+      b.type === "image" && b.width > b.height,
+  );

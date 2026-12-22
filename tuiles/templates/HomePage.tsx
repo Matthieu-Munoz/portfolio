@@ -31,7 +31,11 @@ export function HomePage({
           href: r.section("projects"),
           label: pick(site.hero.primary, locale),
         }}
-        secondary={{ href: r.cv, label: pick(site.hero.secondary, locale) }}
+        secondary={{
+          href: r.section("contact"),
+          label: pick(site.hero.secondary, locale),
+        }}
+        link={{ href: r.cv, label: pick(site.hero.cv, locale) }}
       />
       <ProjectsSection locale={locale} routes={r} />
       <MethodSection locale={locale} routes={r} />

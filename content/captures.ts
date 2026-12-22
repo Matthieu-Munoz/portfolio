@@ -78,13 +78,6 @@ export const captures: readonly Capture[] = [
     shows: "The same page on a phone: the theme was written phone first.",
   },
   {
-    id: "digitale-deluxe-accueil",
-    url: "https://www.digitaledeluxe.fr",
-    device: "desktop",
-    shows: "The agency's own site, which I built with the team.",
-    settle: 2500,
-  },
-  {
     id: "pocket-web",
     device: "desktop",
     shows:

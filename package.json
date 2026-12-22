@@ -18,6 +18,7 @@
     "tokens:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tuiles/tokens/build.ts --check",
     "content:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON content/pending.ts",
     "sources": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gather.ts",
+    "cv:pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/cv-pdf.ts",
     "capture": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/capture.ts",
     "verify": "pnpm tokens:check && pnpm typecheck && pnpm lint && pnpm test && pnpm content:check --strict && pnpm build"
   },

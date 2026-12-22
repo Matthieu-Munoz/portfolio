@@ -68,7 +68,12 @@ Every project as a house on one line, each a link to its case study.
 
 ## ProjectEntry
 
-A project in words, under a thick line: tile, name, role and years, two sentences, tools, « Lire le projet ». The tile takes the base glaze of the project's roof. The skyline is the picture, this is the text; both lead to the same page.
+A project as a card, under a thick line: screenshot, tile and name, role and years, two sentences, tools, two links. The tile takes the base glaze of the project's roof.
+
+- `shot`: the first wide screenshot of the case study (`coverOf(slug)`), as it is, with its own alt text. `caption` only when the picture needs a word of context: Le Dé Masqué shows the café's site, which Matthieu did not build.
+- `visit`: the one outside link, `project.visit`: the live site, or the public code when the live app opens on a sign-in page (Pocket).
+- `wide`: the whole row from 56rem, picture beside words. The first project only.
+- The case study link covers the card, so a click on the picture works; the outside link stays above it. Do not add a third link.
 
 ## Weighted
 
@@ -120,12 +125,12 @@ The single key figure of a case study, huge, on the ochre band, with its cote.
 
 Every button ends in two points, like a tile seen from the side.
 
-| Prop                | Type                                               | Default     |                                       |
-| ------------------- | -------------------------------------------------- | ----------- | ------------------------------------- |
-| `variant`           | `"primary" \| "secondary" \| "inverse" \| "green"` | `"primary"` |                                       |
-| `size`              | `"normal" \| "small" \| "large"`                   | `"normal"`  | 56 px (52 on phones), 44, 80          |
-| `href` (ButtonLink) | `string`                                           | required    | Internal paths go through `next/link` |
-| `disabled` (Button) | `boolean`                                          |             |                                       |
+| Prop                | Type                                               | Default     |                                                                                |
+| ------------------- | -------------------------------------------------- | ----------- | ------------------------------------------------------------------------------ |
+| `variant`           | `"primary" \| "secondary" \| "inverse" \| "green"` | `"primary"` |                                                                                |
+| `size`              | `"normal" \| "small" \| "large"`                   | `"normal"`  | 56 px (52 on phones), 44, 80                                                   |
+| `href` (ButtonLink) | `string`                                           | required    | Internal paths go through `next/link`; with `download`, a plain link to a file |
+| `disabled` (Button) | `boolean`                                          |             |                                                                                |
 
 `buttonClass(variant, extra?, size?)` gives the class string for other elements.
 
@@ -173,13 +178,9 @@ Copies a value and confirms in a bubble that is also the `role="status"` live re
 
 Never disabled while confirming. The bubble clears after a moment. A repeated message gets a trailing no-break space so VoiceOver reads it again.
 
-## PrintButton (client)
-
-`<PrintButton>Imprimer ou enregistrer en PDF</PrintButton>`: calls `window.print()`, hidden on paper. Used on the CV.
-
 ## ContactBand
 
-The wine band: one huge word, the address, « Copier l’adresse » and « Écrire un e-mail » stacked on the right. It closes the home page and the CV. `email: null` shows a `Pending` placeholder instead of an address and hides the copy button. `id` for the anchor.
+The wine band: one huge word, the address, « Copier l’adresse » and « Écrire un e-mail » stacked on the right. It closes every page but the legal notice and the 404. `email: null` shows a `Pending` placeholder instead of an address and hides the copy button. `id` for the anchor.
 
 ## SiteHeader
 

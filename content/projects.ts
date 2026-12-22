@@ -1,4 +1,6 @@
-import type { Project } from "./types";
+import type { L, Project } from "./types";
+
+const SITE: L = { fr: "Voir le site", en: "Visit the site" };
 
 /**
  * Every project, with its house on the skyline. Facts: content/sources.ts.
@@ -17,6 +19,7 @@ export const projects: readonly Project[] = [
       en: "The store of iCarsoft’s official French distributor. I proposed and led its move from WiziShop to Shopify Plus, and I write the apps that complete it: delivery, vehicle compatibility, VAT, invoices.",
     },
     url: "https://www.icarsoft-france.fr",
+    visit: { href: "https://www.icarsoft-france.fr", label: SITE },
     stack: [
       "Shopify Plus",
       "TypeScript",
@@ -24,7 +27,7 @@ export const projects: readonly Project[] = [
       "PostgreSQL",
       "Discourse",
     ],
-    roof: { shape: "hipped", width: 26, height: 290 },
+    roof: { shape: "hipped", width: 29, height: 290 },
     order: 1,
   },
   {
@@ -41,8 +44,9 @@ export const projects: readonly Project[] = [
       en: "The French non-profit on aphantasia, the absence of mental images, which I co-founded in 2021. I built its site, its encyclopedia and A-Quest, a questionnaire that asks for neither name nor email.",
     },
     url: "https://aphantasiaclub.com",
+    visit: { href: "https://aphantasiaclub.com", label: SITE },
     stack: ["Next.js", "TypeScript", "Drizzle", "PostgreSQL", "Docker"],
-    roof: { shape: "tower", width: 18, height: 340 },
+    roof: { shape: "tower", width: 21, height: 340 },
     order: 2,
   },
   {
@@ -57,8 +61,13 @@ export const projects: readonly Project[] = [
     },
     url: "https://pocket-app.fr",
     repo: "https://github.com/Matthieu-Munoz/Pocket",
+    // The live app opens on a sign-in page: the public code shows more.
+    visit: {
+      href: "https://github.com/Matthieu-Munoz/Pocket",
+      label: { fr: "Voir le code", en: "See the code" },
+    },
     stack: ["TypeScript", "Next.js", "Expo", "React Native", "PostgreSQL"],
-    roof: { shape: "gable", width: 13, height: 230 },
+    roof: { shape: "gable", width: 15, height: 230 },
     order: 3,
   },
   {
@@ -75,8 +84,16 @@ export const projects: readonly Project[] = [
       en: "The internal tools of Dijon’s non-profit board-game café, made for a team of volunteers: a Discord bot for shifts, a volunteer directory, and a membership app in development.",
     },
     url: "https://de-masque.net",
+    visit: {
+      href: "https://de-masque.net",
+      label: { fr: "Voir le site du café", en: "Visit the café’s site" },
+    },
+    coverNote: {
+      fr: "Le site public du café. Mes outils sont réservés aux bénévoles.",
+      en: "The café’s public site. My tools are for volunteers only.",
+    },
     stack: ["Next.js", "TypeScript", "SQLite", "Drizzle", "discord.js"],
-    roof: { shape: "steep", width: 17, height: 265 },
+    roof: { shape: "steep", width: 20, height: 265 },
     order: 4,
   },
   {
@@ -94,28 +111,10 @@ export const projects: readonly Project[] = [
       en: "The redesign of a work-study business school’s site. I led it on the agency side, from scoping to launch, and wrote the WordPress theme, designed mobile first.",
     },
     url: "https://www.ecm-france.fr",
+    visit: { href: "https://www.ecm-france.fr", label: SITE },
     stack: ["WordPress", "Timber", "Vite", "Tailwind CSS"],
-    roof: { shape: "gable", width: 12, height: 200 },
+    roof: { shape: "gable", width: 15, height: 200 },
     order: 5,
-  },
-  {
-    slug: "digitale-deluxe",
-    name: "Digitale Deluxe",
-    kind: "agency",
-    org: "Digitale Deluxe",
-    role: {
-      fr: "Développeur intégrateur, puis chef de projet",
-      en: "Web developer, then project lead",
-    },
-    years: { fr: "2022–2025", en: "2022–2025" },
-    summary: {
-      fr: "Deux ans et demi en agence web, sur plus de quinze plateformes web : refontes, reprises de code et maintenance, de SPIP à Next.js. Entré intégrateur, j’en suis reparti chef de projet.",
-      en: "Two and a half years at a web agency, on more than fifteen web platforms: redesigns, code takeovers and maintenance, from SPIP to Next.js. I joined as a web developer and left as a project lead.",
-    },
-    url: "https://www.digitaledeluxe.fr",
-    stack: ["WordPress", "Drupal", "Joomla", "SPIP", "Laravel", "Next.js"],
-    roof: { shape: "tower", width: 14, height: 250 },
-    order: 6,
   },
 ];
 

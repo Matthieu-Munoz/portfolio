@@ -24,7 +24,7 @@ SiteHeader      mark + name · Projets Parcours Contact CV [English] ◆     (ph
 <main id="contenu">
   …page…
 </main>
-ContactBand     wine: « Écrire », address, copy, write      (home and CV only)
+ContactBand     wine: « Écrire », address, copy, write      (not on the legal notice or the 404)
 SiteFooter      forge: Votre toit · GitHub, LinkedIn, Mentions légales · the name across the page
 ```
 
@@ -36,12 +36,12 @@ Everything after the skip link, header included, sits in one `<ViewTransition>` 
 Matthieu
 Munoz                                             ▲ small roof (steep)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   the line
-Lead, first words in black          Status · [Voir les projets] [Lire le CV]
+Lead, first words in black          [Voir les projets] [M’écrire] Lire le CV · Status
 
 Projets                 intro                              Section #projets, ground
-  ▟▙  ▲  ▲  ▟▙  ▲  ▲      Skyline: six houses on a line
+  ▟▙  ▲  ▲  ▟▙  ▲  ▲      Skyline: five houses on a line
 ━━━━━━━━━━━━━━━━━━━━━━
-  six ProjectEntry                                        3 columns from 56rem
+  ProjectEntry, iCarsoft on the whole row                 then 2 columns from 56rem
 
 ▓▓ Comment je travaille ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓      Section #methode, green
    three habits: symbol + h3 + paragraph
@@ -57,8 +57,8 @@ Parcours                intro                              Section #parcours, gr
 ContactBand #contact
 ```
 
-- `Hero`: `Title size="name"` with the site's roof, the lead, the status, two buttons (primary to `#projets`, secondary to the CV).
-- `ProjectsSection`: `Skyline` then one `ProjectEntry` per project, all from `sortedProjects()`. Every project has a case study; the skyline's roof travels to it (`roof-<slug>`). There is no client list: the agency years have their own case study (`digitale-deluxe`), which speaks of volume and range without naming clients.
+- `Hero`: `Title size="name"` with the site's roof, the lead, two buttons (primary to `#projets`, secondary to `#contact`), a link to the CV, then the status. The buttons come before the status so they show on a phone without scrolling.
+- `ProjectsSection`: `Skyline` then one `ProjectEntry` per project, all from `sortedProjects()`. Every project has a case study; the skyline's roof travels to it (`roof-<slug>`). There is no client list, and the agency years are a job, not a project: they are in the career. The old `digitale-deluxe` addresses redirect there (`next.config.ts`).
 - `MethodSection`: `site.method.items`, each under a symbol: a tile, its empty place, four tiles together.
 - `JourneySection`: `CareerDrawing` and `CareerList` from `timeline`. The axis (first year, last year, years written) is set at the top of the file: move the end when the year changes.
 - `AboutSection`: `site.about.items` as `Facts`, on stone.
@@ -73,6 +73,7 @@ Lead (chapô)                    │ Fiche: Rôle, Période, Équipe, En ligne
 Bands, in reading order
 ░░ Projet suivant ░░ next project's name, role · [Lire le projet →]
 ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▶  its roof as an arrow, reaching the edge on hover
+ContactBand
 SiteFooter
 ```
 
@@ -89,7 +90,7 @@ SiteFooter
 
 A coloured band ends in a rive over whatever follows it, except between two bands of the same colour.
 
-`NextProject` is one link: the whole band, with a button drawn in it. A case study has no contact band; it ends on the next project.
+`NextProject` is one link: the whole band, with a button drawn in it. The contact band follows it, so a reader who came straight to a case study can write.
 
 Recommended block order for a full case study: lead and fiche, image, « Le point de départ », « Ce qui bloquait », « Ce que j’ai fait », figure, « Les décisions qui comptent », « Comment j’ai travaillé », tools, « Ce qui reste privé ». `content/case-studies/icarsoft-france.ts` is the reference.
 
@@ -103,7 +104,7 @@ Recommended block order for a full case study: lead and fiche, image, « Le poin
 
 ```
 Title compact: Matthieu Munoz, site roof
-Headline                                              [Imprimer ou enregistrer en PDF]
+Headline                                                          [Télécharger en PDF]
 Summary (lead size), contact links (email, site, GitHub, LinkedIn)
 ┌ Expérience   period | title, org, place, bullets   ┐ ┌ Compétences  grouped lists  ┐
 └ Engagements  same list                            ┘ │ Formation    period, title  │
@@ -112,7 +113,7 @@ ContactBand
 ```
 
 - Two columns from 56rem, one below. Entries are `period | content` from 40rem.
-- `PrintButton` (client) calls `window.print()`; the browser dialog also saves a PDF.
+- The button downloads `public/files/matthieu-munoz-cv-<locale>.pdf`, printed from this very page by `pnpm build && pnpm cv:pdf` (it fails unless each fits on one page). `pnpm test` fails when the CV's words or layout change and the PDFs were not printed again.
 - Paper: `@page` A4 in `base.css`; the CV's own `@media print` block sets every size in points and lays out with flex and block, because Chrome overlaps grid items split across pages. Header, contact band and footer carry `data-print="hide"`; roofs and tiles are hidden too, and the title prints as plain letters. Headings get a little more room between letters and words, so software that reads the PDF does not glue them together. Contact links carry `data-bare` so print does not repeat their URL.
 - Check after any change to `content/cv.ts`: both languages must print on one page, in Chrome (headless: `--print-to-pdf`, then count pages) and in Safari (File, Print). Safari is the tight one: it prints the same points about 6 % larger, and an overflow sends both columns to page 2.
 

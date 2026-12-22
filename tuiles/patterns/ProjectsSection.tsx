@@ -1,4 +1,5 @@
 import {
+  coverOf,
   type Locale,
   pick,
   type Routes,
@@ -10,7 +11,7 @@ import { ProjectEntry } from "../components/ProjectEntry";
 import { Skyline } from "../components/Skyline";
 import styles from "./patterns.module.css";
 
-/** Projets: every project as a roof on one line, then the same ones in words. */
+/** Projets: every project as a roof on one line, then the same ones as cards, the first one wide. */
 export function ProjectsSection({
   locale,
   routes: r,
@@ -37,20 +38,34 @@ export function ProjectsSection({
         }))}
       />
       <div className={styles.entries}>
-        {all.map((p) => (
-          <ProjectEntry
-            key={p.slug}
-            name={p.name}
-            meta={`${pick(p.role, locale)}, ${pick(p.years, locale)}`}
-            summary={pick(p.summary, locale)}
-            tags={p.stack}
-            href={r.project(p.slug)}
-            labels={{
-              read: pick(site.projects.read, locale),
-              tools: pick(site.ui.tools, locale),
-            }}
-          />
-        ))}
+        {all.map((p, i) => {
+          const cover = coverOf(p.slug);
+          return (
+            <ProjectEntry
+              key={p.slug}
+              wide={i === 0}
+              shot={
+                cover && {
+                  src: cover.src,
+                  width: cover.width,
+                  height: cover.height,
+                  alt: pick(cover.alt, locale),
+                  caption: p.coverNote && pick(p.coverNote, locale),
+                }
+              }
+              visit={{ href: p.visit.href, label: pick(p.visit.label, locale) }}
+              name={p.name}
+              meta={`${pick(p.role, locale)}, ${pick(p.years, locale)}`}
+              summary={pick(p.summary, locale)}
+              tags={p.stack}
+              href={r.project(p.slug)}
+              labels={{
+                read: pick(site.projects.read, locale),
+                tools: pick(site.ui.tools, locale),
+              }}
+            />
+          );
+        })}
       </div>
     </Section>
   );

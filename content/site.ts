@@ -14,7 +14,7 @@ export const site = {
   email: "matthieu.munoz.pro@gmail.com" as string | null,
   links: {
     github: "https://github.com/Matthieu-Munoz",
-    linkedin: "https://www.linkedin.com/in/matthieu-munoz-798b33184",
+    linkedin: "https://www.linkedin.com/in/matthieu-munoz",
   },
 
   role: {
@@ -50,14 +50,15 @@ export const site = {
       en: "Open to remote freelance projects, on evenings and weekends: a Shopify store, a web app, an internal tool or an existing site to take over. I also work at ALP Distribution.",
     },
     primary: { fr: "Voir les projets", en: "See the projects" },
-    secondary: { fr: "Lire le CV", en: "Read the CV" },
+    secondary: { fr: "M’écrire", en: "Get in touch" },
+    cv: { fr: "Lire le CV", en: "Read the CV" },
   } satisfies Record<string, L>,
 
   projects: {
     title: { fr: "Projets", en: "Projects" },
     intro: {
-      fr: "Une boutique Shopify Plus et ses applications, des outils pour deux associations, une appli de budget, et mes années en agence.",
-      en: "A Shopify Plus store and its apps, tools for two non-profits, a budgeting app, and my agency years.",
+      fr: "Une boutique Shopify Plus et ses applications, des outils pour deux associations, une appli de budget, et le site d’une école refait en agence.",
+      en: "A Shopify Plus store and its apps, tools for two non-profits, a budgeting app, and a school’s site rebuilt at an agency.",
     },
     read: { fr: "Lire le projet", en: "Read the project" },
     skyline: {
@@ -183,7 +184,6 @@ export const site = {
     facts: { fr: "Fiche du projet", en: "Project facts" },
     next: { fr: "Projet suivant", en: "Next project" },
     back: { fr: "Tous les projets", en: "All projects" },
-    visit: { fr: "Voir le site", en: "Visit the site" },
   } satisfies Record<string, L>,
 
   footer: {

@@ -22,6 +22,8 @@ export function routes(locale: Locale, base = "") {
     section: (id: keyof typeof ids) => `${root}/#${ids[id]}`,
     project: (slug: string) => `${root}/${fr ? "projets" : "projects"}/${slug}`,
     cv: `${root}/cv`,
+    /** Printed from the CV page by `pnpm cv:pdf`. A file: never under `base`. */
+    cvPdf: `/files/matthieu-munoz-cv-${locale}.pdf`,
     legal: `${root}/${fr ? "mentions-legales" : "legal"}`,
     /** Same page in the other language. Pass the path segments after the locale root. */
     other: (path: "home" | "cv" | "legal" | { project: string }) => {

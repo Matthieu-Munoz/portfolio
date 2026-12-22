@@ -9,7 +9,7 @@ Matthieu talks to you, in the first person, the way he would explain a project o
 - **The reader is a client or a recruiter who has never heard of him.** In a few seconds they need: what he does, the proof, whether he is available. The hero and « En bref » answer that and nothing else. Lead with iCarsoft France, the strongest proof. Freelance work is offered alongside the job at ALP.
 - **Results and responsibility before lessons.** « J’ai mené », « j’ai proposé », « j’ai construit », not « j’ai appris ». Claim only what the site shows.
 - **The same fact, the same words.** A role, a status or a date reads the same on the home page, the case study, the career and the CV. An unfinished tool says « en développement » everywhere.
-- **What was done, then how.** A project page says what he built and what it shows about his work. Each project carries one aspect: iCarsoft the business apps around a store, Aphantasia Club building for a sensitive subject, Pocket product thinking and craft, Le Dé Masqué tools for volunteers, ECM front-end from an art director’s mock-ups, Digitale Deluxe taking over other people’s code.
+- **What was done, then how.** A project page says what he built and what it shows about his work. Each project carries one aspect: iCarsoft the business apps around a store, Aphantasia Club building for a sensitive subject, Pocket product thinking and craft, Le Dé Masqué tools for volunteers, ECM front-end from an art director’s mock-ups.
 - **No user counts, no vanity numbers.** Members, traffic, commits, test counts: out. A number stays only when it describes the work itself (53 questions, five seconds).
 - **No punchline formula.** Do not end paragraphs on a wink. Warmth comes from the way things are told, not from a closing joke. A light line is fine when it is true and comes naturally; one or two on the whole site is plenty.
 - **Aphantasia, in its place.** Always defined on first use (« l’absence d’images mentales »). It has its project page, which carries the invitation for talks, and two sentences in « Montrer tôt ». Not in the hero, the SEO text, the contact band or the CV summary.
@@ -44,7 +44,7 @@ Meta lines join with commas, never middle dots: « Lead développeur, depuis 202
 Defined in `content/types.ts`.
 
 - `L<T>`: `{ fr, en }`. Every visible string.
-- `Project`: `slug`, `name` (also the roof seed), `kind`, `org?`, `role`, `years`, `summary` (one or two sentences), `url` (null when no public site), `stack`, `roof` (its house on the skyline: `shape`, `width` as a share of the row, `height` in px, 340 at most), `order`.
+- `Project`: `slug`, `name` (also the roof seed), `kind`, `org?`, `role`, `years`, `summary` (one or two sentences), `url` (null when no public site), `visit` (the outside link on its card), `coverNote?` (under the card's screenshot, when it shows something he did not build), `stack`, `roof` (its house on the skyline: `shape`, `width` as a share of the row, `height` in px, 340 at most), `order`.
 - `CaseStudy`: `slug`, `lead`, `facts` (term/detail, detail null → « à compléter »), `blocks`, `next` (slug).
 - `Block`: `text`, `list`, `figure` (value, caption, `source`, an id from `content/sources.ts`, and `sourceLabel`, the same source in words for the reader), `decisions` (answer null → pending), `tools`, `private`, `pending` (a whole block still to write), `image` (src under `/images/projects/`, width, height, alt, caption).
 - `TimelineEntry`: `period`, `title`, `org`, `place?`, `text?`, `glaze` (vert web work, noir workshop, ocre training, lie associations), `bar` (its place on the career drawing: `lane`, `label`, `from` and `to` in years with decimals, `to: null` when it still goes on, `measure?`, `selfTaughtUntil?`, `above?`).
@@ -74,7 +74,8 @@ None of these is needed to ship. Ask Matthieu, add his answer to `content/source
 
 1. **The workshop.** One piece he drew at the Ateliers Saint-Jacques that he can name, and whether a photo can be shown.
 2. **Pocket on Android.** The phone shots are the web app at phone size; a real Android capture (the Pocket repo has `scripts/finish/android-shots.mjs`) would show the Android app.
-3. **ECM and Digitale Deluxe.** What was hard on ECM, and two or three anonymised agency stories, would give those pages a shape of their own.
+3. **ECM.** What was hard, and what changed for the school, would give that page a shape of its own.
+4. **iCarsoft France.** One measured result of the move to Shopify Plus that ALP agrees to publish: load time, orders, or hours saved.
 
 ## CV and legal notice
 

@@ -13,6 +13,7 @@
 | `pnpm content:check`        | Lists every fact still « à compléter ». `--strict` exits 1 if any                                      |
 | `pnpm sources`              | Snapshots public pages and measures local repos into `docs/sources/`                                   |
 | `pnpm capture`              | Retakes the screenshots in `content/captures.ts` (system Chrome, banners refused)                      |
+| `pnpm cv:pdf`               | Prints the CV pages to `public/files/` (needs `pnpm build` first; system Chrome)                       |
 | `pnpm build`                | Production build (static pages, standalone output)                                                     |
 | `pnpm verify`               | The local CI: tokens:check, typecheck, lint, test, content:check --strict, build                       |
 

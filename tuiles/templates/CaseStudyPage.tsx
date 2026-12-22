@@ -12,7 +12,7 @@ import {
 } from "../patterns/CaseStudy";
 import { SiteChrome } from "../patterns/SiteChrome";
 
-/** A case study page. No contact band: it ends on the next project. Calls notFound() for an unknown slug. */
+/** A case study page. It ends on the next project, then the contact band. Calls notFound() for an unknown slug. */
 export function CaseStudyPage({
   locale,
   slug,
@@ -32,7 +32,6 @@ export function CaseStudyPage({
       locale={locale}
       otherHref={r.other({ project: slug })}
       base={base}
-      contact={false}
     >
       <article>
         <CaseStudyHeader

@@ -31,9 +31,9 @@ export const cv = {
     fr: "Développeur web depuis 2022, je mène des projets du cadrage à la mise en production : boutique Shopify Plus et ses applications, outils internes en TypeScript. Avant le code, quatre ans en bureau d’études dans un atelier de ferronnerie d’art.",
     en: "Web developer since 2022, I take projects from scoping to production: a Shopify Plus store and its apps, internal tools in TypeScript. Before code, four years in the design office of an art metalwork workshop.",
   } satisfies L,
-  print: {
-    fr: "Imprimer ou enregistrer en PDF",
-    en: "Print or save as PDF",
+  download: {
+    fr: "Télécharger en PDF",
+    en: "Download as PDF",
   } satisfies L,
   contactLabel: { fr: "Coordonnées", en: "Contact details" } satisfies L,
   headings: {

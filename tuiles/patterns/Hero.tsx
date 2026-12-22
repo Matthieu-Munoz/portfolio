@@ -1,5 +1,6 @@
 import { ButtonLink } from "../components/Button";
 import { Container } from "../components/Layout";
+import { TextLink } from "../components/TextLink";
 import { Title } from "../components/Title";
 import { Weighted } from "../components/Weighted";
 import styles from "./patterns.module.css";
@@ -13,9 +14,11 @@ export interface HeroProps {
   status?: string;
   primary?: { href: string; label: string };
   secondary?: { href: string; label: string };
+  /** A quieter third way, as a link beside the buttons. */
+  link?: { href: string; label: string };
 }
 
-/** Home opening: the name on its line with a small roof, who and where, two ways on. */
+/** Home opening: the name on its line with a small roof, who and where, the ways on. */
 export function Hero({
   seed,
   name,
@@ -23,6 +26,7 @@ export function Hero({
   status,
   primary,
   secondary,
+  link,
 }: HeroProps) {
   return (
     <Container className={styles.hero}>
@@ -37,7 +41,6 @@ export function Hero({
           <Weighted>{lead}</Weighted>
         </p>
         <div className={styles.heroSide}>
-          {status ? <p className={styles.status}>{status}</p> : null}
           {primary || secondary ? (
             <div className={styles.actions}>
               {primary ? (
@@ -48,8 +51,14 @@ export function Hero({
                   {secondary.label}
                 </ButtonLink>
               ) : null}
+              {link ? (
+                <TextLink href={link.href} tone="ink">
+                  {link.label}
+                </TextLink>
+              ) : null}
             </div>
           ) : null}
+          {status ? <p className={styles.status}>{status}</p> : null}
         </div>
       </div>
     </Container>

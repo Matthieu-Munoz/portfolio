@@ -6,10 +6,12 @@ import {
   bindRanges,
   bindShortHyphens,
   caseStudies,
+  coverOf,
   frenchSpacing,
   LOCALES,
   pick,
   projects,
+  routes,
   site,
   timeline,
 } from "./index.ts";
@@ -180,6 +182,22 @@ describe("content", () => {
         assert.equal(b.width, log[id].width, `${c.slug}: ${id} width`);
         assert.equal(b.height, log[id].height, `${c.slug}: ${id} height`);
       }
+  });
+
+  it("gives every project card a wide screenshot", () => {
+    for (const p of projects) assert.ok(coverOf(p.slug), `${p.slug}: no cover`);
+  });
+
+  it("offers a PDF CV printed from the current CV", async () => {
+    const { existsSync, readFileSync } = await import("node:fs");
+    const { cvFingerprint, LOG } = await import("../scripts/cv-pdf.ts");
+    for (const l of ["fr", "en"] as const)
+      assert.ok(existsSync(`public${routes(l).cvPdf}`), `no PDF for ${l}`);
+    assert.equal(
+      JSON.parse(readFileSync(LOG, "utf8")).fingerprint,
+      cvFingerprint(),
+      "the CV changed: run pnpm build && pnpm cv:pdf",
+    );
   });
 
   it("points images at files that exist, with alt text", async () => {
