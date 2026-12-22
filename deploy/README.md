@@ -1,6 +1,6 @@
 # Deploying Portfolio
 
-Target: Ubuntu 24.04 VPS `<server-ip>` (shared with other personal apps), domain `matthieu-mnz.fr` served through the Cloudflare Tunnel `vps-main`.
+Target: Ubuntu 24.04 VPS (shared with other personal apps; its address stays out of this public repo), domain `matthieu-mnz.fr` served through the Cloudflare Tunnel `vps-main`.
 
 ## 1. Deploy user and SSH access (once)
 
@@ -16,7 +16,7 @@ cat ~/.ssh/portfolio_vps.pub
 ```sshconfig
 # ~/.ssh/config
 Host portfolio-vps
-    HostName <server-ip>
+    HostName <VPS_ADDRESS>
     User portfolio-deploy
     IdentityFile ~/.ssh/portfolio_vps
     IdentitiesOnly yes
@@ -40,11 +40,11 @@ sudo install -d -o portfolio-deploy -g portfolio-deploy /opt/portfolio
 ssh portfolio-vps 'bash -s' < deploy/setup-vps.sh
 ```
 
-Populate `/opt/portfolio/.env.production` with `WEB_PORT=3600` and the `NEXT_PUBLIC_*` keys (Mapbox, EmailJS, Fullpage).
+Populate `/opt/portfolio/.env.production` from `.env.production.example` (`WEB_PORT` and `NEXT_PUBLIC_SITE_URL`).
 
 ## 3. Public hostname (Cloudflare Tunnel `vps-main`)
 
-The VPS publishes its apps through the remotely-managed Cloudflare Tunnel `vps-main` (`<tunnel-id>`); ports 80/443 and CloudPanel are not in the path, and Cloudflare terminates HTTPS.
+The VPS publishes its apps through the remotely-managed Cloudflare Tunnel `vps-main`; ports 80/443 and CloudPanel are not in the path, and Cloudflare terminates HTTPS.
 
 1. In Cloudflare DNS for `matthieu-mnz.fr`, delete the legacy Vercel `@` record (`www.matthieu-mnz.fr` CNAME to the tunnel is already created).
 2. In **Cloudflare Dashboard → Networking → Tunnels → `vps-main` → Public Hostname → Add a public hostname**:

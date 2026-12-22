@@ -51,6 +51,13 @@ export const sources: readonly Source[] = [
       "O'clock started as soon as he arrived in Dijon and ended in July 2022 (not May). He then kept training on his own until he started at Digitale Deluxe in October 2022. He left Digitale Deluxe and started at ALP directly, with no gap. Supersedes the dates in bio-spec and cv-pdf.",
   },
   {
+    id: "matthieu-freelance-2026-12",
+    kind: "statement",
+    title: "Matthieu's freelance status and availability, 22 December 2026",
+    trust:
+      "Registered as a sole trader (entrepreneur individuel) since 28 April 2025, SIRET 94209833600012, as in the public business register. Takes freelance work on evenings and weekends, remotely, alongside ALP.",
+  },
+  {
     id: "aphantasia-club-association",
     kind: "page",
     title: "Aphantasia Club, the association page",

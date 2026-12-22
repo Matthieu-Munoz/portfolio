@@ -42,12 +42,12 @@ export const site = {
 
   hero: {
     lead: {
-      fr: "**Je suis lead développeur à Dijon,** et je mène des projets web du cadrage à la mise en production. J’ai fait passer la boutique iCarsoft France sur Shopify Plus, et j’écris les applications qui la complètent : livraison, compatibilité véhicules, TVA, factures. Avant le web, j’ai passé quatre ans dans un atelier de ferronnerie d’art, à dessiner des pièces et à programmer les machines qui les fabriquaient.",
-      en: "**I’m a lead developer in Dijon, France,** and I take web projects from scoping to production. I moved the iCarsoft France store to Shopify Plus, and I write the apps that complete it: delivery, vehicle compatibility, VAT, invoices. Before the web, I spent four years in an art metalwork workshop, drawing parts and programming the machines that made them.",
+      fr: "**Lead développeur à Dijon : Shopify Plus, et les applications qu’une boutique n’a pas d’origine.** Seul développeur de l’équipe, j’ai fait passer la boutique iCarsoft France de WiziShop à Shopify Plus en juillet 2026, et j’ai écrit ses applications : dates de livraison, compatibilité véhicules, TVA européenne, factures Factur-X.",
+      en: "**Lead developer in Dijon, France: Shopify Plus, and the apps a store doesn’t come with.** As the team’s only developer, I moved the iCarsoft France store from WiziShop to Shopify Plus in July 2026, and wrote its apps: delivery dates, vehicle compatibility, EU VAT, Factur-X invoices.",
     },
     status: {
-      fr: "En poste chez ALP Distribution, et ouvert à côté aux missions en freelance : boutique Shopify, application web, outil interne ou site existant à reprendre.",
-      en: "Employed at ALP Distribution, and open to freelance projects alongside: a Shopify store, a web app, an internal tool or an existing site to take over.",
+      fr: "Ouvert aux missions en freelance à distance, le soir et le week-end : boutique Shopify, application web, outil interne ou site existant à reprendre. Je travaille aussi chez ALP Distribution.",
+      en: "Open to remote freelance projects, on evenings and weekends: a Shopify store, a web app, an internal tool or an existing site to take over. I also work at ALP Distribution.",
     },
     primary: { fr: "Voir les projets", en: "See the projects" },
     secondary: { fr: "Lire le CV", en: "Read the CV" },
@@ -95,12 +95,12 @@ export const site = {
       },
       {
         title: {
-          fr: "Des agents de code, tout relu",
-          en: "Coding agents, all reviewed",
+          fr: "Des agents de code, sur spécification",
+          en: "Coding agents, working from a spec",
         },
         body: {
-          fr: "J’utilise des agents de code tous les jours. J’écris la spécification, je choisis l’architecture et je pose les tests ; ils écrivent une bonne partie du code, et je relis tout. Ce qui part en production reste sous ma responsabilité. Pocket, dont le code est public, est construit de cette façon.",
-          en: "I use coding agents every day. I write the spec, choose the architecture and set the tests; they write a good part of the code, and I read all of it. What goes to production is my responsibility. Pocket, whose code is public, is built this way.",
+          fr: "J’utilise des agents de code tous les jours. J’écris la spécification, je choisis l’architecture et je pose les tests ; ils écrivent une bonne partie du code, et je contrôle le résultat avant la mise en production, qui reste sous ma responsabilité. Pocket, dont le code est public, est construit de cette façon : ils en ont écrit la plus grande partie.",
+          en: "I use coding agents every day. I write the spec, choose the architecture and set the tests; they write a good part of the code, and I check the result before it goes to production, which stays my responsibility. Pocket, whose code is public, is built this way: they wrote most of it.",
         },
       },
     ],

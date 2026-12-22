@@ -27,10 +27,12 @@ export const legal = {
         fr: [
           "Ce site est le portfolio personnel de Matthieu Munoz, développeur à Dijon.",
           "Directeur de la publication : Matthieu Munoz. Contact : {email}.",
+          "Activité en freelance : Matthieu Munoz, entrepreneur individuel (EI), SIRET 94209833600012.",
         ],
         en: [
           "This site is the personal portfolio of Matthieu Munoz, a developer in Dijon, France.",
           "Publication director: Matthieu Munoz. Contact: {email}.",
+          "Freelance business: Matthieu Munoz, sole trader (entrepreneur individuel, EI), SIRET 94209833600012.",
         ],
       },
     },
