@@ -53,7 +53,7 @@
   --font-size-wordmark: clamp(2.125rem, 11vw, 10.375rem);
   --font-size-menu: 3.25rem;
   --font-size-overline: clamp(1.75rem, 3.2vw, 2.75rem);
-  --font-size-address: clamp(1.375rem, 3.4vw, 3rem);
+  --font-size-address: clamp(1.0625rem, max(3.4vw, min(5.2vw, 1.375rem)), 3rem);
   --font-size-statement: clamp(1.625rem, 2.6vw, 2.375rem);
   --font-size-subtitle: 2rem;
   --font-size-fact: 1.5rem;

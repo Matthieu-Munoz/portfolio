@@ -31,6 +31,11 @@ export const site = {
       fr: "Lead développeur à Dijon : migration vers Shopify Plus, applications Shopify et outils internes en TypeScript, du cadrage à la mise en production. Ouvert aux missions en freelance.",
       en: "Lead developer in Dijon, France: Shopify Plus migration, Shopify apps and internal tools in TypeScript, from scoping to production. Open to freelance projects.",
     },
+    /** What he does, on the share images of the home page and the CV. */
+    share: {
+      fr: "Shopify Plus, et les applications qu’une boutique n’a pas d’origine.",
+      en: "Shopify Plus, and the apps a store doesn’t come with.",
+    },
   } satisfies Record<string, L>,
 
   nav: {

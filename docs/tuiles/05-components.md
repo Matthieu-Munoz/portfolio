@@ -194,7 +194,7 @@ The breakpoint is fixed in CSS because there are four short links whose width is
 
 ## SiteFooter
 
-The forge at the bottom of every page: « Votre toit », GitHub, LinkedIn and the legal notice, « Fait à Dijon, en 2026. », and the name across the whole width. Always Nuit.
+The forge at the bottom of every page: GitHub, LinkedIn and the legal notice, « Fait à Dijon, en 2026. », and the name across the whole width. Always Nuit. `seed` adds « Votre toit »; `SiteChrome` passes it on the home page only.
 
 ## SeedRoof (client)
 

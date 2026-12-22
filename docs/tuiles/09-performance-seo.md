@@ -39,9 +39,13 @@ Titles use a comma, not a pipe or dash, and come from `content/`. The root layou
 - `openGraph`: `type: "website"` (home) or `"article"` (case study), `locale` `fr_FR` / `en_GB`, `siteName`.
 - `robots`: index everything public; the styleguide stays `noindex` and is removed from the sitemap.
 
+## Security headers
+
+In `next.config.ts`, on every response: a Content-Security-Policy that only allows the site itself, HSTS for one year, no framing, no camera, microphone or location. A third-party script, font, image or embed is blocked until it is added to `csp`. The policy keeps `'unsafe-inline'` because static pages cannot carry nonces. PDFs under `/files/` are left out of it. `www` redirects to the bare domain.
+
 ## Share images
 
-`tuiles/og.tsx` exports `shareImage({ seed, shape, title, subtitle })` and `shareSize` (1200 × 630). It is set like the page: the title on its line with its tile, the project's own roof standing beside it, one line below, in Chaux colours.
+`tuiles/og.tsx` exports `shareImage({ seed, shape, title, pitch, subtitle })` and `shareSize` (1200 × 630). It is set like the page: the title on its line with its tile, the project's own roof standing beside it, one line below, in Chaux colours. `pitch` adds what it is about, in black, above that line: the home page and the CV use `site.seo.share`.
 
 ```tsx
 // app/(fr)/projets/[slug]/opengraph-image.tsx

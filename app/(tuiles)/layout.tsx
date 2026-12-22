@@ -3,8 +3,7 @@ import type { ReactNode } from "react";
 import { TuilesDocument } from "@/tuiles/patterns/Document";
 
 /*
- * Root layout of the styleguide (/styleguide, noindex, disallowed in
- * robots.txt). The site itself lives in app/(fr) and app/(en).
+ * Root layout of the styleguide (/styleguide, noindex). The site itself lives in app/(fr) and app/(en).
  */
 
 export const metadata: Metadata = {

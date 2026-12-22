@@ -13,7 +13,7 @@ Design
 Content
 
 - [ ] All copy in `content/`, both languages, voice of [08](08-content.md).
-- [ ] No invented fact. Unknowns are `null` or `pending`, visible on the page.
+- [ ] No invented fact. Unknowns are `null`, visible on the page.
 - [ ] French typography: apostrophes ’, minus −, ranges 2023–2025, no manual spaces before punctuation (pick does it).
 - [ ] Image alt text per language; width and height set.
 
@@ -38,7 +38,7 @@ Code
 - [x] CV prints on one A4 page in Chrome and in WebKit, Safari's engine.
 - [x] Legal notice complete (publisher, host, data).
 - [x] Metadata, canonical and hreflang on every page; share images render; JSON-LD on home.
-- [x] Sitemap lists every public URL in both languages; robots disallows `/styleguide`.
+- [x] Sitemap lists every public URL in both languages; `/styleguide` is `noindex` and not blocked in robots.
 - [x] 404 in French and English, including unmatched URLs.
 - [x] Lighthouse mobile within the budgets of [09](09-performance-seo.md) (December 2026, local production build: 100 everywhere, LCP 1.1 s, CLS 0); zero axe violations.
 - [ ] Listen to the home page and one case study with VoiceOver.

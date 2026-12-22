@@ -46,7 +46,7 @@ Defined in `content/types.ts`.
 - `L<T>`: `{ fr, en }`. Every visible string.
 - `Project`: `slug`, `name` (also the roof seed), `kind`, `org?`, `role`, `years`, `summary` (one or two sentences), `url` (null when no public site), `visit` (the outside link on its card), `coverNote?` (under the card's screenshot, when it shows something he did not build), `stack`, `roof` (its house on the skyline: `shape`, `width` as a share of the row, `height` in px, 340 at most), `order`.
 - `CaseStudy`: `slug`, `lead`, `facts` (term/detail, detail null → « à compléter »), `blocks`, `next` (slug).
-- `Block`: `text`, `list`, `figure` (value, caption, `source`, an id from `content/sources.ts`, and `sourceLabel`, the same source in words for the reader), `decisions` (answer null → pending), `tools`, `private`, `pending` (a whole block still to write), `image` (src under `/images/projects/`, width, height, alt, caption).
+- `Block`: `text`, `list`, `figure` (value, caption, `source`, an id from `content/sources.ts`, and `sourceLabel`, the same source in words for the reader), `tools`, `image` (src under `/images/projects/`, width, height, alt, caption).
 - `TimelineEntry`: `period`, `title`, `org`, `place?`, `text?`, `glaze` (vert web work, noir workshop, ocre training, lie associations), `bar` (its place on the career drawing: `lane`, `label`, `from` and `to` in years with decimals, `to: null` when it still goes on, `measure?`, `selfTaughtUntil?`, `above?`).
 - `Source`: `id`, `kind` (statement, document, page, repo), `title`, `trust` (what it is trusted for), `url?`, `path?`. In `content/sources.ts`.
 - `Capture`: `id` (`<slug>-<what>`, also the file name), `url`, `device`, `shows`, `dismiss?`, `hide?`, `settle?`, `cookieEnv?`. In `content/captures.ts`.
@@ -57,7 +57,7 @@ Defined in `content/types.ts`.
 
 ## The pending workflow
 
-1. A fact you do not have is `null` (or a `{ type: "pending" }` block with a note saying what is missing).
+1. A fact you do not have is `null`.
 2. It renders as a dashed « à compléter » on the page, so nobody mistakes a gap for a fact.
 3. `pnpm content:check` lists every gap. `pnpm content:check --strict` exits 1 if any remain; it runs in `pnpm verify`, so the site never ships with a gap.
 4. Fill the fact in `content/`, the placeholder disappears.

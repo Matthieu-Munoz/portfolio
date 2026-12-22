@@ -25,7 +25,7 @@ SiteHeader      mark + name · Projets Parcours Contact CV [English] ◆     (ph
   …page…
 </main>
 ContactBand     wine: « Écrire », address, copy, write      (not on the legal notice or the 404)
-SiteFooter      forge: Votre toit · GitHub, LinkedIn, Mentions légales · the name across the page
+SiteFooter      forge: Votre toit (home only) · GitHub, LinkedIn, Mentions légales · the name across the page
 ```
 
 Everything after the skip link, header included, sits in one `<ViewTransition>` boundary (`<div data-page>`, at least the viewport tall): each navigation dissolves the new page in over the old one, which holds still. The header is inside and needs no name of its own: identical on both pages, it never changes a pixel under a dissolve, and a named header would jump when the new page opens scrolled to an anchor. See [03](03-theming-and-motion.md#motion).
@@ -79,14 +79,13 @@ SiteFooter
 
 `caseSections()` (`tuiles/patterns/case-sections.ts`, tested) groups the blocks of `content/` into bands, so a case study is written as a plain list of blocks and gets its rhythm for free:
 
-| Block                                   | Becomes                                                                       |
-| --------------------------------------- | ----------------------------------------------------------------------------- |
-| `image`, wider than tall                | `WideShot` on the forge                                                       |
-| `image`, taller than wide               | `PhoneShot` on stone, beside the list just before or after it                 |
-| `list`                                  | `Beside` with a `TileList`, on stone                                          |
-| `figure`                                | `Figure` on ochre                                                             |
-| `text`, `decisions`, `pending`, `tools` | `Beside` on the ground. `tools` right after a `text` closes that text instead |
-| `private`                               | `Note tone="private"`                                                         |
+| Block                     | Becomes                                                                       |
+| ------------------------- | ----------------------------------------------------------------------------- |
+| `image`, wider than tall  | `WideShot` on the forge                                                       |
+| `image`, taller than wide | `PhoneShot` on stone, beside the list just before or after it                 |
+| `list`                    | `Beside` with a `TileList`, on stone                                          |
+| `figure`                  | `Figure` on ochre                                                             |
+| `text`, `tools`           | `Beside` on the ground. `tools` right after a `text` closes that text instead |
 
 A coloured band ends in a rive over whatever follows it, except between two bands of the same colour.
 
@@ -131,4 +130,4 @@ Same templates with `locale="en"`. Copy is in every `L` value. The `(en)` root l
 
 ## Styleguide
 
-`/styleguide` (its own root layout in `app/(tuiles)`, noindex, disallowed in `robots.txt`) shows every component with the real content and links to every page in both languages.
+`/styleguide` (its own root layout in `app/(tuiles)`, noindex; `robots.txt` leaves it open so crawlers can read that) shows every component with the real content and links to every page in both languages.

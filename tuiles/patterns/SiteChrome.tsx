@@ -93,11 +93,15 @@ export function SiteChrome({
               { href: site.links.linkedin, label: "LinkedIn" },
               { href: r.legal, label: t(site.footer.legal) },
             ]}
-            seed={{
-              title: t(site.footer.roofTitle),
-              label: t(site.footer.roofLabel),
-              initial: t(site.footer.roofSeed),
-            }}
+            seed={
+              current === "home"
+                ? {
+                    title: t(site.footer.roofTitle),
+                    label: t(site.footer.roofLabel),
+                    initial: t(site.footer.roofSeed),
+                  }
+                : undefined
+            }
             labels={{ nav: t(site.footer.nav) }}
           />
         </div>

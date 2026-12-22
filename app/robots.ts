@@ -3,7 +3,8 @@ import { siteUrl } from "./_lib/meta";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", allow: "/", disallow: "/styleguide" },
+    // /styleguide is not blocked: a crawler has to read it to see its noindex.
+    rules: { userAgent: "*", allow: "/" },
     sitemap: `${siteUrl}/sitemap.xml`,
   };
 }

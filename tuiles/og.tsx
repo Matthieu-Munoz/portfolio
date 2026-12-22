@@ -45,7 +45,9 @@ export interface ShareImageOptions {
   shape?: RoofShape;
   /** Stands on the line, as on the page. Keep it under 24 characters. */
   title: string;
-  /** One line under it. */
+  /** What it is about, in black under the line. Two lines at most, about 80 characters. */
+  pitch?: string;
+  /** One line at the bottom. */
   subtitle?: string;
 }
 
@@ -98,6 +100,7 @@ export async function shareImage(options: ShareImageOptions) {
   const { seed, shape = "steep" } = options;
   const title = plain(options.title);
   const subtitle = options.subtitle ? plain(options.subtitle) : undefined;
+  const pitch = options.pitch ? plain(options.pitch) : undefined;
   const { color } = palettes.chaux;
   const lines = titleWidth(title) <= 4.2 ? [title] : splitTitle(title);
   const dotted = lines.findIndex((l) => l.includes("i"));
@@ -110,7 +113,7 @@ export async function shareImage(options: ShareImageOptions) {
     background: color.highlight,
     transform: "rotate(45deg)",
   };
-  const fonts = await loadRubik(`${title}ı${subtitle ?? ""}`);
+  const fonts = await loadRubik(`${title}ı${pitch ?? ""}${subtitle ?? ""}`);
   return new ImageResponse(
     <div
       style={{
@@ -189,7 +192,23 @@ export async function shareImage(options: ShareImageOptions) {
         {/* biome-ignore lint/performance/noImgElement: satori renders plain img only */}
         <img src={roofImage(seed, shape)} {...ROOF} alt="" />
       </div>
-      <div style={{ display: "flex", marginTop: 32, fontSize: 36 }}>
+      {pitch ? (
+        <div
+          style={{
+            display: "flex",
+            marginTop: 32,
+            fontSize: 44,
+            fontWeight: 900,
+            lineHeight: 1.15,
+            letterSpacing: "-0.01em",
+          }}
+        >
+          {pitch}
+        </div>
+      ) : null}
+      <div
+        style={{ display: "flex", marginTop: pitch ? 16 : 32, fontSize: 36 }}
+      >
         {subtitle ?? ""}
       </div>
     </div>,

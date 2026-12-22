@@ -15,7 +15,7 @@ export type CaseSection =
   | {
       kind: "words";
       tone: "ground";
-      block: Of<"text" | "decisions" | "private" | "pending" | "tools">;
+      block: Of<"text" | "tools">;
       tools: Of<"tools"> | null;
     };
 

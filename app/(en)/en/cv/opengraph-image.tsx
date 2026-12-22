@@ -9,6 +9,7 @@ export default function Image() {
   return shareImage({
     seed: site.seed,
     title: site.name,
+    pitch: pick(site.seo.share, "en"),
     subtitle: `${pick(cv.title, "en")}, ${pick(cv.headline, "en")}`,
   });
 }

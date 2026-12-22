@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {
-  type Block,
   type CaseStudy,
   type L,
   type Locale,
@@ -13,7 +12,7 @@ import { buttonClass } from "../components/Button";
 import { Fiche } from "../components/Fiche";
 import { Figure } from "../components/Figure";
 import { Band, Beside, Container, type Tone } from "../components/Layout";
-import { Note, Pending } from "../components/Note";
+import { Pending } from "../components/Note";
 import { Roof } from "../components/Roof";
 import { PhoneShot, WideShot } from "../components/Shot";
 import { TagList } from "../components/Tag";
@@ -82,32 +81,6 @@ export function CaseStudyHeader({ locale, project, study, routes: r }: Props) {
       </div>
     </Container>
   );
-}
-
-/** What goes beside, or under, the heading of a block of words. */
-function Words({ block, locale }: { block: Block; locale: Locale }) {
-  const t = (v: L) => pick(v, locale);
-  switch (block.type) {
-    case "text":
-      return pick(block.body, locale).map((p) => <p key={p}>{p}</p>);
-    case "decisions":
-      return block.items.map((d) => (
-        <div key={d.question.fr} className={styles.decision}>
-          <h3>{t(d.question)}</h3>
-          <p>{d.answer ? t(d.answer) : <Pending />}</p>
-        </div>
-      ));
-    case "tools":
-      return <TagList items={block.items} />;
-    case "pending":
-      return (
-        <p>
-          <Pending>{t(block.note)}</Pending>
-        </p>
-      );
-    default:
-      return null;
-  }
 }
 
 function SectionView({
@@ -198,20 +171,14 @@ function SectionView({
     }
     case "words": {
       const { block, tools } = section;
-      if (block.type === "private")
-        return (
-          <Container className={styles.caseBand}>
-            <Note title={t(block.title)} tone="private" headingLevel={2}>
-              {pick(block.body, locale).map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </Note>
-          </Container>
-        );
       return (
         <Container as="section" className={styles.caseBand}>
           <Beside title={t(block.title)}>
-            <Words block={block} locale={locale} />
+            {block.type === "tools" ? (
+              <TagList items={block.items} />
+            ) : (
+              pick(block.body, locale).map((p) => <p key={p}>{p}</p>)
+            )}
             {tools ? (
               <TagList items={tools.items} label={t(tools.title)} />
             ) : null}

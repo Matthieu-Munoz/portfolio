@@ -22,7 +22,7 @@ Target: WCAG 2.2 AA on every page, in both languages and both themes. Most of it
 
 ## Structure rules for page authors
 
-- One `h1` per page, in `Title`. Sections and case study blocks get `h2`, project entries, habits and decisions `h3`.
+- One `h1` per page, in `Title`. Sections and case study blocks get `h2`, project entries and habits `h3`.
 - Do not skip heading levels.
 - The drawn i of a title is one real letter under a drawn one: the text is there once, and `aria-label` says it whole.
 - A drawing never stands alone: `CareerDrawing` needs `CareerList`, `Skyline` needs the entries in words.

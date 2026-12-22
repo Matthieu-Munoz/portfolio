@@ -84,14 +84,7 @@ export type Block =
       /** The same source in words, shown under the caption. */
       sourceLabel: L;
     }
-  | {
-      type: "decisions";
-      title: L;
-      items: readonly { question: L; answer: L | null }[];
-    }
   | { type: "tools"; title: L; items: readonly string[] }
-  | { type: "private"; title: L; body: L<readonly string[]> }
-  | { type: "pending"; title: L; note: L }
   | {
       type: "image";
       src: string;

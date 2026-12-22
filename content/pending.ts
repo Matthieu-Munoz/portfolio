@@ -1,6 +1,5 @@
 /**
- * Lists every fact still to write: a missing email, null fact details,
- * `pending` blocks and unanswered decisions. A project without a public site
+ * Lists every fact still to write: a missing email or null fact details. A project without a public site
  * (`url: null`) or a registry row without a recorded tool (`tech: null`) is a
  * known fact, not a gap.
  *   pnpm content:check            prints the list, exits 0
@@ -25,22 +24,6 @@ export function findPending(): PendingItem[] {
     for (const f of c.facts) {
       if (f.detail === null)
         out.push({ where: `case study ${c.slug} › facts`, what: f.term.fr });
-    }
-    for (const b of c.blocks) {
-      if (b.type === "pending")
-        out.push({
-          where: `case study ${c.slug}`,
-          what: `${b.title.fr}: ${b.note.fr}`,
-        });
-      if (b.type === "decisions") {
-        for (const d of b.items) {
-          if (d.answer === null)
-            out.push({
-              where: `case study ${c.slug} › decisions`,
-              what: d.question.fr,
-            });
-        }
-      }
     }
   }
   return out;
