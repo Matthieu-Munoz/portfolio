@@ -20,8 +20,8 @@ export interface SkylineHouse {
 
 /**
  * Every project as a roof on one line, like a row of houses. Each roof
- * lifts on hover and leads to its case study. Under 900 px the row scrolls
- * sideways.
+ * lifts on hover and leads to its case study. Not shown under
+ * 56rem, where the entries say it all.
  */
 export function Skyline({
   houses,

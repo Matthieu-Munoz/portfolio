@@ -18,6 +18,10 @@ export const projects: readonly Project[] = [
       fr: "La boutique du distributeur officiel d’iCarsoft en France. J’ai proposé et mené son passage de WiziShop à Shopify Plus, et j’écris les applications qui la complètent : livraison, compatibilité véhicules, TVA, factures.",
       en: "The store of iCarsoft’s official French distributor. I proposed and led its move from WiziShop to Shopify Plus, and I write the apps that complete it: delivery, vehicle compatibility, VAT, invoices.",
     },
+    share: {
+      fr: "La boutique Shopify Plus du distributeur français d’iCarsoft, et ses applications.",
+      en: "The Shopify Plus store of iCarsoft’s French distributor, and its private apps.",
+    },
     url: "https://www.icarsoft-france.fr",
     visit: { href: "https://www.icarsoft-france.fr", label: SITE },
     stack: [
@@ -49,6 +53,10 @@ export const projects: readonly Project[] = [
       fr: "L’association française sur l’aphantasie, l’absence d’images mentales, que j’ai cofondée en 2021. J’en ai construit le site, l’encyclopédie et A-Quest, un questionnaire qui ne demande ni nom ni e-mail.",
       en: "The French non-profit on aphantasia, the absence of mental images, which I co-founded in 2021. I built its site, its encyclopedia and A-Quest, a questionnaire that asks for neither name nor email.",
     },
+    share: {
+      fr: "L’association française sur l’aphantasie : son site et son questionnaire, A-Quest.",
+      en: "The French non-profit on aphantasia: its site and its questionnaire, A-Quest.",
+    },
     url: "https://aphantasiaclub.com",
     visit: { href: "https://aphantasiaclub.com", label: SITE },
     stack: ["Next.js", "TypeScript", "Drizzle", "PostgreSQL", "Docker"],
@@ -70,6 +78,10 @@ export const projects: readonly Project[] = [
     summary: {
       fr: "Une appli de budget pour le web et Android, que j’ai conçue et que j’utilise tous les jours. Chiffrée de bout en bout, elle marche hors ligne, et noter une dépense doit prendre quelques secondes.",
       en: "A budgeting app for the web and Android, which I designed and use every day. It’s end-to-end encrypted, works offline, and logging an expense should take a few seconds.",
+    },
+    share: {
+      fr: "Une appli de budget pour le web et Android, chiffrée de bout en bout.",
+      en: "An end-to-end encrypted budgeting app for the web and Android.",
     },
     url: "https://pocket-app.fr",
     repo: "https://github.com/Matthieu-Munoz/Pocket",
@@ -100,6 +112,10 @@ export const projects: readonly Project[] = [
     summary: {
       fr: "Les outils internes du café ludique associatif de Dijon, pensés pour une équipe de bénévoles : un bot Discord pour les plannings, un trombinoscope, et une appli d’adhésion en cours de développement.",
       en: "The internal tools of Dijon’s non-profit board-game café, made for a team of volunteers: a Discord bot for shifts, a volunteer directory, and a membership app in development.",
+    },
+    share: {
+      fr: "Des outils internes pour les bénévoles du café ludique associatif de Dijon.",
+      en: "Internal tools for the volunteers of Dijon’s non-profit board-game café.",
     },
     url: "https://de-masque.net",
     visit: {
@@ -133,6 +149,10 @@ export const projects: readonly Project[] = [
     summary: {
       fr: "La refonte du site d’une école de commerce en alternance. Je l’ai menée côté agence, du cadrage à la mise en ligne, et j’ai écrit le thème WordPress, conçu d’abord pour le téléphone.",
       en: "The redesign of a work-study business school’s site. I led it on the agency side, from scoping to launch, and wrote the WordPress theme, designed mobile first.",
+    },
+    share: {
+      fr: "Le site d’une école de commerce en alternance, refait d’abord pour le téléphone.",
+      en: "A work-study business school’s site, rebuilt mobile first.",
     },
     url: "https://www.ecm-france.fr",
     visit: { href: "https://www.ecm-france.fr", label: SITE },

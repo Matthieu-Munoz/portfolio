@@ -119,8 +119,8 @@ export const site = {
       en: "Web developer since 2022, lead since 2025. Before that, training in industrial design, then four years in the design office of an art metalwork workshop.",
     },
     drawing: {
-      fr: "Le parcours dessiné à l’échelle, de 2012 à aujourd’hui",
-      en: "The career drawn to scale, from 2012 to today",
+      fr: "Le parcours dessiné à l’échelle, de 2012 à aujourd’hui. Tout est dit dans la liste qui suit.",
+      en: "The career drawn to scale, from 2012 to today. The list below says it all.",
     },
     turn: {
       fr: "Fin 2021 : Dijon, nouveau métier",
@@ -129,10 +129,6 @@ export const site = {
     path: { fr: "Formation et métier", en: "Training and work" },
     associations: { fr: "Associations", en: "Associations" },
     year: { fr: "1 an", en: "1 year" },
-    scale: {
-      fr: "Échelle : cette longueur vaut un an. Les détails sont dans la liste qui suit.",
-      en: "Scale: this length is one year. The details are in the list below.",
-    },
   } satisfies Record<string, L>,
 
   about: {

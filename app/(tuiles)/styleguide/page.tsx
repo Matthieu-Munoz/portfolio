@@ -914,7 +914,7 @@ export default function StyleguidePage() {
             <Sample
               title="Dessin du parcours"
               note="À l’échelle : un an, une longueur. Le dessin est décoratif pour les lecteurs d’écran ; la liste dit tout."
-              code={`<CareerDrawing from={2012} to={2027} years={years} lanes={lanes} marker={marker} scale={scale} label="…" />`}
+              code={`<CareerDrawing from={2012} to={2027} years={years} lanes={lanes} marker={marker} scale="1 an" label="…" />`}
             >
               <CareerDrawing
                 from={2020}
@@ -922,7 +922,7 @@ export default function StyleguidePage() {
                 years={[2020, 2023, 2027]}
                 label="Dessin d’exemple"
                 marker={{ at: 2021, label: "Un repère" }}
-                scale={{ label: "1 an", name: "Échelle : un an." }}
+                scale="1 an"
                 lanes={[
                   {
                     label: "Métier",

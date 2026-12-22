@@ -3,6 +3,7 @@ import { type CSSProperties, Fragment } from "react";
 import type { Glaze } from "../roof/roof";
 import styles from "./CareerDrawing.module.css";
 import { Cote } from "./Cote";
+import { ScrollImage } from "./ScrollImage";
 
 export interface CareerBar {
   label: string;
@@ -33,8 +34,9 @@ export interface CareerDrawingProps {
   }[];
   /** The dashed line across the drawing. */
   marker: { at: number; label: string };
-  scale: { label: string; name: string };
-  /** Says what the drawing shows; the list under it has the details. */
+  /** Under the length of one year: « 1 an ». */
+  scale: string;
+  /** Read in place of the drawing: what it shows, and that the list under it has the details. */
   label: string;
 }
 
@@ -96,9 +98,8 @@ export function CareerDrawing({
   };
 
   return (
-    // biome-ignore lint/a11y/noNoninteractiveTabindex: it scrolls sideways on narrow screens, so the keyboard needs to reach it
-    <section className={styles.scroller} aria-label={label} tabIndex={0}>
-      <div className={styles.sheet} aria-hidden="true">
+    <ScrollImage label={label} className={styles.scroller}>
+      <div className={styles.sheet}>
         <div className={styles.drawing}>
           <div
             className={styles.marker}
@@ -132,10 +133,9 @@ export function CareerDrawing({
           ))}
         </div>
         <div className={styles.scale} style={span(from, from + 1)}>
-          <Cote>{scale.label}</Cote>
+          <Cote>{scale}</Cote>
         </div>
       </div>
-      <p className="visually-hidden">{scale.name}</p>
-    </section>
+    </ScrollImage>
   );
 }

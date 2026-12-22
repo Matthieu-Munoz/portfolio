@@ -31,6 +31,8 @@ export interface Project {
   years: L;
   /** One or two sentences: what it is, what I did. */
   summary: L;
+  /** What it is, on its share image: two lines at most, 85 characters. */
+  share: L;
   /** Public site. null when there is none any more. */
   url: string | null;
   repo?: string;

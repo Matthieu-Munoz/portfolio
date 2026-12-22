@@ -30,6 +30,7 @@ pnpm format      # biome check --write .
 pnpm test        # roof, contrast and content tests
 pnpm content:check --strict  # fails on any fact still « à compléter »
 pnpm build       # production standalone build
+pnpm a11y        # axe-core on every page of the build (system Chrome)
 pnpm verify      # all of the above: the local CI
 ```
 

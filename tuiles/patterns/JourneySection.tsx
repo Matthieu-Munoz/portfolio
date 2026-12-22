@@ -44,10 +44,7 @@ export function JourneySection({
         years={YEARS}
         label={pick(site.journey.drawing, locale)}
         marker={{ at: TURN, label: pick(site.journey.turn, locale) }}
-        scale={{
-          label: pick(site.journey.year, locale),
-          name: pick(site.journey.scale, locale),
-        }}
+        scale={pick(site.journey.year, locale)}
         lanes={[
           { label: pick(site.journey.path, locale), bars: bars("path") },
           {

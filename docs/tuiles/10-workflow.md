@@ -15,7 +15,8 @@
 | `pnpm capture`              | Retakes the screenshots in `content/captures.ts` (system Chrome, banners refused)                      |
 | `pnpm cv:pdf`               | Prints the CV pages to `public/files/` (needs `pnpm build` first; system Chrome)                       |
 | `pnpm build`                | Production build (static pages, standalone output)                                                     |
-| `pnpm verify`               | The local CI: tokens:check, typecheck, lint, test, content:check --strict, build                       |
+| `pnpm a11y`                 | axe-core on every page, both themes, two widths (needs `pnpm build` first; system Chrome)              |
+| `pnpm verify`               | The local CI: tokens:check, typecheck, lint, test, content:check --strict, build, a11y                 |
 
 CI runs on this machine, never on GitHub Actions. Run `pnpm verify` on the exact commit before a merge or a deploy, ideally in a clean worktree (`git worktree add ../portfolio-verify HEAD && cd ../portfolio-verify && pnpm install --frozen-lockfile && pnpm verify`).
 

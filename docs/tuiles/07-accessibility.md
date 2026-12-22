@@ -34,13 +34,14 @@ Target: WCAG 2.2 AA on every page, in both languages and both themes. Most of it
 
 ## Keyboard
 
-| Element      | Keys                                                                                                                                |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Menu (phone) | Tab to « Menu », Enter or Space opens, Tab through links, Escape closes and returns focus to the button. Clicking outside closes it |
-| Theme toggle | Enter or Space. Label states the action                                                                                             |
-| Copy button  | Enter or Space. Focus stays on the button                                                                                           |
-| Skyline      | Tab reaches each house, which lifts and scrolls into view; Enter follows it                                                         |
-| 404 tile     | One button, both ways. Focus stays on it, the status line says what happened                                                        |
+| Element        | Keys                                                                                                                                |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Menu (phone)   | Tab to « Menu », Enter or Space opens, Tab through links, Escape closes and returns focus to the button. Clicking outside closes it |
+| Theme toggle   | Enter or Space. Label states the action                                                                                             |
+| Copy button    | Enter or Space. Focus stays on the button                                                                                           |
+| Skyline        | Tab reaches each house, which lifts and scrolls into view; Enter follows it                                                         |
+| Career drawing | A Tab stop only where it scrolls (narrow screens); arrow keys scroll it                                                             |
+| 404 tile       | One button, both ways. Focus stays on it, the status line says what happened                                                        |
 
 ## Testing before a merge
 
@@ -49,4 +50,5 @@ Target: WCAG 2.2 AA on every page, in both languages and both themes. Most of it
 3. Zoom to 400 % at 1280 px wide: one column, nothing cut.
 4. Forced colours (Windows contrast theme or Chrome DevTools emulation): the page reads without roofs.
 5. `prefers-reduced-motion` and `prefers-color-scheme: dark` emulation in DevTools.
-6. Automated pass (axe DevTools or Lighthouse accessibility) on home, one case study, 404. Zero violations.
+
+The automated pass is `pnpm a11y` (`scripts/a11y.ts`), part of `pnpm verify`: axe-core in the system Chrome, on every public page of the production build (not `/styleguide`), in both languages, both themes, at 1280 and 375 px, phone menu open included. It fails on any violation of WCAG 2.2 A and AA or of axe's best practices, and when the career drawing takes a Tab stop it does not need. It replaces none of the five checks above, which a tool cannot do.

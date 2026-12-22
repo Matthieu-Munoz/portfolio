@@ -8,7 +8,7 @@ Measured on the production build, home page and one case study, mobile profile (
 | ------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | LCP                       | < 1.8 s                       | The LCP element is the title (system font fallback, then Rubik with metric-matched fallback), server rendered                   |
 | CLS                       | < 0.02                        | Roofs have a fixed box and titles a size computed on the server; images have width and height; font fallback is metric-adjusted |
-| INP                       | < 100 ms                      | Client JS is the theme switch, the menu auto-close, the copy button and the 404 tile                                            |
+| INP                       | < 100 ms                      | Client JS is the theme switch, the menu auto-close, the copy button, the drawing's Tab stop and the 404 tile                    |
 | HTML, home                | < 120 kB gzip                 | Roof base glaze is one SVG pattern; only motif tiles are paths                                                                  |
 | Client JS added by Tuiles | < 5 kB gzip                   | A few tiny client components                                                                                                    |
 | Fonts                     | 1 variable file, Latin subset | `next/font` self-hosts and preloads Rubik                                                                                       |
@@ -45,7 +45,7 @@ In `next.config.ts`, on every response: a Content-Security-Policy that only allo
 
 ## Share images
 
-`tuiles/og.tsx` exports `shareImage({ seed, shape, glazes, title, pitch, subtitle })` and `shareSize` (1200 × 630). It is set like the page: the title on its line with its tile, the project's own roof standing beside it, one line below, in Chaux colours. `pitch` adds what it is about, in black, above that line: the home page and the CV use `site.seo.share`.
+`tuiles/og.tsx` exports `shareImage({ seed, shape, glazes, title, pitch, subtitle })` and `shareSize` (1200 × 630). It is set like the page: the title on its line with its tile, the project's own roof standing beside it, one line below, in Chaux colours. `pitch` adds what it is about, in black, above that line: the home page and the CV use `site.seo.share`, a project its own `share`.
 
 ```tsx
 // app/(fr)/projets/[slug]/opengraph-image.tsx
@@ -68,6 +68,7 @@ export default async function Image({
     shape: p.roof.shape,
     glazes: p.roof.glazes,
     title: p.name,
+    pitch: pick(p.share, "fr"),
     subtitle: `${pick(p.role, "fr")}, ${pick(p.years, "fr")}`,
   });
 }
@@ -81,4 +82,4 @@ Home page: one JSON-LD `Person` (name, jobTitle, worksFor ALP Distribution, addr
 
 ## Sitemap and robots
 
-`app/sitemap.ts` lists home, CV, legal and every case study in both languages, with `alternates.languages`. `app/robots.ts` allows everything and disallows `/styleguide`.
+`app/sitemap.ts` lists home, CV, legal and every case study in both languages, with `alternates.languages`. `app/robots.ts` allows everything, `/styleguide` included: a crawler has to read that page to see its `noindex`.

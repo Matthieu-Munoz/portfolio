@@ -10,18 +10,14 @@
  * WebSocket. Cookie banners are refused, never accepted. sharp writes a
  * 1600-wide sRGB JPEG and the date goes to content/captures.log.json.
  */
-import { type ChildProcess, spawn } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { rm } from "node:fs/promises";
 import { join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import sharp from "sharp";
 import { type Capture, captures } from "../content/captures.ts";
+import { type Cdp, launch } from "./chrome.ts";
 
-const CHROME =
-  process.env.CHROME_PATH ??
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const LOG = "content/captures.log.json";
 
 const DEVICES = {
@@ -35,92 +31,6 @@ const PHONE_UA =
 /** Button labels that refuse or close a consent banner. Accepting is never on this list. */
 const REFUSE =
   /^(non|tout refuser|refuser( tout)?|refuser les cookies|continuer sans accepter|non merci|reject( all)?|decline( all)?|only necessary|nécessaires uniquement|uniquement les cookies nécessaires)$/i;
-
-/* --------------------------------------------------------- DevTools client */
-
-type Pending = { resolve: (v: unknown) => void; reject: (e: Error) => void };
-
-class Cdp {
-  #id = 0;
-  #pending = new Map<number, Pending>();
-  #listeners = new Set<(m: { method: string; sessionId?: string }) => void>();
-  #ws: WebSocket;
-  constructor(ws: WebSocket) {
-    this.#ws = ws;
-    ws.addEventListener("message", (e) => {
-      const msg = JSON.parse(String(e.data));
-      if (msg.id !== undefined) {
-        const p = this.#pending.get(msg.id);
-        this.#pending.delete(msg.id);
-        if (msg.error) p?.reject(new Error(msg.error.message));
-        else p?.resolve(msg.result);
-      } else for (const l of this.#listeners) l(msg);
-    });
-  }
-  send<T = Record<string, unknown>>(
-    method: string,
-    params: object = {},
-    sessionId?: string,
-  ): Promise<T> {
-    const id = ++this.#id;
-    this.#ws.send(JSON.stringify({ id, method, params, sessionId }));
-    return new Promise((resolve, reject) =>
-      this.#pending.set(id, {
-        resolve: resolve as (v: unknown) => void,
-        reject,
-      }),
-    );
-  }
-  once(method: string, sessionId: string, timeout: number) {
-    return new Promise<void>((resolve) => {
-      const done = () => {
-        this.#listeners.delete(l);
-        clearTimeout(t);
-        resolve();
-      };
-      const l = (m: { method: string; sessionId?: string }) => {
-        if (m.method === method && m.sessionId === sessionId) done();
-      };
-      const t = setTimeout(done, timeout);
-      this.#listeners.add(l);
-    });
-  }
-}
-
-async function launch(): Promise<{
-  cdp: Cdp;
-  proc: ChildProcess;
-  dir: string;
-}> {
-  if (!existsSync(CHROME))
-    throw new Error(`Chrome not found at ${CHROME}. Set CHROME_PATH.`);
-  const dir = await mkdtemp(join(tmpdir(), "capture-"));
-  const proc = spawn(
-    CHROME,
-    [
-      "--headless=new",
-      "--remote-debugging-port=0",
-      `--user-data-dir=${dir}`,
-      "--no-first-run",
-      "--no-default-browser-check",
-      "--hide-scrollbars",
-      "--mute-audio",
-      "--force-color-profile=srgb",
-      "--lang=fr-FR",
-      "about:blank",
-    ],
-    { stdio: "ignore" },
-  );
-  const portFile = join(dir, "DevToolsActivePort");
-  for (let i = 0; i < 100 && !existsSync(portFile); i++) await sleep(100);
-  const [port, path] = (await readFile(portFile, "utf8")).trim().split("\n");
-  const ws = new WebSocket(`ws://127.0.0.1:${port}${path}`);
-  await new Promise((resolve, reject) => {
-    ws.addEventListener("open", resolve, { once: true });
-    ws.addEventListener("error", reject, { once: true });
-  });
-  return { cdp: new Cdp(ws), proc, dir };
-}
 
 /* ----------------------------------------------------------- one capture */
 

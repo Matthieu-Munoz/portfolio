@@ -107,6 +107,12 @@ describe("content", () => {
     }
   });
 
+  it("says what every project is in two lines on its share image", () => {
+    for (const p of projects)
+      for (const text of [p.share.fr, p.share.en])
+        assert.ok(text.length <= 85, `${p.slug}: ${text.length} characters`);
+  });
+
   it("pairs the ** marks, the same number in both languages", () => {
     const marks = (s: string) => s.split("**").length - 1;
     for (const [name, root] of Object.entries({

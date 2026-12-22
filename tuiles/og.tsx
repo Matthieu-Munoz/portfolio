@@ -52,15 +52,18 @@ export interface ShareImageOptions {
   glazes?: RoofGlazes;
   /** Stands on the line, as on the page. Keep it under 24 characters. */
   title: string;
-  /** What it is about, in black under the line. Two lines at most, about 80 characters. */
+  /** What it is about, in black under the line. Two lines at most, 85 characters. */
   pitch?: string;
   /** One line at the bottom. */
   subtitle?: string;
 }
 
-/** The font subset may lack the thin space and the word joiner: use plain ones. */
+/** The font lacks the thin space, the word joiner and the non-breaking hyphen: use plain ones. */
 const plain = (text: string) =>
-  text.replace(/\u2060/g, "").replace(/\u202F/g, "\u00A0");
+  text
+    .replace(/\u2060/g, "")
+    .replace(/\u202F/g, "\u00A0")
+    .replace(/\u2011/g, "-");
 
 /** Outlines in a 1 × 1 box, as in Roof.module.css. Others draw as a band. */
 const OUTLINES: Partial<Record<RoofShape, string>> = {
@@ -113,7 +116,9 @@ export async function shareImage(options: ShareImageOptions) {
   const dotted = lines.findIndex((l) => l.includes("i"));
   const room = shareSize.width - MARGIN * 2 - ROOF.width - GAP;
   const em = Math.max(...lines.map(titleWidth)) + (dotted < 0 ? 0.36 : 0);
-  const size = Math.min(210, Math.floor((room / em) * 0.98));
+  // Two title lines leave less height for the words under them.
+  const tallest = lines.length > 1 && pitch ? 176 : 210;
+  const size = Math.min(tallest, Math.floor((room / em) * 0.98));
   const tile = {
     width: size * 0.2,
     height: size * 0.2,
@@ -214,7 +219,7 @@ export async function shareImage(options: ShareImageOptions) {
         </div>
       ) : null}
       <div
-        style={{ display: "flex", marginTop: pitch ? 16 : 32, fontSize: 36 }}
+        style={{ display: "flex", marginTop: pitch ? 16 : 32, fontSize: 34 }}
       >
         {subtitle ?? ""}
       </div>
