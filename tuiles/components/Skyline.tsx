@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import type { RoofShape } from "../roof/roof";
+import type { RoofGlazes, RoofShape } from "../roof/roof";
 import { Roof } from "./Roof";
 import styles from "./Skyline.module.css";
 
@@ -10,6 +10,7 @@ export interface SkylineHouse {
   years: string;
   href: string;
   shape: RoofShape;
+  glazes?: RoofGlazes;
   /** Share of the width. */
   width: number;
   /** Height in px, 340 at most. */
@@ -47,6 +48,7 @@ export function Skyline({
                     <Roof
                       seed={h.name}
                       shape={h.shape}
+                      glazes={h.glazes}
                       variant="house"
                       lay="group"
                       transitionName={h.transitionName}

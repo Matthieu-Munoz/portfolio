@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import type { CSSProperties } from "react";
-import type { Glaze, RoofShape } from "../roof/roof";
+import type { Glaze, RoofGlazes, RoofShape } from "../roof/roof";
 import { Roof } from "./Roof";
 import styles from "./Title.module.css";
 import { HANGS, splitTitle, titleWidth } from "./title-lines";
@@ -13,8 +13,13 @@ export interface TitleProps {
   children: string;
   as?: "h1" | "h2";
   size?: TitleSize;
-  /** The roof standing on the same line. A project's own seed and shape. */
-  roof?: { seed: string; shape: RoofShape; transitionName?: string };
+  /** The roof standing on the same line. A project's own seed, shape and glazes. */
+  roof?: {
+    seed: string;
+    shape: RoofShape;
+    glazes?: RoofGlazes;
+    transitionName?: string;
+  };
   /** Glaze of the title's tile. `"empty"`: its dashed place (404). */
   tile?: Glaze | "empty";
   className?: string;
@@ -105,6 +110,7 @@ export function Title({
           <Roof
             seed={roof.seed}
             shape={roof.shape}
+            glazes={roof.glazes}
             variant={size === "lost" ? "compact" : size}
             transitionName={roof.transitionName}
             lay

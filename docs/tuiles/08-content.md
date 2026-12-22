@@ -44,7 +44,7 @@ Meta lines join with commas, never middle dots: « Lead développeur, depuis 202
 Defined in `content/types.ts`.
 
 - `L<T>`: `{ fr, en }`. Every visible string.
-- `Project`: `slug`, `name` (also the roof seed), `kind`, `org?`, `role`, `years`, `summary` (one or two sentences), `url` (null when no public site), `visit` (the outside link on its card), `coverNote?` (under the card's screenshot, when it shows something he did not build), `stack`, `roof` (its house on the skyline: `shape`, `width` as a share of the row, `height` in px, 340 at most), `order`.
+- `Project`: `slug`, `name` (also the roof seed), `kind`, `org?`, `role`, `years`, `summary` (one or two sentences), `url` (null when no public site), `visit` (the outside link on its card), `coverNote?` (under the card's screenshot, when it shows something he did not build), `stack`, `roof` (its house on the skyline: `shape`, `width` as a share of the row, `height` in px, 340 at most, `glazes`: base and two motif glazes, the closest to its own colours), `order`.
 - `CaseStudy`: `slug`, `lead`, `facts` (term/detail, detail null → « à compléter »), `blocks`, `next` (slug).
 - `Block`: `text`, `list`, `figure` (value, caption, `source`, an id from `content/sources.ts`, and `sourceLabel`, the same source in words for the reader), `tools`, `image` (src under `/images/projects/`, width, height, alt, caption).
 - `TimelineEntry`: `period`, `title`, `org`, `place?`, `text?`, `glaze` (vert web work, noir workshop, ocre training, lie associations), `bar` (its place on the career drawing: `lane`, `label`, `from` and `to` in years with decimals, `to: null` when it still goes on, `measure?`, `selfTaughtUntil?`, `above?`).
@@ -91,8 +91,8 @@ None of these is needed to ship. Ask Matthieu, add his answer to `content/source
 
 ## Adding a project
 
-1. Add it to `content/projects.ts` (choose `order` and its `roof`: a shape its neighbours do not have, widths that still add up to a full row).
-2. Look at its roof: `/styleguide#toits` lists every seed.
+1. Add it to `content/projects.ts` (choose `order` and its `roof`: a shape its neighbours do not have, widths that still add up to a full row, the `glazes` closest to its colours).
+2. Look at its roof: `/styleguide#toits` lists every project.
 3. `pnpm sources` to snapshot its public page and measure its repo; add any new source to `content/sources.ts`.
 4. Add its screenshots to `content/captures.ts`, then `pnpm capture <id>` and look at each file.
 5. Add the case study to `content/case-studies/`, export it from `index.ts`, point another study's `next` to it.

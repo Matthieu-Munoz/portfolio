@@ -3,7 +3,7 @@
  * Unknown facts are `null`: they render as a visible « à compléter » and are
  * listed by `pnpm content:check`. Never invent a fact to fill a gap.
  */
-import type { Glaze, RoofShape } from "../tuiles/roof/roof";
+import type { Glaze, RoofGlazes, RoofShape } from "../tuiles/roof/roof";
 
 export const LOCALES = ["fr", "en"] as const;
 export type Locale = (typeof LOCALES)[number];
@@ -39,8 +39,17 @@ export interface Project {
   /** Under the card's screenshot, when it shows something I did not build. */
   coverNote?: L;
   stack: readonly string[];
-  /** Its house on the skyline: outline, share of the width, height in px (340 at most). */
-  roof: { shape: RoofShape; width: number; height: number };
+  /**
+   * Its house on the skyline: outline, share of the width, height in px (340 at
+   * most), and the Tuiles glazes closest to the project's own colours: base,
+   * then the two of the motif.
+   */
+  roof: {
+    shape: RoofShape;
+    width: number;
+    height: number;
+    glazes: RoofGlazes;
+  };
   /** Order on the home page, ascending. */
   order: number;
 }

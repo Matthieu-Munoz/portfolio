@@ -14,13 +14,13 @@ Common rules:
 
 The page's h1: black letters standing on a thick line, one glazed tile, a small roof on the same line. One per page.
 
-| Prop       | Type                                      | Default  |                                                      |
-| ---------- | ----------------------------------------- | -------- | ---------------------------------------------------- |
-| `children` | `string`                                  | required | A name, or four words at most                        |
-| `size`     | `"name" \| "case" \| "compact" \| "lost"` | `"case"` | Home, case studies, CV and legal, 404                |
-| `roof`     | `{ seed, shape, transitionName? }`        |          | The roof on the line. A project's own seed and shape |
-| `tile`     | `Glaze \| "empty"`                        | `"ocre"` | `"empty"` draws the tile's dashed place (404)        |
-| `as`       | `"h1" \| "h2"`                            | `"h1"`   | `h2` for samples                                     |
+| Prop       | Type                                        | Default  |                                                     |
+| ---------- | ------------------------------------------- | -------- | --------------------------------------------------- |
+| `children` | `string`                                    | required | A name, or four words at most                       |
+| `size`     | `"name" \| "case" \| "compact" \| "lost"`   | `"case"` | Home, case studies, CV and legal, 404               |
+| `roof`     | `{ seed, shape, glazes?, transitionName? }` |          | The roof on the line. A project's own `roof` values |
+| `tile`     | `Glaze \| "empty"`                          | `"ocre"` | `"empty"` draws the tile's dashed place (404)       |
+| `as`       | `"h1" \| "h2"`                              | `"h1"`   | `h2` for samples                                    |
 
 - The tile is the dot of the first i. A title without an i gets it at the end, like a full stop.
 - The size is computed on the server from the width of the longest line (`title-lines.ts`), so the title fills its room without any script. Two lines when one would be too small.
@@ -49,6 +49,7 @@ A roof generated from a seed. Full spec, shapes and variants in [04-roof.md](04-
 | `seed`           | `string`                                 | required   | The project name, exactly                                                  |
 | `variant`        | `RoofVariant`                            | `"sample"` | Tile and drawing size, by place                                            |
 | `shape`          | `RoofShape`                              | `"band"`   | Outline. `project.roof.shape`                                              |
+| `glazes`         | `RoofGlazes`                             |            | `project.roof.glazes`. Without them, the seed decides                      |
 | `shift`          | `number`                                 | `0`        | Whole tiles sideways                                                       |
 | `missing`        | `"open" \| "placed"`                     |            | 404 only                                                                   |
 | `lay`            | `boolean \| "entry" \| "now" \| "group"` | `false`    | See [the lay](03-theming-and-motion.md#the-lay)                            |
@@ -64,11 +65,11 @@ Decorative: `aria-hidden`, hidden in forced colours and print.
 
 Every project as a house on one line, each a link to its case study.
 
-`houses: { name, years, href, shape, width, height, transitionName? }[]`, `label` for the list. `width` is a share of the row, `height` px (340 at most); both come from `project.roof`. A house lifts on hover and focus. Under 900 px the row scrolls sideways in its own box.
+`houses: { name, years, href, shape, glazes?, width, height, transitionName? }[]`, `label` for the list. `width` is a share of the row, `height` px (340 at most); they come from `project.roof`, like `shape` and `glazes`. A house lifts on hover and focus. Under 900 px the row scrolls sideways in its own box.
 
 ## ProjectEntry
 
-A project as a card, under a thick line: screenshot, tile and name, role and years, two sentences, tools, two links. The tile takes the base glaze of the project's roof.
+A project as a card, under a thick line: screenshot, tile and name, role and years, two sentences, tools, two links. The tile takes the base glaze of the project's roof (`glaze`, `project.roof.glazes[0]`).
 
 - `shot`: the first wide screenshot of the case study (`coverOf(slug)`), as it is, with its own alt text. `caption` only when the picture needs a word of context: Le Dé Masqué shows the café's site, which Matthieu did not build.
 - `visit`: the one outside link, `project.visit`: the live site, or the public code when the live app opens on a sign-in page (Pocket).

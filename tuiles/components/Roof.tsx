@@ -6,6 +6,7 @@ import {
   GLAZES,
   type Glaze,
   holePath,
+  type RoofGlazes,
   type RoofShape,
   tilePath,
 } from "../roof/roof";
@@ -35,6 +36,8 @@ export interface RoofProps {
   variant?: RoofVariant;
   /** Outline. A project keeps the same one everywhere (`project.roof.shape`). */
   shape?: RoofShape;
+  /** A project's own glazes (`project.roof.glazes`). Without them, the seed decides. */
+  glazes?: RoofGlazes;
   /** Moves the motif sideways by whole tiles. */
   shift?: number;
   /** Leaves one tile out (404): `"open"` shows its empty place, `"placed"` the tile put back. */
@@ -66,6 +69,7 @@ export function Roof({
   seed,
   variant = "sample",
   shape = "band",
+  glazes,
   shift = 0,
   missing,
   lay = false,
@@ -78,6 +82,7 @@ export function Roof({
     width,
     height,
     tile,
+    glazes,
     shift,
     missing: Boolean(missing),
     missingAt: HOLE_AT,

@@ -17,7 +17,7 @@ The system takes three things from those roofs, and one from the design office:
 
 **The tile is a character.** One tile leaves the roof and does things: it is the dot of the title's i, the bullet of a list, the mark in front of a name, the missing piece of the 404. Everywhere it appears it is the same shape at the same angle.
 
-**Generated, not decorated.** Every project gets its own roof from its name, through a short deterministic rule, and keeps one outline (gable, tower, hipped…). Same name, same roof: on the skyline, on the case study, in the share image.
+**Generated, not decorated.** Every project gets the motif of its roof from its name, through a short deterministic rule, and keeps one outline (gable, tower, hipped…) and three glazes, the closest to its own colours. Same name, same roof: on the skyline, on the case study, in the share image.
 
 **Colour fills a whole band, or nothing.** A glaze can take the full width of the page: green for the method, ochre for a key figure, wine for contact, brown-black for screenshots and the footer. It ends in a row of tile tips (rive). No tinted cards, no coloured boxes inside a section.
 

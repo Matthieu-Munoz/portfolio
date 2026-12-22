@@ -5,7 +5,7 @@
 Design
 
 - [ ] One `Title`, holding the h1. One figure at most. Coloured bands end in tile tips over what follows (stone does not).
-- [ ] Roofs only where [04](04-roof.md) puts them, seeded with the project name, with the project's own shape, small, standing on a line.
+- [ ] Roofs only where [04](04-roof.md) puts them, seeded with the project name, with the project's own shape and glazes, small, standing on a line.
 - [ ] No hex, px font size, radius, shadow or new font outside `tokens.json`.
 - [ ] Nothing in the « refused » table of [01](01-language.md): no eyebrows, middle dots, arrows, numbered markers on non-sequences, text animated on scroll.
 - [ ] Left-aligned; reading text at most 68 characters wide.

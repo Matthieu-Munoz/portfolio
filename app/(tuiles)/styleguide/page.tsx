@@ -445,10 +445,11 @@ export default function StyleguidePage() {
           <Container>
             <h2 id="toits-t">Toits</h2>
             <p className={styles.lede}>
-              Un toit par projet, tiré de son nom : même nom, même toit,
-              partout. Une glaçure de fond (ocre deux fois sur trois, sinon
-              vert), deux glaçures de motif, trois motifs (chevrons, losanges,
-              zigzags). Rendu côté serveur en SVG, sans JavaScript.
+              Un toit par projet, le même partout. Son nom donne le motif
+              (chevrons, losanges, zigzags). Ses glaçures, une de fond et deux
+              de motif, sont celles de Tuiles les plus proches des couleurs du
+              projet (<code>project.roof.glazes</code>) ; sans choix, le nom les
+              donne aussi. Rendu côté serveur en SVG, sans JavaScript.
             </p>
             <h3 className={styles.sub}>Un toit par projet</h3>
           </Container>
@@ -457,11 +458,11 @@ export default function StyleguidePage() {
               {[
                 {
                   name: site.seed as string,
-                  roof: { shape: "steep" as const },
+                  roof: { shape: "steep" as const, glazes: undefined },
                 },
                 ...projects,
               ].map((p) => {
-                const plan = planRoof(p.name);
+                const plan = planRoof(p.name, p.roof.glazes);
                 return (
                   <li key={p.name} className={styles.roofItem}>
                     <div className={styles.house}>
@@ -469,6 +470,7 @@ export default function StyleguidePage() {
                         seed={p.name}
                         variant="house"
                         shape={p.roof.shape}
+                        glazes={p.roof.glazes}
                       />
                     </div>
                     <p className={styles.roofCaption}>
@@ -545,8 +547,14 @@ export default function StyleguidePage() {
             </p>
           </Container>
           <div className={styles.night} data-scheme="dark">
-            <Roof seed="Aphantasia Club" variant="sample" />
-            <Roof seed="Pocket" variant="sample" />
+            {projects.slice(1, 3).map((p) => (
+              <Roof
+                key={p.slug}
+                seed={p.name}
+                glazes={p.roof.glazes}
+                variant="sample"
+              />
+            ))}
           </div>
         </section>
 
@@ -805,13 +813,14 @@ export default function StyleguidePage() {
             <Sample
               title="Projet"
               note="Le même projet en carte. La capture vient de l’étude de cas, la tuile prend la glaçure de fond de son toit. Un clic n’importe où ouvre le projet."
-              code={`<ProjectEntry name="Pocket" meta="Projet personnel, 2026" summary="…" tags={["…"]} href="/projets/pocket" shot={shot} visit={{ href: "…", label: "Voir le code" }} labels={labels} />`}
+              code={`<ProjectEntry name="Pocket" glaze="ocre" meta="Projet personnel, 2026" summary="…" tags={["…"]} href="/projets/pocket" shot={shot} visit={{ href: "…", label: "Voir le code" }} labels={labels} />`}
             >
               <div className={styles.covers}>
                 {projects.slice(1, 3).map((p) => (
                   <ProjectEntry
                     key={p.slug}
                     name={p.name}
+                    glaze={p.roof.glazes[0]}
                     meta={`${pick(p.role, "fr")}, ${pick(p.years, "fr")}`}
                     summary={pick(p.summary, "fr")}
                     tags={p.stack}

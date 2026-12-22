@@ -31,6 +31,12 @@ export type RoofShape = (typeof ROOF_SHAPES)[number];
 export const MOTIFS = ["chevron", "lozenge", "zigzag"] as const;
 export type Motif = (typeof MOTIFS)[number];
 
+/**
+ * Glazes picked for a roof instead of the ones its seed gives: base, then the
+ * two motif glazes. The same motif glaze twice draws one wider band.
+ */
+export type RoofGlazes = readonly [base: Glaze, c1: Glaze, c2: Glaze];
+
 export interface RoofPlan {
   /** Which figure the motif glazes draw. */
   motif: Motif;
@@ -38,7 +44,7 @@ export interface RoofPlan {
   period: number;
   /** Bands per cycle: one band of c1, one of c2, the rest base. */
   cycle: number;
-  /** Dominant glaze, most of the tiles. Ochre two times in three, otherwise green. */
+  /** Dominant glaze, most of the tiles. From the seed: ochre two times in three, otherwise green. */
   base: Glaze;
   /** First motif glaze. */
   c1: Glaze;
@@ -53,6 +59,8 @@ export interface RoofOptions {
   height: number;
   /** Tile diagonal in px. */
   tile: number;
+  /** Glazes to lay instead of the seed's own. The motif still comes from the seed. */
+  glazes?: RoofGlazes;
   /** Moves the motif sideways by whole tiles. Default 0. */
   shift?: number;
   /** Leaves one tile out, on the centre column (404 page). Default false. */
@@ -94,8 +102,8 @@ export function hashSeed(seed: string): number {
   return h >>> 0;
 }
 
-/** Decides glazes and motif from the seed. */
-export function planRoof(seed: string): RoofPlan {
+/** Decides glazes and motif from the seed. `glazes` replaces the glazes only. */
+export function planRoof(seed: string, glazes?: RoofGlazes): RoofPlan {
   const h = hashSeed(seed);
   const base: Glaze = (["ocre", "ocre", "vert"] as const)[h % 3];
   const rest = GLAZES.filter((g) => g !== base);
@@ -106,6 +114,10 @@ export function planRoof(seed: string): RoofPlan {
   const step = ((h >>> 12) % 3) * 2;
   const period = motif === "lozenge" ? 8 + step : 6 + step;
   const cycle = motif === "lozenge" ? period / 2 : 4 + ((h >>> 14) % 2);
+  if (glazes) {
+    const [base, c1, c2] = glazes;
+    return { motif, period, cycle, base, c1, c2 };
+  }
   return { motif, period, cycle, base, c1, c2 };
 }
 
@@ -147,6 +159,7 @@ export function buildRoof(seed: string, options: RoofOptions): Roof {
     width,
     height,
     tile,
+    glazes,
     shift = 0,
     missing = false,
     missingAt = 0.5,
@@ -157,7 +170,7 @@ export function buildRoof(seed: string, options: RoofOptions): Roof {
   if (!(tile > 0) || !(width > 0) || !(height > 0)) {
     throw new RangeError("buildRoof: width, height and tile must be positive");
   }
-  const plan = planRoof(seed);
+  const plan = planRoof(seed, glazes);
   const r = tile / 2;
   const s = r * (1 - gap);
   const cols = Math.ceil(width / r) + 1;

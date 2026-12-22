@@ -2,7 +2,7 @@
 
 The roof is the system's signature. It is generated, never drawn by hand, and never decorated further. It is also small: an accent on the title's line, a house on the skyline.
 
-Code: `tuiles/roof/roof.ts` (generator, pure TypeScript), `tuiles/components/Roof.tsx` (server component), `tuiles/roof/roof.test.ts` (20 tests).
+Code: `tuiles/roof/roof.ts` (generator, pure TypeScript), `tuiles/components/Roof.tsx` (server component), `tuiles/roof/roof.test.ts` (21 tests).
 
 ## Geometry
 
@@ -30,9 +30,25 @@ Then `band = floor(d / 2) mod cycle`: 0 gives c1, 1 gives c2, anything else the 
 
 `mid` is the centre column, `round(width / 2 / r)`, computed from the drawing's width, so the chevron point sits at the visual centre.
 
+## Project glazes
+
+A project picks its three glazes, `project.roof.glazes` in `content/projects.ts`: base, c1, c2. They are the Tuiles glazes closest to the project's own colours, so its roof recalls its site while staying a Burgundy roof. They replace the glazes of the seed; the motif, period and cycle still come from the name. The same motif glaze twice draws one wider band. The base never comes back in the motif (a test checks it).
+
+| Project         | Its own colours     | Base  | c1, c2       |
+| --------------- | ------------------- | ----- | ------------ |
+| iCarsoft France | Red, black          | wine  | black, black |
+| Aphantasia Club | Greens, yellow      | green | ochre, ochre |
+| Pocket          | Blue, yellow        | ochre | green, black |
+| Le Dé Masqué    | Red, peach, black   | wine  | ochre, black |
+| ECM France      | Black, orange, pink | black | ochre, wine  |
+
+There is no blue glaze: Pocket keeps its yellow. At night black turns to limewash, on these roofs as everywhere.
+
+The site's own roof, « Votre toit » and the 404 pick nothing: the seed decides.
+
 ## Current seeds
 
-The seed is the project `name` from `content/projects.ts`, exactly. Renaming a project changes its roof; that is a design change, not a typo fix.
+The seed is the project `name` from `content/projects.ts`, exactly. Renaming a project changes its motif; that is a design change, not a typo fix. Base, c1 and c2 below are what the seed alone gives: projects replace them, see above.
 
 | Seed                  | Motif   | Base  | c1, c2       | Period, cycle |
 | --------------------- | ------- | ----- | ------------ | ------------- |
@@ -97,5 +113,5 @@ Run `node -e 'import("./tuiles/roof/roof.ts").then(m => console.log(m.planRoof("
 - **It stands on something.** A line, or the edge of a band. Never floating, never tilted.
 - **Small.** A roof is an accent. It fills the width of the page only as the arrow of « Projet suivant » and in the phone menu.
 - **One seed, one roof, one outline.** Do not pass `shift` or another `shape` to make a roof "look better".
-- **Do not recolour.** No roof in brand colours of a client, no single-glaze roof, no gradient.
+- **Four glazes, always.** A roof leans towards a project's colours by choosing among them (`glazes`), never with a client's own hex. No single-glaze roof, no gradient.
 - **Forced colours and print hide roofs** (`base.css`). The page must make sense without them, which it does because they are decoration.

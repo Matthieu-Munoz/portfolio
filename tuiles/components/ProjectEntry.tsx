@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import Image from "next/image";
-import { planRoof } from "../roof/roof";
+import type { Glaze } from "../roof/roof";
 import styles from "./ProjectEntry.module.css";
 import type { ShotProps } from "./Shot";
 import { TagList } from "./Tag";
@@ -8,8 +8,9 @@ import { TextLink } from "./TextLink";
 import { Tile } from "./Tile";
 
 export interface ProjectEntryProps {
-  /** Project name: its tile takes the main glaze of its roof. */
   name: string;
+  /** Its tile: the main glaze of its roof. */
+  glaze: Glaze;
   /** Role and years: "Lead développeur, depuis 2025". */
   meta: string;
   /** One or two sentences: what it is, what I did. */
@@ -29,6 +30,7 @@ export interface ProjectEntryProps {
 /** A project: its screenshot, name, role, two sentences, tools, two links. */
 export function ProjectEntry({
   name,
+  glaze,
   meta,
   summary,
   tags,
@@ -58,7 +60,7 @@ export function ProjectEntry({
       ) : null}
       <div className={styles.words}>
         <h3 className={styles.name}>
-          <Tile glaze={planRoof(name).base} />
+          <Tile glaze={glaze} />
           {name}
         </h3>
         <p className={styles.meta}>{meta}</p>

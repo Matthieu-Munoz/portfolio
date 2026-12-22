@@ -55,6 +55,7 @@ export function ProjectsSection({
               }
               visit={{ href: p.visit.href, label: pick(p.visit.label, locale) }}
               name={p.name}
+              glaze={p.roof.glazes[0]}
               meta={`${pick(p.role, locale)}, ${pick(p.years, locale)}`}
               summary={pick(p.summary, locale)}
               tags={p.stack}

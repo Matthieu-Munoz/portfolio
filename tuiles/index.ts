@@ -91,6 +91,7 @@ export {
   type Motif,
   planRoof,
   ROOF_SHAPES,
+  type RoofGlazes,
   type RoofPlan,
   type RoofShape,
 } from "./roof/roof";

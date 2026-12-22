@@ -1,6 +1,11 @@
 import { ImageResponse } from "next/og";
 import { HANGS, splitTitle, titleWidth } from "./components/title-lines";
-import { buildRoof, type RoofShape, roofToSvg } from "./roof/roof";
+import {
+  buildRoof,
+  type RoofGlazes,
+  type RoofShape,
+  roofToSvg,
+} from "./roof/roof";
 import { palettes } from "./tokens/tokens";
 
 /** Open Graph and Twitter card size. */
@@ -43,6 +48,8 @@ export interface ShareImageOptions {
   seed: string;
   /** Outline of the roof, the project's own. Default steep, the site's. */
   shape?: RoofShape;
+  /** The project's own glazes. Without them, the seed decides. */
+  glazes?: RoofGlazes;
   /** Stands on the line, as on the page. Keep it under 24 characters. */
   title: string;
   /** What it is about, in black under the line. Two lines at most, about 80 characters. */
@@ -68,9 +75,9 @@ const MARGIN = 64;
 const GAP = 48;
 
 /** The roof as an image, cut to its outline. */
-function roofImage(seed: string, shape: RoofShape) {
+function roofImage(seed: string, shape: RoofShape, glazes?: RoofGlazes) {
   const { color, glaze } = palettes.chaux;
-  const roof = buildRoof(seed, { ...ROOF, tile: 24 });
+  const roof = buildRoof(seed, { ...ROOF, tile: 24, glazes });
   const points = (OUTLINES[shape] ?? "0,0 1,0 1,1 0,1")
     .split(" ")
     .map((p) => {
@@ -97,7 +104,7 @@ function roofImage(seed: string, shape: RoofShape) {
  *   export default () => shareImage({ seed: "Pocket", shape: "gable", title: "Pocket", subtitle: "Projet personnel, 2026" });
  */
 export async function shareImage(options: ShareImageOptions) {
-  const { seed, shape = "steep" } = options;
+  const { seed, shape = "steep", glazes } = options;
   const title = plain(options.title);
   const subtitle = options.subtitle ? plain(options.subtitle) : undefined;
   const pitch = options.pitch ? plain(options.pitch) : undefined;
@@ -190,7 +197,7 @@ export async function shareImage(options: ShareImageOptions) {
           })}
         </div>
         {/* biome-ignore lint/performance/noImgElement: satori renders plain img only */}
-        <img src={roofImage(seed, shape)} {...ROOF} alt="" />
+        <img src={roofImage(seed, shape, glazes)} {...ROOF} alt="" />
       </div>
       {pitch ? (
         <div

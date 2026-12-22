@@ -45,7 +45,7 @@ In `next.config.ts`, on every response: a Content-Security-Policy that only allo
 
 ## Share images
 
-`tuiles/og.tsx` exports `shareImage({ seed, shape, title, pitch, subtitle })` and `shareSize` (1200 × 630). It is set like the page: the title on its line with its tile, the project's own roof standing beside it, one line below, in Chaux colours. `pitch` adds what it is about, in black, above that line: the home page and the CV use `site.seo.share`.
+`tuiles/og.tsx` exports `shareImage({ seed, shape, glazes, title, pitch, subtitle })` and `shareSize` (1200 × 630). It is set like the page: the title on its line with its tile, the project's own roof standing beside it, one line below, in Chaux colours. `pitch` adds what it is about, in black, above that line: the home page and the CV use `site.seo.share`.
 
 ```tsx
 // app/(fr)/projets/[slug]/opengraph-image.tsx
@@ -66,6 +66,7 @@ export default async function Image({
   return shareImage({
     seed: p.name,
     shape: p.roof.shape,
+    glazes: p.roof.glazes,
     title: p.name,
     subtitle: `${pick(p.role, "fr")}, ${pick(p.years, "fr")}`,
   });

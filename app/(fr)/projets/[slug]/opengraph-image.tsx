@@ -18,6 +18,7 @@ export default async function Image({
   return shareImage({
     seed: project.name,
     shape: project.roof.shape,
+    glazes: project.roof.glazes,
     title: project.name,
     subtitle: `${pick(project.role, "fr")}, ${pick(project.years, "fr")}`,
   });

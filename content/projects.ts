@@ -27,7 +27,13 @@ export const projects: readonly Project[] = [
       "PostgreSQL",
       "Discourse",
     ],
-    roof: { shape: "hipped", width: 29, height: 290 },
+    roof: {
+      shape: "hipped",
+      width: 29,
+      height: 290,
+      // Red and black.
+      glazes: ["lie", "noir", "noir"],
+    },
     order: 1,
   },
   {
@@ -46,7 +52,13 @@ export const projects: readonly Project[] = [
     url: "https://aphantasiaclub.com",
     visit: { href: "https://aphantasiaclub.com", label: SITE },
     stack: ["Next.js", "TypeScript", "Drizzle", "PostgreSQL", "Docker"],
-    roof: { shape: "tower", width: 21, height: 340 },
+    roof: {
+      shape: "tower",
+      width: 21,
+      height: 340,
+      // Greens and yellow.
+      glazes: ["vert", "ocre", "ocre"],
+    },
     order: 2,
   },
   {
@@ -67,7 +79,13 @@ export const projects: readonly Project[] = [
       label: { fr: "Voir le code", en: "See the code" },
     },
     stack: ["TypeScript", "Next.js", "Expo", "React Native", "PostgreSQL"],
-    roof: { shape: "gable", width: 15, height: 230 },
+    roof: {
+      shape: "gable",
+      width: 15,
+      height: 230,
+      // Yellow and a deep blue: no blue glaze, green and black stand for it.
+      glazes: ["ocre", "vert", "noir"],
+    },
     order: 3,
   },
   {
@@ -93,7 +111,13 @@ export const projects: readonly Project[] = [
       en: "The café’s public site. My tools are for volunteers only.",
     },
     stack: ["Next.js", "TypeScript", "SQLite", "Drizzle", "discord.js"],
-    roof: { shape: "steep", width: 20, height: 265 },
+    roof: {
+      shape: "steep",
+      width: 20,
+      height: 265,
+      // The red of the cape, peach and black.
+      glazes: ["lie", "ocre", "noir"],
+    },
     order: 4,
   },
   {
@@ -113,7 +137,13 @@ export const projects: readonly Project[] = [
     url: "https://www.ecm-france.fr",
     visit: { href: "https://www.ecm-france.fr", label: SITE },
     stack: ["WordPress", "Timber", "Vite", "Tailwind CSS"],
-    roof: { shape: "gable", width: 15, height: 200 },
+    roof: {
+      shape: "gable",
+      width: 15,
+      height: 200,
+      // Orange and pink on black.
+      glazes: ["noir", "ocre", "lie"],
+    },
     order: 5,
   },
 ];

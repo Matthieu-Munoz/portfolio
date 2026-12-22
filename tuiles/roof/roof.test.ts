@@ -60,6 +60,19 @@ describe("planRoof", () => {
       ["zigzag", "ocre"],
     );
   });
+  it("takes picked glazes, and keeps the motif of the seed", () => {
+    const own = planRoof("iCarsoft France");
+    const picked = planRoof("iCarsoft France", ["lie", "noir", "noir"]);
+    assert.deepEqual(picked, { ...own, base: "lie", c1: "noir", c2: "noir" });
+    const { counts } = buildRoof("iCarsoft France", {
+      width: 340,
+      height: 340,
+      tile: 16,
+      glazes: ["lie", "noir", "noir"],
+    });
+    assert.ok(counts.lie > counts.noir && counts.noir > 0);
+    assert.equal(counts.ocre + counts.vert, 0);
+  });
   it("covers every motif and base across many seeds", () => {
     const motifs = new Set<string>();
     const bases = new Set<string>();

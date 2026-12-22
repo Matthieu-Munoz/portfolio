@@ -96,12 +96,14 @@ describe("content", () => {
 
   it("gives every project its own roof, under 340 px", () => {
     const seen = projects.map((p) =>
-      JSON.stringify([planRoof(p.name), p.roof.shape]),
+      JSON.stringify([planRoof(p.name, p.roof.glazes), p.roof.shape]),
     );
     assert.equal(new Set(seen).size, seen.length);
     for (const p of projects) {
       assert.ok(p.roof.height <= 340, `${p.slug}: ${p.roof.height} px`);
       assert.ok(p.roof.width > 0);
+      const [base, ...motif] = p.roof.glazes;
+      assert.ok(!motif.includes(base), `${p.slug}: base glaze in the motif`);
     }
   });
 

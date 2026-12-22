@@ -45,6 +45,7 @@ export function CaseStudyHeader({ locale, project, study, routes: r }: Props) {
         roof={{
           seed: project.name,
           shape: project.roof.shape,
+          glazes: project.roof.glazes,
           transitionName: `roof-${project.slug}`,
         }}
       >
@@ -256,6 +257,7 @@ export function NextProject({
         seed={project.name}
         variant="next"
         shape="arrow"
+        glazes={project.roof.glazes}
         transitionName={`roof-${project.slug}`}
       />
     </Link>
