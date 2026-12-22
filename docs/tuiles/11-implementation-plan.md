@@ -38,7 +38,7 @@ app/
   (fr)/not-found.tsx              <NotFoundPage locale="fr" />   (notFound() calls)
   (fr)/**/opengraph-image.tsx     home, CV, each case study
   (en)/...                        the same under /en: /en/projects, /en/cv, /en/legal
-  (en)/en/[...rest]/page.tsx      calls notFound(), so unknown /en/... URLs get the English 404
+  (en)/en/404/page.tsx            the English 404; proxy.ts (at the root) serves it for unknown /en/... URLs
   (tuiles)/styleguide/            its own root layout, noindex
   global-not-found.tsx            French 404 for URLs no route matches
   sitemap.ts, robots.ts, api/health/route.ts

@@ -6,16 +6,17 @@
  *   pnpm a11y /cv /en/cv      only these paths
  *
  * Exits 1 on any violation of WCAG 2.2 A and AA or of axe's best practices.
- * It also opens the phone menu, and checks that the career drawing takes a
- * Tab stop only where it scrolls, which axe does not look at.
+ * It also opens the phone menu, and checks two things axe does not look at:
+ * every page, the 404s included, arrives whole and with the right status
+ * before any JavaScript; the career drawing takes a Tab stop only where it
+ * scrolls.
  */
 import { spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { rm } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { setTimeout as sleep } from "node:timers/promises";
-import { projects } from "../content/projects.ts";
-import { routes } from "../content/routes.ts";
+import { pagePath, pages } from "../content/pages.ts";
 import { type Cdp, launch } from "./chrome.ts";
 
 const PORT = 3972;
@@ -34,19 +35,12 @@ const TAGS = [
   "best-practice",
 ];
 
-const all = (["fr", "en"] as const).flatMap((locale) => {
-  const r = routes(locale);
-  return [
-    r.home,
-    r.cv,
-    r.legal,
-    ...projects.map((p) => r.project(p.slug)),
-    // The 404 page.
-    r.project("inconnu"),
-  ];
-});
+const missing = ["/inconnu", "/projets/inconnu", "/en/unknown", "/en/a/b"];
+const all = (["fr", "en"] as const).flatMap((locale) =>
+  pages.map((page) => pagePath(locale, page)),
+);
 const asked = process.argv.slice(2);
-const paths = asked.length ? asked : [...all, "/inconnu"];
+const paths = asked.length ? asked : [...all, ...missing];
 const themes = ["light", "dark"] as const;
 const widths = [
   { name: "desktop", width: 1280, height: 800, mobile: false },
@@ -185,6 +179,20 @@ async function check(cdp: Cdp, job: Job): Promise<Found[]> {
   }
 }
 
+/** What the server sends, before any JavaScript: status, language, title. */
+async function served(path: string): Promise<string[]> {
+  const response = await fetch(`${BASE}${path}`);
+  const html = await response.text();
+  const status = all.includes(path) ? 200 : 404;
+  const lang = /^\/en(\/|$)/.test(path) ? "en" : "fr";
+  return [
+    response.status !== status && `status ${response.status}, not ${status}`,
+    !html.includes(`<html lang="${lang}"`) && `no <html lang="${lang}">`,
+    !/<main[\s>]/.test(html) && "no main",
+    !/<h1[\s>]/.test(html) && "no h1",
+  ].filter((problem) => problem !== false);
+}
+
 interface Job {
   path: string;
   theme: (typeof themes)[number];
@@ -210,6 +218,12 @@ try {
     if (!up) await sleep(250);
   }
   if (!up) throw new Error("The site did not start. Run pnpm build first.");
+  for (const path of paths) {
+    const problems = await served(path);
+    if (!problems.length) continue;
+    failed++;
+    console.log(`✖ ${path} (without JavaScript)\n    ${problems.join(", ")}`);
+  }
   const { cdp, proc, dir } = await launch();
   try {
     const work = async () => {
@@ -239,7 +253,7 @@ try {
 }
 console.log(
   failed
-    ? `${failed} of ${total} views have accessibility problems.`
-    : `✔ ${total} views, no accessibility problem.`,
+    ? `${failed} problems, in ${total} views and ${paths.length} pages without JavaScript.`
+    : `✔ ${total} views and ${paths.length} pages without JavaScript, no problem.`,
 );
 process.exit(failed ? 1 : 0);

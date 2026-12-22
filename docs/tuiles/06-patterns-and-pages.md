@@ -95,7 +95,12 @@ Recommended block order for a full case study: lead and fiche, image, « Le poin
 
 ## 404
 
-`LostRoof` with `site.lostSeed`: a big gable with one tile missing, « Une tuile manque. » with an empty place on the i, one sentence, one primary button to the home page, and the loose tile to put back. No contact band. `app/(fr)/not-found.tsx`, `app/(en)/not-found.tsx` and `app/global-not-found.tsx` (URLs no route matches) use `NotFoundPage`.
+`LostRoof` with `site.lostSeed`: a big gable with one tile missing, « Une tuile manque. » with an empty place on the i, one sentence, one primary button to the home page, and the loose tile to put back. No contact band. `NotFoundPage` in every case, built ahead and sent whole:
+
+- French, and any URL no route matches: `app/global-not-found.tsx`.
+- Unknown `/en/…` URLs: `proxy.ts` answers with `app/(en)/en/404/page.tsx` and the status. It knows the English pages from `content/pages.ts`.
+
+Do not call `notFound()` for a URL a visitor can reach: Next then sends an empty document that JavaScript fills. `app/(fr)/not-found.tsx` and `app/(en)/not-found.tsx` are only the net under a case study without content.
 
 ## CV
 

@@ -5,6 +5,7 @@
 export { caseStudies, caseStudyBySlug, coverOf } from "./case-studies/index.ts";
 export { type CvEntry, type CvSchool, cv } from "./cv.ts";
 export { type LegalSection, legal } from "./legal.ts";
+export { type Page, pagePath, pages } from "./pages.ts";
 export { projectBySlug, projects, sortedProjects } from "./projects.ts";
 export { type Routes, routes } from "./routes.ts";
 export { site } from "./site.ts";

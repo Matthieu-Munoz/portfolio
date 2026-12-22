@@ -51,8 +51,8 @@ See [08-content.md](08-content.md#adding-a-project).
 
 1. Template in `tuiles/templates/` taking `locale` (and `base`, which only prefixes links).
 2. Route files in both language groups, each a few lines that call the template.
-3. Add its URL to `content/routes.ts` (both languages, and `other`).
-4. Metadata with `pageMetadata` from `app/_lib/meta.ts`, a share image if it is worth sharing, a sitemap entry (`app/sitemap.ts`).
+3. Add its URL to `content/routes.ts` (both languages, and `other`), and the page to `content/pages.ts`: the sitemap, `proxy.ts` and `pnpm a11y` read that list. An English page missing from it answers 404.
+4. Metadata with `pageMetadata` from `app/_lib/meta.ts`, a share image if it is worth sharing, its priority in `app/sitemap.ts`.
 5. A link from the Pages section of `/styleguide`.
 
 ## For coding agents
