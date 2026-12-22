@@ -1,0 +1,20 @@
+.mark {
+  flex: none;
+}
+.ocre {
+  fill: var(--glaze-ocre);
+}
+.vert {
+  fill: var(--glaze-vert);
+}
+.lie {
+  fill: var(--glaze-lie);
+}
+.noir {
+  fill: var(--glaze-noir);
+}
+@media (forced-colors: active) {
+  .mark path {
+    fill: CanvasText;
+  }
+}

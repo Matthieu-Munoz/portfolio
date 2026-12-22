@@ -1,0 +1,33 @@
+.note {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-5) var(--space-5) var(--space-6);
+  background: var(--color-stone);
+  border-inline-start: var(--border-line) solid var(--glaze-vert);
+  margin-block: var(--space-6);
+}
+
+.private {
+  border-inline-start-color: var(--glaze-lie);
+}
+
+.title {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-leading-snug);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-3);
+  color: var(--color-ink);
+}
+
+.pending {
+  background: transparent;
+  color: var(--color-ink);
+  outline: 2px dashed var(--glaze-lie);
+  outline-offset: 2px;
+  padding-inline: var(--space-1);
+  font-style: normal;
+}

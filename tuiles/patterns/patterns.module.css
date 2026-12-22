@@ -1,0 +1,252 @@
+.lead {
+  max-inline-size: 34ch;
+  font-size: var(--font-size-lead);
+  line-height: var(--font-leading-lead);
+  /* Large type: a ragged edge reads better than a cut word. */
+  hyphens: manual;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding-block-start: clamp(2rem, 5vw, 4.5rem);
+}
+
+.heroText {
+  display: grid;
+  gap: 2.5rem 4.5rem;
+  padding-block: clamp(1.75rem, 4vw, 3.5rem) var(--space-section);
+}
+
+.heroSide {
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+}
+
+.status {
+  max-inline-size: 44ch;
+  font-size: var(--font-size-body);
+  color: var(--color-ink-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (width >= 56rem) {
+  .heroText {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+/* ---------- Projets ---------- */
+/* The hero already leaves the room above. */
+.projects {
+  padding-block-start: 0;
+  scroll-margin-block-start: var(--space-6);
+}
+
+.entries {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(21.25rem, 100%), 1fr));
+  gap: 3.5rem 3rem;
+  margin-block-start: clamp(3.5rem, 7vw, 6rem);
+}
+
+/* ---------- Comment je travaille ---------- */
+.method {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18.75rem, 100%), 1fr));
+  gap: 3.5rem;
+}
+
+.habit {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+.habit p {
+  font-size: var(--font-size-copy);
+  line-height: var(--font-leading-reading);
+  color: var(--color-on-method-soft);
+}
+
+.symbol {
+  display: flex;
+  align-items: center;
+  block-size: 6.875rem;
+}
+.symbolTile,
+.symbolEmpty {
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  margin-inline-start: 0.9375rem;
+  rotate: 45deg;
+}
+.symbolTile {
+  background: var(--color-highlight);
+}
+.symbolEmpty {
+  border: var(--border-frame) dashed currentColor;
+}
+.symbolFour {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  margin-inline-start: 0.9375rem;
+  rotate: 45deg;
+}
+.symbolFour i:nth-child(1) {
+  background: var(--color-highlight);
+}
+.symbolFour i:nth-child(2) {
+  background: var(--color-contact);
+}
+.symbolFour i:nth-child(3) {
+  background: var(--color-on-method);
+}
+.symbolFour i:nth-child(4) {
+  background: var(--color-method-tile);
+}
+
+/* ---------- Parcours ---------- */
+.career {
+  margin-block-start: clamp(3rem, 5.5vw, 4.5rem);
+}
+
+/* ---------- Case study ---------- */
+.caseHeader {
+  padding-block: clamp(1.5rem, 4.5vw, 4rem) clamp(3.5rem, 6.7vw, 6rem);
+}
+
+.back {
+  margin-block-end: clamp(2rem, 3.5vw, 3rem);
+  font-size: var(--font-size-copy);
+}
+
+.caseIntro {
+  display: grid;
+  gap: var(--space-7) 4.5rem;
+  margin-block-start: clamp(1.75rem, 4vw, 3.5rem);
+}
+@media (width >= 56rem) {
+  .caseIntro {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 35rem);
+    align-items: start;
+  }
+}
+
+.caseBand {
+  padding-block: clamp(3.5rem, 7.2vw, 6.5rem);
+}
+
+.decision {
+  display: grid;
+  gap: var(--space-2);
+}
+.decision h3 {
+  font-size: var(--font-size-entry);
+}
+
+.phones {
+  display: grid;
+  gap: var(--space-8) 4.5rem;
+}
+.phoneRow {
+  display: flex;
+  gap: 1.5rem;
+}
+.phoneRow > * {
+  flex: 1 1 0;
+}
+/* The second phone hangs lower, like two tiles in a course. */
+.phoneRow > :nth-child(2) {
+  margin-block-start: clamp(1.5rem, 5vw, 4.5rem);
+}
+.phoneWords {
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+}
+.phoneWords h2 {
+  font-size: var(--font-size-heading);
+  line-height: var(--font-leading-heading);
+}
+@media (width >= 56rem) {
+  .phones {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  /* One phone does not need half the page. */
+  .phones:not(:has(.phoneRow > :nth-child(2))) {
+    grid-template-columns: minmax(0, 20rem) minmax(0, 40rem);
+    gap: 7rem;
+  }
+}
+
+/* ---------- Projet suivant ---------- */
+.next,
+.next:hover {
+  --roof-reach: clamp(1.5rem, 5.5vw, 5rem);
+  display: block;
+  padding-block-end: 4.5rem;
+  border: 0;
+  border-block-start: var(--border-line) solid var(--color-ink);
+  background: none;
+  color: var(--color-ink);
+}
+.next:is(:hover, :focus-visible) {
+  --roof-reach: 0rem;
+}
+
+.nextInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6) var(--space-7);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem) 3rem;
+}
+.nextWords {
+  display: grid;
+  min-inline-size: 0;
+}
+.nextLabel {
+  font-size: var(--font-size-overline);
+  line-height: 1.2;
+}
+.nextName {
+  font-size: var(--font-size-section);
+  font-weight: var(--font-weight-black);
+  line-height: 0.95;
+  letter-spacing: var(--font-tracking-title);
+  text-wrap: balance;
+}
+.nextMeta {
+  margin-block-start: var(--space-4);
+  font-size: var(--font-size-body);
+  color: var(--color-ink-soft);
+}
+
+.next:is(:hover, :focus-visible) .nextButton {
+  background: var(--color-button-hover);
+  color: var(--color-on-button-hover);
+}
+/* The button's own underline stands for the focus ring of the whole band. */
+.next:focus-visible {
+  outline-offset: calc(-1 * var(--border-line));
+}
+.next:focus-visible .nextButton {
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-focus);
+  text-underline-offset: 0.3em;
+}
+@media (width < 40rem) {
+  .nextButton {
+    min-block-size: var(--size-control);
+    font-size: var(--font-size-body);
+  }
+}

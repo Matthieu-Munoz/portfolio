@@ -1,0 +1,25 @@
+.seed {
+  display: grid;
+  gap: var(--space-4);
+}
+.title {
+  font-size: var(--font-size-subtitle);
+  color: var(--color-highlight);
+}
+.label {
+  font-size: var(--font-size-small);
+  line-height: 1.45;
+  color: var(--color-ink-soft);
+}
+.input {
+  inline-size: 100%;
+  padding: 0.375rem 0;
+  border: 0;
+  border-block-end: var(--border-strong) solid var(--color-highlight);
+  border-radius: var(--radius-none);
+  background: transparent;
+  color: var(--color-ink);
+  font-size: var(--font-size-subtitle);
+  font-weight: var(--font-weight-black);
+  letter-spacing: var(--font-tracking-name);
+}

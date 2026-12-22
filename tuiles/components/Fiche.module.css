@@ -1,0 +1,35 @@
+.fiche {
+  margin: 0;
+  border-block-start: var(--border-strong) solid var(--color-ink);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: baseline;
+  padding-block: 0.9375rem;
+  border-block-end: var(--border-fine) solid var(--color-rule);
+}
+@media (width < 40rem) {
+  .row {
+    grid-template-columns: 5rem minmax(0, 1fr);
+  }
+}
+
+.term {
+  font-size: var(--font-size-small);
+  color: var(--color-ink-soft);
+}
+
+.detail {
+  margin: 0;
+  font-size: var(--font-size-entry);
+  font-weight: var(--font-weight-black);
+  letter-spacing: var(--font-tracking-entry);
+  line-height: var(--font-leading-snug);
+  overflow-wrap: anywhere;
+}
+.detail a:not(:hover) {
+  color: inherit;
+}

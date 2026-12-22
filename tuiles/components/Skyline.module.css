@@ -1,0 +1,100 @@
+/* The roofs are laid together as the row comes into view (Roof lay="group"). */
+.skyline {
+  view-timeline: --roofs block;
+}
+
+/* Room around the row, so focus rings are not cut by the scroller. */
+.scroller {
+  margin: calc(-1 * var(--space-2));
+  padding: var(--space-2);
+  overflow-x: auto;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  gap: 0.625rem;
+  min-inline-size: var(--layout-skyline-min);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* The ground line. */
+.row::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: var(--layout-skyline);
+  block-size: var(--border-line);
+  background: var(--color-ink);
+}
+
+.item {
+  flex: var(--w) 1 0;
+  min-inline-size: 0;
+}
+
+.house,
+.house:hover {
+  display: block;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+}
+
+.plot {
+  display: flex;
+  align-items: flex-end;
+  block-size: var(--layout-skyline);
+  margin-block-end: calc(1.25rem + var(--border-line));
+}
+.roof {
+  display: block;
+  inline-size: 100%;
+  block-size: var(--h);
+  --roof-height: 100%;
+  transition: translate var(--motion-duration-base) var(--motion-easing-move);
+}
+.house:is(:hover, :focus-visible) .roof {
+  translate: 0 -0.875rem;
+}
+
+.name {
+  padding: 0.125rem 0.25rem;
+  margin-inline-start: -0.25rem;
+  font-size: clamp(1.0625rem, 1.6vw, 1.4375rem);
+  font-weight: var(--font-weight-black);
+  letter-spacing: var(--font-tracking-entry);
+  line-height: var(--font-leading-tight);
+  box-decoration-break: clone;
+  transition: background-color var(--motion-duration-fast)
+    var(--motion-easing-out);
+}
+.house:is(:hover, :focus-visible) .name {
+  background: var(--color-highlight);
+  color: var(--color-on-highlight);
+}
+.years {
+  display: block;
+  margin-block-start: 0.375rem;
+  font-size: var(--font-size-caption);
+  color: var(--color-ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .house:is(:hover, :focus-visible) .roof {
+    translate: none;
+  }
+}
+
+@media print {
+  .plot {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .plot,
+  .row::before {
+    display: none;
+  }
+}

@@ -1,0 +1,456 @@
+/*
+ * Tuiles base layer. Imported once, by the root layout, after tokens.css.
+ * Component styles live in CSS modules and are unlayered, so they always win
+ * over this file without specificity games.
+ */
+
+@layer reset, base;
+
+/* ---------- Theme ----------
+ * Follows the system by default. The ThemeToggle writes "light" or "dark"
+ * into <meta name="color-scheme">; these rules map it back to the property
+ * so every light-dark() token follows. Without JS the site follows the system.
+ */
+:root {
+  color-scheme: light dark;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+/* The forge band follows the page's theme while what stands on it is always
+ * Nuit. Registered, so the colour is settled where a band sets it and its
+ * Nuit children inherit that very colour. */
+@property --forge-ground {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+/* One block in a fixed theme, whatever the page uses: what stands on the forge
+ * band (footer, phone menu) is always Nuit. */
+[data-scheme="light"] {
+  color-scheme: light;
+}
+[data-scheme="dark"] {
+  color-scheme: dark;
+}
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  * {
+    margin: 0;
+  }
+  html {
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+  }
+  img,
+  picture,
+  svg,
+  video {
+    display: block;
+    max-inline-size: 100%;
+  }
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+  button {
+    cursor: pointer;
+  }
+  ul[role="list"],
+  ol[role="list"] {
+    list-style: none;
+    padding: 0;
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-family-rubik);
+    font-size: 100%;
+    background: var(--color-ground);
+    color: var(--color-ink);
+    scroll-padding-block-start: var(--space-6);
+    hanging-punctuation: first last;
+    font-synthesis: none;
+    font-optical-sizing: auto;
+  }
+
+  body {
+    min-block-size: 100dvh;
+    display: flex;
+    flex-direction: column;
+    font-size: var(--font-size-body);
+    line-height: var(--font-leading-body);
+    font-weight: var(--font-weight-regular);
+  }
+
+  main {
+    flex: 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    line-height: var(--font-leading-tight);
+    text-wrap: balance;
+    font-weight: var(--font-weight-black);
+  }
+  h2 {
+    font-size: var(--font-size-title);
+    font-weight: var(--font-weight-black);
+    letter-spacing: var(--font-tracking-heading);
+  }
+  h3 {
+    font-size: var(--font-size-subtitle);
+    font-weight: var(--font-weight-black);
+    letter-spacing: var(--font-tracking-name);
+  }
+  h4 {
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--font-leading-snug);
+  }
+
+  p,
+  li,
+  dd,
+  figcaption {
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+  }
+
+  /* Hyphenate French text only where columns are narrow. */
+  @media (width < 40rem) {
+    :lang(fr) p {
+      hyphens: auto;
+    }
+  }
+
+  strong,
+  b {
+    font-weight: var(--font-weight-bold);
+  }
+
+  /* Links: a 2 px line under the words. Hover sweeps an ochre glaze in from
+   * the left, low behind the letters. White letters would be lost on it, so
+   * on dark grounds (Nuit, the coloured bands) a second glaze, the wash,
+   * fills the whole height and the text turns dark. Bands set --link-wash
+   * and --link-hover (Layout.module.css). */
+  a {
+    color: var(--color-link);
+    text-decoration: none;
+    border-block-end: var(--border-rule) solid currentColor;
+    background:
+      linear-gradient(var(--color-highlight), var(--color-highlight)) no-repeat
+      0 92% / 0% 38%,
+      linear-gradient(
+        var(--link-wash, var(--color-link-wash)),
+        var(--link-wash, var(--color-link-wash))
+      )
+      no-repeat 0 0 / 0% 100%;
+    transition:
+      background-size var(--motion-duration-fast) var(--motion-easing-out),
+      color var(--motion-duration-fast) var(--motion-easing-out);
+  }
+  a:hover {
+    background-size:
+      100% 38%,
+      100% 100%;
+    color: var(--link-hover, var(--color-link-hover));
+  }
+
+  :focus-visible {
+    outline: var(--border-focus) solid var(--color-focus);
+    outline-offset: var(--border-focus-offset);
+  }
+
+  ::selection {
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+  }
+
+  code,
+  kbd,
+  pre {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.88em;
+  }
+
+  abbr[title] {
+    text-decoration: none;
+  }
+
+  /* Numbers line up in tables and figures. */
+  table,
+  time,
+  data {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Visually hidden but read by screen readers. */
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+/* ---------- Motion ----------
+ * Every move is a gesture from a roof: a roof is laid, a roof travels, a
+ * tile is set. Everything else holds still or dissolves. Docs:
+ * docs/tuiles/03-theming-and-motion.md.
+ *
+ * Fluid first: page-sized moves use only opacity and transforms, which the
+ * compositor runs off the main thread while React and the router are busy.
+ * Nothing moves in hard steps.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* In-page anchors glide; Next turns it off while it routes. */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Full page loads between same-origin pages (French ↔ English): the
+   * browser runs the same transition across documents, typed `doc`. */
+  @view-transition {
+    navigation: auto;
+    types: doc;
+  }
+}
+
+/* Clicks go to the live page during a transition. */
+::view-transition {
+  pointer-events: none;
+}
+
+/* The page (see SiteChrome): the new page dissolves in over the old one,
+ * which holds still under it until the end. Whatever is the same on both
+ * pages (the header, the footer, the ground) never changes a pixel. The
+ * page has the ground colour and fills the viewport, so its snapshot is
+ * opaque. */
+[data-page] {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+  background: var(--color-ground);
+}
+::view-transition-group(.page-in) {
+  z-index: 1;
+}
+::view-transition-old(.page-out),
+::view-transition-old(root) {
+  animation: tuiles-hold var(--motion-duration-page) both;
+}
+::view-transition-new(.page-in),
+::view-transition-new(root) {
+  animation: tuiles-appear var(--motion-duration-base) var(--motion-easing-out)
+    both;
+}
+
+@keyframes tuiles-hold {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes tuiles-appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes tuiles-vanish {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Shared roofs (same seed on both pages) travel and resize as one object.
+ * Their tiles differ in size, so the new roof takes over at once, over the
+ * old one, instead of a long blurry cross-fade. */
+::view-transition-group(.roof) {
+  z-index: 2;
+  animation-duration: var(--motion-duration-page);
+  animation-timing-function: var(--motion-easing-move);
+}
+::view-transition-old(.roof),
+::view-transition-new(.roof) {
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center top;
+  mix-blend-mode: normal;
+}
+::view-transition-old(.roof) {
+  animation: tuiles-vanish calc(var(--motion-duration-page) * 0.3) linear both;
+}
+::view-transition-new(.roof) {
+  animation: tuiles-appear calc(var(--motion-duration-page) * 0.25)
+    var(--motion-easing-out) both;
+}
+
+/* ---------- The lay ----------
+ * Tuiles' one covering gesture: glazed tiles are drawn down over something,
+ * top to bottom, behind an edge of diamond tips like the lower course of a
+ * real roof. It glides; it never jumps.
+ *
+ * Roofs lay themselves with a cover that slides off them (Roof.module.css),
+ * a transform the compositor runs. The theme and `data-lay` blocks use a
+ * mask: one conic gradient a tile wide, repeated sideways, solid above and
+ * one tip at the bottom, grown by a single animated number.
+ *
+ *   --lay-depth  how far the edge travels (length or % of the box)
+ *   --lay-rx     half a tile's width, and the height of its tip (length)
+ *   --lay-x      sideways phase (default 0: a tip at the centre)
+ */
+@property --tuiles-lay {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+:root {
+  --tuiles-tiles: conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0);
+}
+
+[data-lay]:not([data-roof]),
+:root[data-vt="theme"]::view-transition-new(root) {
+  mask-size: calc(var(--lay-rx) * 2)
+    max(0px, calc(var(--tuiles-lay) * (var(--lay-depth) + var(--lay-rx))));
+  mask-position: calc(50% + var(--lay-x, 0px)) 0;
+  mask-repeat: repeat-x;
+}
+
+@keyframes tuiles-lay {
+  from {
+    --tuiles-lay: 0;
+    mask-image: var(--tuiles-tiles);
+  }
+  to {
+    --tuiles-lay: 1;
+    mask-image: var(--tuiles-tiles);
+  }
+}
+
+/* Any block (an image, a figure, never running text).
+ *   data-lay="entry"   laid on arrival on the site, with the top roof
+ *   data-lay="scroll"  laid as it comes into view, at the reader's pace
+ *   data-lay="now"     laid when it appears; call layAgain() to lay it again */
+[data-lay]:not([data-roof]) {
+  --lay-depth: 100%;
+  --lay-rx: 1.25rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-entry] [data-lay="entry"]:not([data-roof]),
+  [data-lay="now"]:not([data-roof]) {
+    animation: tuiles-lay var(--motion-duration-lay) var(--motion-easing-lay)
+      backwards;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-lay="scroll"]:not([data-roof]) {
+      animation: tuiles-lay linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+/* Theme change: the new colours are laid over the old ones, the whole
+ * viewport. Colour transitions are off meanwhile, or the
+ * new snapshot would catch links still easing from their old colour. */
+:root[data-vt="theme"]::view-transition-new(root) {
+  --lay-depth: 100vh;
+  --lay-rx: min(4.5rem, 9vw);
+  animation: tuiles-lay var(--motion-duration-lay) var(--motion-easing-lay) both;
+}
+:root[data-vt="theme"]::view-transition-old(root) {
+  animation: tuiles-hold var(--motion-duration-lay) both;
+}
+:root[data-vt="theme"] *,
+:root[data-vt="theme"] *::before,
+:root[data-vt="theme"] *::after {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ---------- Forced colours (Windows contrast themes) ----------
+ * Roofs are decoration: hide them. Blocks that rely on a fill get a border.
+ */
+@media (forced-colors: active) {
+  [data-roof] {
+    display: none !important;
+  }
+  [data-fill] {
+    border: 2px solid CanvasText;
+  }
+}
+
+/* ---------- Print ---------- */
+@media print {
+  [data-roof],
+  [data-print="hide"] {
+    display: none !important;
+  }
+  :root {
+    color-scheme: light !important;
+  }
+  body {
+    font-size: 11pt;
+  }
+  [data-fill] {
+    background: none !important;
+    color: #000 !important;
+    border: 1pt solid #000;
+  }
+  /* Spell out link targets, except where the text already is the address. */
+  a {
+    border: 0;
+    text-decoration: underline;
+  }
+  a[href^="http"]:not([data-bare])::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 12mm 14mm;
+}

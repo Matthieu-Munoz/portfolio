@@ -1,0 +1,146 @@
+/* --roof-height and --roof-ground come from the box around the roof: how
+ * tall it is there, and which colour shows between its tiles. */
+.roof {
+  position: relative;
+  inline-size: 100%;
+  block-size: var(--roof-height, var(--roof-h));
+  overflow: hidden;
+  background: var(--roof-ground, var(--color-ground));
+  contain: strict;
+  container-type: size;
+}
+
+.svg {
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+}
+
+/* ---------- Outlines ---------- */
+.hipped {
+  clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%);
+}
+.steep {
+  clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%);
+}
+.gable {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.tower {
+  clip-path: polygon(50% 0, 100% 32%, 100% 100%, 0 100%, 0 32%);
+}
+.wide {
+  clip-path: polygon(9% 0, 91% 0, 100% 100%, 0 100%);
+}
+/* Points to the end. --roof-reach is how far it stops from the edge: the
+ * next-project link takes it to 0 on hover. */
+.arrow {
+  --head: clamp(3rem, 7vw, 6.25rem);
+  --tip: calc(100% - var(--roof-reach, 0rem));
+  clip-path: polygon(
+    0 0,
+    calc(var(--tip) - var(--head)) 0,
+    var(--tip) 50%,
+    calc(var(--tip) - var(--head)) 100%,
+    0 100%
+  );
+  transition: clip-path var(--motion-duration-page) var(--motion-easing-move);
+}
+
+/* ---------- Glazes ---------- */
+.ocre {
+  fill: var(--glaze-ocre);
+}
+.vert {
+  fill: var(--glaze-vert);
+}
+.lie {
+  fill: var(--glaze-lie);
+}
+.noir {
+  fill: var(--glaze-noir);
+}
+
+/* ---------- The missing tile ---------- */
+.hole {
+  fill: var(--roof-ground, var(--color-ground));
+}
+.empty {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 3;
+  stroke-dasharray: 7 6;
+}
+.placed {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .placed {
+    animation: tile-placed var(--motion-duration-lay) var(--motion-easing-lay);
+  }
+}
+@keyframes tile-placed {
+  from {
+    scale: 1.6;
+    rotate: 30deg;
+    opacity: 0;
+  }
+}
+
+/* ---------- Laying ----------
+ * A cover in the ground colour, whose upper edge is a row of diamond tips,
+ * slides down off the roof and uncovers it top to bottom, course after
+ * course. Only `translate` moves, so the compositor runs it smoothly even
+ * while the page loads.
+ *
+ * The tips match the roof's own tiles. The drawing is scaled to cover the
+ * box (`slice`), so they are measured in the roof's container units:
+ *   unit  max(box width / span, box height / band), one viewBox unit
+ *   r     half a tile, scaled: the half-width and the height of a tip
+ *   x     a tile tip sits at the drawing's x = 0, which `xMid` centres */
+.roof[data-lay]::after {
+  --lay-unit: max(100cqw / var(--roof-span), 100cqh / var(--roof-band));
+  --lay-r: calc(var(--lay-unit) * var(--roof-tile-n) / 2);
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--lay-r)) -1px -1px;
+  background: var(--roof-ground, var(--color-ground));
+  mask:
+    conic-gradient(from -45deg at 50% 100%, #0000 90deg, #000 0)
+    calc(50cqw + 1px - var(--roof-span) * var(--lay-unit) / 2 - var(--lay-r)) 0
+    / calc(var(--lay-r) * 2) var(--lay-r) repeat-x,
+    linear-gradient(#000 0 0) 0 100% / 100% calc(100% - var(--lay-r)) no-repeat;
+  translate: 0 100%;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(:root[data-entry]) .roof[data-lay="entry"]::after,
+  .roof[data-lay="now"]::after {
+    animation: roof-lay var(--motion-duration-lay) var(--motion-easing-lay) both;
+  }
+}
+
+/* A row of roofs laid together at the reader's pace. The block around them
+ * names the timeline: a roof clips its overflow, and the skyline scrolls
+ * sideways, so neither can follow the page by itself. Browsers without
+ * scroll-driven animations show them laid. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .roof[data-lay="group"]::after {
+      animation: roof-lay linear both;
+      animation-timeline: --roofs;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes roof-lay {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 100%;
+  }
+}

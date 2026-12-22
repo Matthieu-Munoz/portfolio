@@ -1,0 +1,23 @@
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13.75rem, 100%), 1fr));
+  gap: 2.5rem var(--space-6);
+  margin: 0;
+}
+.fact {
+  display: grid;
+  align-content: start;
+  gap: 0.625rem;
+  padding-block-start: var(--space-4);
+  border-block-start: var(--border-strong) solid currentColor;
+}
+.term {
+  font-size: var(--font-size-fact);
+  font-weight: var(--font-weight-black);
+  line-height: var(--font-leading-snug);
+}
+.detail {
+  margin: 0;
+  font-size: var(--font-size-small);
+  line-height: var(--font-leading-body);
+}

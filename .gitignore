@@ -35,3 +35,11 @@ yarn-error.log*
 
 # vercel (legacy)
 .vercel
+
+# private notes and local measurements, never in this public repo
+/docs/sources/repos.json
+/docs/PORTFOLIO-BIOGRAPHY-AND-SPEC.md
+/docs/REBRAND-DESIGN-AND-COPY-PLAN.md
+/docs/content-interview.md
+/docs/design/
+/docs/moodboards/

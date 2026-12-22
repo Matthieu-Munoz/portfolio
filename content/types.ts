@@ -1,0 +1,105 @@
+/**
+ * Content model for the Tuiles portfolio. Every visible string is bilingual.
+ * Unknown facts are `null`: they render as a visible « à compléter » and are
+ * listed by `pnpm content:check`. Never invent a fact to fill a gap.
+ */
+import type { Glaze, RoofShape } from "../tuiles/roof/roof";
+
+export const LOCALES = ["fr", "en"] as const;
+export type Locale = (typeof LOCALES)[number];
+export const DEFAULT_LOCALE: Locale = "fr";
+
+/**
+ * A value in both languages. In titles, leads, facts and figure captions,
+ * `**` around a few words sets them in black, the rest in regular weight
+ * (Weighted). Everywhere else, plain words.
+ */
+export type L<T = string> = Readonly<Record<Locale, T>>;
+
+export type ProjectKind = "work" | "agency" | "association" | "personal";
+
+export interface Project {
+  /** URL segment: /projets/<slug>. Lowercase, hyphens. */
+  slug: string;
+  /** Display name, also the roof seed. Changing it changes the roof. */
+  name: string;
+  kind: ProjectKind;
+  /** Who it was for, when it is not obvious from the name. */
+  org?: string;
+  role: L;
+  /** "depuis 2025", "2023–2025". */
+  years: L;
+  /** One or two sentences: what it is, what I did. */
+  summary: L;
+  /** Public site. null when there is none any more. */
+  url: string | null;
+  repo?: string;
+  stack: readonly string[];
+  /** Its house on the skyline: outline, share of the width, height in px (340 at most). */
+  roof: { shape: RoofShape; width: number; height: number };
+  /** Order on the home page, ascending. */
+  order: number;
+}
+
+export interface TimelineEntry {
+  period: L;
+  title: L;
+  org: string;
+  place?: string;
+  text?: L;
+  /** vert = web work, noir = workshop, ocre = training, lie = associations. */
+  glaze: Glaze;
+  /** Its bar on the career drawing. Years with decimals: April 2025 is 2025.25. */
+  bar: {
+    lane: "training" | "work" | "associations";
+    label: L;
+    from: number;
+    /** null: still going on. */
+    to: number | null;
+    /** Length written under the bar: « 4 ans ». */
+    measure?: L;
+    /** The bar is too short for its label, which goes under it. */
+    below?: boolean;
+  };
+}
+
+/** Blocks a case study is made of, in reading order. */
+export type Block =
+  | { type: "text"; title: L; body: L<readonly string[]> }
+  | { type: "list"; title: L; intro?: L; items: L<readonly string[]> }
+  | {
+      type: "figure";
+      value: string;
+      caption: L;
+      /** Id in content/sources.ts the figure can be checked against. */
+      source: string;
+      /** The same source in words, shown under the caption. */
+      sourceLabel: L;
+    }
+  | {
+      type: "decisions";
+      title: L;
+      items: readonly { question: L; answer: L | null }[];
+    }
+  | { type: "tools"; title: L; items: readonly string[] }
+  | { type: "private"; title: L; body: L<readonly string[]> }
+  | { type: "pending"; title: L; note: L }
+  | {
+      type: "image";
+      src: string;
+      width: number;
+      height: number;
+      alt: L;
+      caption?: L;
+    };
+
+export interface CaseStudy {
+  slug: string;
+  /** Opening paragraph, under the title. */
+  lead: L;
+  /** Facts for the Fiche. A null detail shows « à compléter ». */
+  facts: readonly { term: L; detail: L | null }[];
+  blocks: readonly Block[];
+  /** Slug of the next project, for the « Projet suivant » block. */
+  next: string;
+}

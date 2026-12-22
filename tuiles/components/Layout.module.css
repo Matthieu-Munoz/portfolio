@@ -1,0 +1,134 @@
+.container {
+  inline-size: 100%;
+  max-inline-size: calc(var(--layout-container) + var(--space-gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--space-gutter);
+}
+
+/* ---------- Bands ----------
+ * A coloured band also says how links behave on it: the low ochre glaze is
+ * lost behind white letters, so the full wash takes over (base.css). */
+.band {
+  position: relative;
+}
+.stone {
+  background: var(--color-stone);
+  --roof-ground: var(--color-stone);
+}
+.method {
+  background: var(--color-method);
+  color: var(--color-on-method);
+}
+.figure {
+  background: var(--color-figure);
+  color: var(--color-on-figure);
+}
+.contact {
+  background: var(--color-contact);
+  color: var(--color-on-contact);
+}
+.forge {
+  background: var(--color-forge);
+  color: var(--color-on-forge);
+  --roof-ground: var(--color-forge);
+}
+.method,
+.contact,
+.forge {
+  --link-wash: var(--color-highlight);
+  --link-hover: var(--color-on-highlight);
+}
+.method :focus-visible,
+.contact :focus-visible,
+.forge :focus-visible {
+  outline-color: currentColor;
+}
+
+/* ---------- Section ---------- */
+.section {
+  padding-block: var(--space-section);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-4) var(--space-8);
+  margin-block-end: clamp(2.5rem, 4vw, 3.5rem);
+}
+
+.title {
+  font-size: var(--font-size-section);
+  line-height: var(--font-leading-section);
+  letter-spacing: var(--font-tracking-section);
+  margin-inline-start: -0.03em;
+}
+
+.intro {
+  flex: 1 1 20rem;
+  max-inline-size: 46ch;
+  margin-block-end: var(--space-2);
+  font-size: var(--font-size-intro);
+  line-height: 1.45;
+  color: var(--color-ink-soft);
+}
+
+.stone .title {
+  font-size: var(--font-size-title);
+}
+
+.method .head {
+  display: grid;
+  justify-items: start;
+  margin-block-end: clamp(3rem, 5vw, 4.5rem);
+}
+.method .title {
+  font-size: var(--font-size-band);
+}
+.method .intro {
+  color: var(--color-on-method-soft);
+}
+
+/* ---------- Beside ---------- */
+.beside {
+  display: grid;
+  gap: var(--space-6);
+}
+@media (width >= 56rem) {
+  .beside {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+    gap: 5rem;
+  }
+}
+.besideTitle {
+  font-size: var(--font-size-heading);
+  line-height: var(--font-leading-heading);
+}
+.besideText {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  max-inline-size: 66ch;
+  font-size: var(--font-size-reading);
+  line-height: var(--font-leading-reading);
+}
+
+.skip {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  z-index: var(--z-toast);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-button);
+  color: var(--color-on-button);
+  border: 0;
+  font-weight: var(--font-weight-bold);
+  translate: 0 -200%;
+}
+.skip:hover {
+  background: var(--color-button-hover);
+  color: var(--color-on-button-hover);
+}
+.skip:focus-visible {
+  translate: 0 0;
+}

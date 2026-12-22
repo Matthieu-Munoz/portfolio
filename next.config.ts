@@ -3,6 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   output: "standalone",
   reactStrictMode: true,
+  experimental: {
+    // One root layout per language: unmatched URLs need app/global-not-found.tsx.
+    globalNotFound: true,
+  },
   async headers() {
     return [
       {

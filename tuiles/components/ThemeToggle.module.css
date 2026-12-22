@@ -1,0 +1,52 @@
+/* A tile, half glazed: the two themes. */
+.icon {
+  display: grid;
+  place-items: center;
+  inline-size: var(--size-control-small);
+  block-size: var(--size-control-small);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+}
+.tile {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  rotate: 45deg;
+  border: 2.5px solid currentColor;
+  background: linear-gradient(135deg, currentColor 50%, transparent 50%);
+  transition: rotate var(--motion-duration-page) var(--motion-easing-move);
+}
+@media (hover: hover) {
+  .icon:hover .tile {
+    rotate: 225deg;
+  }
+}
+
+/* Show the action that changes what is on screen. */
+.toLight {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  .toDark {
+    display: none;
+  }
+  .toLight {
+    display: inline;
+  }
+}
+:global(:root:has(> head > meta[name="color-scheme"][content="light"]))
+  .toDark {
+  display: inline;
+}
+:global(:root:has(> head > meta[name="color-scheme"][content="light"]))
+  .toLight {
+  display: none;
+}
+:global(:root:has(> head > meta[name="color-scheme"][content="dark"])) .toDark {
+  display: none;
+}
+:global(:root:has(> head > meta[name="color-scheme"][content="dark"]))
+  .toLight {
+  display: inline;
+}

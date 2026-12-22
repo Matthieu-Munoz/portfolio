@@ -1,0 +1,63 @@
+.inner {
+  display: grid;
+  gap: var(--space-6);
+  padding-block: var(--space-section);
+}
+
+.title {
+  font-size: var(--font-size-display);
+  line-height: 0.8;
+  letter-spacing: var(--font-tracking-title);
+  margin-inline-start: -0.03em;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6) 5rem;
+}
+.words {
+  display: grid;
+  gap: var(--space-6);
+  min-inline-size: 0;
+}
+
+.lead {
+  max-inline-size: var(--layout-lead);
+  font-size: clamp(1.1875rem, 1.6vw, 1.4375rem);
+  line-height: 1.45;
+}
+
+.email {
+  color: inherit;
+  border-block-end-width: var(--border-strong);
+  font-size: var(--font-size-address);
+  font-weight: var(--font-weight-black);
+  letter-spacing: var(--font-tracking-name);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (width >= 56rem) {
+  .row {
+    flex-wrap: nowrap;
+  }
+  .actions {
+    flex: none;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+}
+
+.inner :global([data-pending]) {
+  color: inherit;
+  outline-color: currentColor;
+}

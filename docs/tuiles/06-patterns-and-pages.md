@@ -1,0 +1,131 @@
+# 06. Patterns and pages
+
+Patterns (`tuiles/patterns/`) put components together and know about content and locale. Templates (`tuiles/templates/`) are whole pages. A route file only picks the template, passes `locale` and sets the page metadata (`app/_lib/meta.ts`).
+
+## Site map
+
+| Page         | French              | English                      | Template        | State                       |
+| ------------ | ------------------- | ---------------------------- | --------------- | --------------------------- |
+| Home         | `/`                 | `/en`                        | `HomePage`      | Live                        |
+| Case study   | `/projets/<slug>`   | `/en/projects/<slug>`        | `CaseStudyPage` | Live                        |
+| CV           | `/cv`               | `/en/cv`                     | `CvPage`        | Live, prints on one A4 page |
+| Legal notice | `/mentions-legales` | `/en/legal`                  | `LegalPage`     | Live                        |
+| 404          | any unknown path    | any unknown path under `/en` | `NotFoundPage`  | Live                        |
+
+Section anchors on the home page: `#projets`, `#methode`, `#parcours`, `#en-bref`, `#contact` (English: `#projects`, `#method`, `#career`, `#in-short`, `#contact`). All URLs come from `routes(locale, base)` in `content/routes.ts`; never write a path by hand.
+
+## Chrome: SiteChrome
+
+Every page sits inside `SiteChrome`:
+
+```
+SkipLink → #contenu
+SiteHeader      mark + name · Projets Parcours Contact CV [English] ◆     (phone: English + Menu, full-screen popover)
+<main id="contenu">
+  …page…
+</main>
+ContactBand     wine: « Écrire », address, copy, write      (home and CV only)
+SiteFooter      forge: Votre toit · GitHub, LinkedIn, Mentions légales · the name across the page
+```
+
+Everything after the skip link, header included, sits in one `<ViewTransition>` boundary (`<div data-page>`, at least the viewport tall): each navigation dissolves the new page in over the old one, which holds still. The header is inside and needs no name of its own: identical on both pages, it never changes a pixel under a dissolve, and a named header would jump when the new page opens scrolled to an anchor. See [03](03-theming-and-motion.md#motion).
+
+## Home
+
+```
+Matthieu
+Munoz                                             ▲ small roof (steep)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━   the line
+Lead, first words in black          Status · [Voir les projets] [Lire le CV]
+
+Projets                 intro                              Section #projets, ground
+  ▟▙  ▲  ▲  ▟▙  ▲  ▲      Skyline: six houses on a line
+━━━━━━━━━━━━━━━━━━━━━━
+  six ProjectEntry                                        3 columns from 56rem
+
+▓▓ Comment je travaille ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓      Section #methode, green
+   three habits: symbol + h3 + paragraph
+▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼      rive
+
+Parcours                intro                              Section #parcours, ground
+  CareerDrawing: lanes, to scale
+  CareerList: the same in words
+
+░░ En bref ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░      Section #en-bref, stone
+   five Facts
+
+ContactBand #contact
+```
+
+- `Hero`: `Title size="name"` with the site's roof, the lead, the status, two buttons (primary to `#projets`, secondary to the CV).
+- `ProjectsSection`: `Skyline` then one `ProjectEntry` per project, all from `sortedProjects()`. Every project has a case study; the skyline's roof travels to it (`roof-<slug>`). There is no client list: the agency years have their own case study (`digitale-deluxe`), which speaks of volume and range without naming clients.
+- `MethodSection`: `site.method.items`, each under a symbol: a tile, its empty place, four tiles together.
+- `JourneySection`: `CareerDrawing` and `CareerList` from `timeline`. The axis (first year, last year, years written) is set at the top of the file: move the end when the year changes.
+- `AboutSection`: `site.about.items` as `Facts`, on stone.
+
+## Case study
+
+```
+Tous les projets (back to #projets)
+iCarsoft France                                    ▟▙ the project's own roof
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Lead (chapô)                    │ Fiche: Rôle, Période, Équipe, En ligne
+Bands, in reading order
+░░ Projet suivant ░░ next project's name, role · [Lire le projet →]
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▶  its roof as an arrow, reaching the edge on hover
+SiteFooter
+```
+
+`caseSections()` (`tuiles/patterns/case-sections.ts`, tested) groups the blocks of `content/` into bands, so a case study is written as a plain list of blocks and gets its rhythm for free:
+
+| Block                                   | Becomes                                                                       |
+| --------------------------------------- | ----------------------------------------------------------------------------- |
+| `image`, wider than tall                | `WideShot` on the forge                                                       |
+| `image`, taller than wide               | `PhoneShot` on stone, beside the list just before or after it                 |
+| `list`                                  | `Beside` with a `TileList`, on stone                                          |
+| `figure`                                | `Figure` on ochre                                                             |
+| `text`, `decisions`, `pending`, `tools` | `Beside` on the ground. `tools` right after a `text` closes that text instead |
+| `private`                               | `Note tone="private"`                                                         |
+
+A coloured band ends in a rive over whatever follows it, except between two bands of the same colour.
+
+`NextProject` is one link: the whole band, with a button drawn in it. A case study has no contact band; it ends on the next project.
+
+Recommended block order for a full case study: lead and fiche, image, « Le point de départ », « Ce qui bloquait », « Ce que j’ai fait », figure, « Les décisions qui comptent », « Comment j’ai travaillé », tools, « Ce qui reste privé ». `content/case-studies/icarsoft-france.ts` is the reference.
+
+## 404
+
+`LostRoof` with `site.lostSeed`: a big gable with one tile missing, « Une tuile manque. » with an empty place on the i, one sentence, one primary button to the home page, and the loose tile to put back. No contact band. `app/(fr)/not-found.tsx`, `app/(en)/not-found.tsx` and `app/global-not-found.tsx` (URLs no route matches) use `NotFoundPage`.
+
+## CV
+
+`CvPage` → `Cv` pattern (`tuiles/patterns/Cv.tsx`), content in `content/cv.ts`.
+
+```
+Title compact: Matthieu Munoz, site roof
+Headline                                              [Imprimer ou enregistrer en PDF]
+Summary (lead size), contact links (email, site, GitHub, LinkedIn)
+┌ Expérience   period | title, org, place, bullets   ┐ ┌ Compétences  grouped lists  ┐
+└ Engagements  same list                            ┘ │ Formation    period, title  │
+                                                       └ Langues                    ┘
+ContactBand
+```
+
+- Two columns from 56rem, one below. Entries are `period | content` from 40rem.
+- `PrintButton` (client) calls `window.print()`; the browser dialog also saves a PDF.
+- Paper: `@page` A4 in `base.css`; the CV's own `@media print` block sets every size in points and lays out with flex and block, because Chrome overlaps grid items split across pages. Header, contact band and footer carry `data-print="hide"`; roofs and tiles are hidden too, and the title prints as plain letters. Headings get a little more room between letters and words, so software that reads the PDF does not glue them together. Contact links carry `data-bare` so print does not repeat their URL.
+- Check after any change to `content/cv.ts`: both languages must print on one page (Chrome headless: `--print-to-pdf`, then count pages).
+
+## Legal notice
+
+`LegalPage` → `Legal` pattern, content in `content/legal.ts`. `Title size="compact"` with the site roof, reading width, date of the last update, then sections: Éditeur, Hébergement (OVH SAS with its RCS, Cloudflare), Données personnelles (no cookie, no analytics, the theme in `localStorage`, Cloudflare logs), Contenus, Crédits (Rubik, SIL OFL 1.1). No contact band.
+
+Paragraphs are plain strings with two tokens: `[text](https://…)` becomes a link, `{email}` becomes the `site.email` mailto link (or the placeholder if it is null). Update the date in `legal.updated` whenever a section changes.
+
+## English
+
+Same templates with `locale="en"`. Copy is in every `L` value. The `(en)` root layout sets `<html lang="en">`. The header language link points to the same page in the other language (`routes.other`), with `hreflang`. Case study slugs are the same in both languages.
+
+## Styleguide
+
+`/styleguide` (its own root layout in `app/(tuiles)`, noindex, disallowed in `robots.txt`) shows every component with the real content and links to every page in both languages.

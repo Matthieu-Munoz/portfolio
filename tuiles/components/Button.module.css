@@ -1,0 +1,116 @@
+/* A button is a tile stretched sideways: a point at each end. The point is a
+ * clip-path, which cuts outlines off, so focus shows as the hover colour and
+ * a thick underline instead of the ring. */
+.button {
+  --notch: var(--size-notch);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-block-size: var(--size-control);
+  padding: var(--space-2) calc(var(--notch) + 1.25rem);
+  border: 0;
+  clip-path: polygon(
+    var(--notch) 0,
+    calc(100% - var(--notch)) 0,
+    100% 50%,
+    calc(100% - var(--notch)) 100%,
+    var(--notch) 100%,
+    0 50%
+  );
+  font-size: var(--font-size-copy);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-leading-tight);
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-easing-out),
+    color var(--motion-duration-fast) var(--motion-easing-out),
+    scale var(--motion-duration-fast) var(--motion-easing-out);
+}
+
+@media (width < 40rem) {
+  .normal {
+    min-block-size: var(--size-control-phone);
+    padding-inline: calc(var(--notch) + 0.75rem);
+    font-size: var(--font-size-small);
+  }
+}
+.small {
+  --notch: var(--size-notch-small);
+  min-block-size: var(--size-control-small);
+  padding-inline: calc(var(--notch) + 0.625rem);
+  font-size: var(--font-size-small);
+}
+.large {
+  --notch: var(--size-notch-large);
+  min-block-size: var(--size-control-large);
+  padding-inline: calc(var(--notch) + 1.625rem);
+  gap: 1.125rem;
+  font-size: var(--font-size-fact);
+}
+
+.primary {
+  background: var(--color-button);
+  color: var(--color-on-button);
+}
+.primary:is(:hover, :focus-visible) {
+  background: var(--color-button-hover);
+  color: var(--color-on-button-hover);
+}
+
+.secondary {
+  background: var(--color-highlight);
+  color: var(--color-on-highlight);
+}
+.secondary:is(:hover, :focus-visible) {
+  background: var(--color-button);
+  color: var(--color-on-button);
+}
+
+.inverse {
+  background: var(--color-on-contact);
+  color: var(--color-contact);
+}
+.inverse:is(:hover, :focus-visible) {
+  background: var(--color-highlight);
+  color: var(--color-on-highlight);
+}
+
+.green {
+  background: var(--glaze-vert);
+  color: var(--color-on-method);
+}
+.green:is(:hover, :focus-visible) {
+  background: var(--color-highlight);
+  color: var(--color-on-highlight);
+}
+
+.button:focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-focus);
+  text-underline-offset: 0.3em;
+}
+
+.button:disabled,
+.button[aria-disabled="true"] {
+  background: var(--color-disabled);
+  color: var(--color-on-disabled);
+  cursor: not-allowed;
+}
+
+/* Pressed: the tile gives a little under the finger. */
+.button:active:not(:disabled, [aria-disabled="true"]) {
+  scale: 0.97;
+}
+
+@media (forced-colors: active) {
+  .button {
+    clip-path: none;
+    border: var(--border-rule) solid ButtonText;
+  }
+  .button:focus-visible {
+    outline: var(--border-focus) solid Highlight;
+  }
+}

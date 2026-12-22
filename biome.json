@@ -14,8 +14,9 @@
       "!**/out",
       "!**/build",
       "!public/**/*.svg",
-      "!components/Loader/loader.svg",
-      "!components/AnimatedLogo/animation.ts"
+      "!tuiles/tokens/tokens.ts",
+      "!tuiles/styles/tokens.css",
+      "!docs/sources/handoff"
     ]
   },
   "formatter": {
@@ -26,16 +27,35 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "preset": "recommended",
-      "security": {
-        "noDangerouslySetInnerHtml": "off"
-      }
+      "preset": "recommended"
     },
     "domains": {
       "next": "recommended",
       "react": "recommended"
     }
   },
+  "overrides": [
+    {
+      "includes": ["tuiles/**/*.tsx", "app/**/*.tsx"],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "noRedundantRoles": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["tuiles/styles/base.css"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noImportantStyles": "off"
+          }
+        }
+      }
+    }
+  ],
   "assist": {
     "actions": {
       "source": {

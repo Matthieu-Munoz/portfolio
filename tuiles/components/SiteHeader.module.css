@@ -1,0 +1,194 @@
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-block-size: var(--layout-header-phone);
+}
+
+.brand,
+.brand:hover {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-black);
+  letter-spacing: var(--font-tracking-entry);
+  white-space: nowrap;
+}
+/* The mark takes a quarter turn: the four glazes change places. */
+.brand svg {
+  transition: rotate var(--motion-duration-page) var(--motion-easing-move);
+}
+@media (hover: hover) {
+  .brand:hover svg {
+    rotate: 90deg;
+  }
+}
+
+/* ---------- Narrow: the menu fills the screen, always Nuit on the forge ---------- */
+.menu {
+  position: fixed;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100dvh;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  flex-direction: column;
+  --forge-ground: var(--color-forge);
+  background: var(--forge-ground);
+  color: var(--color-on-forge);
+  --roof-ground: var(--forge-ground);
+}
+.menu:popover-open {
+  display: flex;
+}
+:global(:root):has(.menu:popover-open) {
+  overflow: hidden;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-block-size: var(--layout-header-phone);
+  padding-inline: var(--space-gutter);
+}
+
+.list {
+  flex: 1;
+  margin: 0;
+  padding: var(--space-6) var(--space-gutter);
+  list-style: none;
+}
+.list > li {
+  border-block-end: var(--border-fine) solid var(--color-forge-rule);
+}
+
+.link,
+.link:hover {
+  display: flex;
+  align-items: center;
+  gap: 1.125rem;
+  padding-block: var(--space-4);
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: var(--font-size-menu);
+  font-weight: var(--font-weight-black);
+  letter-spacing: var(--font-tracking-heading);
+  line-height: 1;
+}
+.link[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+}
+
+.foot {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+  padding: 0 var(--space-gutter) var(--space-6);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+.email {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+  overflow-wrap: anywhere;
+}
+
+@media (width < 56rem) {
+  .inlineOnly {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (width < 56rem) {
+  .menu {
+    transition:
+      opacity var(--motion-duration-fast) var(--motion-easing-out),
+      display var(--motion-duration-fast),
+      overlay var(--motion-duration-fast);
+    transition-behavior: allow-discrete;
+  }
+  .menu:not(:popover-open) {
+    opacity: 0;
+  }
+  @starting-style {
+    .menu:popover-open {
+      opacity: 0;
+    }
+  }
+}
+
+/* ---------- Wide: the same list, inline ---------- */
+@media (width >= 56rem) {
+  .inner {
+    min-block-size: var(--layout-header);
+  }
+  .brand,
+  .brand:hover {
+    gap: var(--space-3);
+    font-size: 1.3125rem;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .menuButton,
+  .menuOnly {
+    display: none;
+  }
+  .menu {
+    position: static;
+    display: block;
+    inline-size: auto;
+    block-size: auto;
+    overflow: visible;
+    background: transparent;
+    color: inherit;
+  }
+  .list {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    padding: 0;
+  }
+  .list > li {
+    border: 0;
+  }
+  .link,
+  .link:hover {
+    padding-block: var(--space-2);
+    font-size: var(--font-size-copy);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: normal;
+    text-decoration: underline transparent var(--border-rule);
+    text-underline-offset: 0.35em;
+    transition: text-decoration-color var(--motion-duration-fast)
+      var(--motion-easing-out);
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+  .link[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-thickness: var(--border-frame);
+    text-underline-offset: 0.35em;
+  }
+}

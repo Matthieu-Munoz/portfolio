@@ -1,0 +1,72 @@
+{
+  "aphantasia-club-accueil": {
+    "url": "https://aphantasiaclub.com",
+    "device": "desktop",
+    "capturedAt": "2026-12-21",
+    "width": 1600,
+    "height": 1000
+  },
+  "digitale-deluxe-accueil": {
+    "url": "https://www.digitaledeluxe.fr",
+    "device": "desktop",
+    "capturedAt": "2026-12-21",
+    "width": 1600,
+    "height": 1000
+  },
+  "ecm-france-accueil": {
+    "url": "https://www.ecm-france.fr",
+    "device": "desktop",
+    "capturedAt": "2026-12-21",
+    "width": 1600,
+    "height": 1000
+  },
+  "ecm-france-telephone": {
+    "url": "https://www.ecm-france.fr",
+    "device": "phone",
+    "capturedAt": "2026-12-21",
+    "width": 780,
+    "height": 1688
+  },
+  "icarsoft-france-accueil": {
+    "url": "https://www.icarsoft-france.fr",
+    "device": "desktop",
+    "capturedAt": "2026-12-21",
+    "width": 1600,
+    "height": 1000
+  },
+  "icarsoft-france-forum": {
+    "url": "https://forum.icarsoft-france.fr",
+    "device": "desktop",
+    "capturedAt": "2026-12-21",
+    "width": 1600,
+    "height": 1000
+  },
+  "le-de-masque-accueil": {
+    "url": "https://de-masque.net",
+    "device": "desktop",
+    "capturedAt": "2026-12-21",
+    "width": 1600,
+    "height": 1000
+  },
+  "pocket-ce-mois": {
+    "from": "Pocket repo, example world (docs/sources/handoff/pocket)",
+    "device": "phone",
+    "capturedAt": "2026-12-21",
+    "width": 780,
+    "height": 1688
+  },
+  "pocket-saisie": {
+    "from": "Pocket repo, example world (docs/sources/handoff/pocket)",
+    "device": "phone",
+    "capturedAt": "2026-12-21",
+    "width": 780,
+    "height": 1688
+  },
+  "pocket-web": {
+    "from": "Pocket repo, example world (docs/sources/handoff/pocket)",
+    "device": "desktop",
+    "capturedAt": "2026-12-21",
+    "width": 1600,
+    "height": 1000
+  }
+}

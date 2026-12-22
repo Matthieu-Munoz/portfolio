@@ -1,0 +1,150 @@
+.scroller {
+  margin-inline: calc(-1 * var(--space-2));
+  padding-inline: var(--space-2);
+  overflow-x: auto;
+}
+.sheet {
+  min-inline-size: var(--layout-drawing-min);
+  /* The dashed line and its words start above the first lane. */
+  padding-block-start: var(--space-6);
+}
+
+.drawing {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  padding-block-end: 1.125rem;
+}
+
+.laneName {
+  margin-block-end: 0.25rem;
+  font-size: var(--font-size-caption);
+  line-height: 1.3;
+  color: var(--color-ink-soft);
+}
+
+.row,
+.notes {
+  position: relative;
+}
+.row {
+  block-size: var(--size-control-small);
+}
+.stacked .row {
+  block-size: 1.875rem;
+}
+.stacked .row + .row {
+  margin-block-start: 0.25rem;
+}
+
+.bar {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--at);
+  inline-size: var(--long);
+  display: flex;
+  align-items: center;
+  padding-inline: var(--space-3);
+  overflow: hidden;
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-bold);
+  white-space: nowrap;
+}
+/* A joint of ground colour between two bars that touch. */
+.bar + .bar {
+  border-inline-start: var(--border-frame) solid var(--color-ground);
+}
+.ongoing {
+  --head: 1.375rem;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--head)) 0,
+    100% 50%,
+    calc(100% - var(--head)) 100%,
+    0 100%
+  );
+}
+.stacked .ongoing {
+  --head: 1rem;
+}
+
+.ocre {
+  background: var(--color-highlight);
+  color: var(--color-on-highlight);
+}
+.vert {
+  background: var(--glaze-vert);
+  color: var(--color-on-method);
+}
+.lie {
+  background: var(--color-contact);
+  color: var(--color-on-contact);
+}
+.noir {
+  background: var(--color-forge);
+  color: var(--color-on-forge);
+}
+
+.notes {
+  block-size: 1.375rem;
+  margin-block-start: 0.5rem;
+}
+.note {
+  position: absolute;
+  inset-inline-start: var(--at);
+  inline-size: var(--long);
+  display: grid;
+  justify-content: center;
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.375rem;
+  white-space: nowrap;
+}
+.note:has(> div) {
+  justify-content: stretch;
+}
+
+.marker {
+  position: absolute;
+  inset-block: calc(-1 * var(--space-6)) 0;
+  inset-inline-start: var(--at);
+  padding-inline-start: 0.625rem;
+  border-inline-start: var(--border-rule) dashed var(--color-ink);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.3;
+}
+
+.axis {
+  position: relative;
+  block-size: 2.5rem;
+  border-block-start: var(--border-line) solid var(--color-ink);
+}
+.year {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--at);
+  translate: -50% 0;
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.year[data-end="start"] {
+  translate: 0 0;
+}
+.year[data-end="end"] {
+  translate: -100% 0;
+}
+
+.scale {
+  inline-size: var(--long);
+  margin-block: var(--space-2);
+}
+
+@media (forced-colors: active) {
+  .bar {
+    border: 1px solid CanvasText;
+    clip-path: none;
+  }
+}

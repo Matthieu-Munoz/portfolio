@@ -1,0 +1,61 @@
+/* The colour follows the page's theme, what stands on it is always Nuit. */
+.footer {
+  margin-block-start: auto;
+  --forge-ground: var(--color-forge);
+  background: var(--forge-ground);
+  --roof-ground: var(--forge-ground);
+  overflow: hidden;
+}
+.night {
+  display: flex;
+  flex-direction: column;
+  color: var(--color-ink);
+}
+@media (width >= 56rem) {
+  .night {
+    min-block-size: var(--layout-footer);
+  }
+}
+
+.inner {
+  display: grid;
+  gap: var(--space-7) 5rem;
+  padding-block-start: clamp(3.5rem, 6vw, 5rem);
+}
+@media (width >= 56rem) {
+  .inner {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+}
+
+.links {
+  display: grid;
+  gap: 0.875rem;
+  justify-items: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-body);
+}
+.links a {
+  color: var(--color-ink);
+}
+.links a:hover {
+  color: var(--color-link-hover);
+}
+.note {
+  margin-block-start: 1.75rem;
+  font-size: var(--font-size-meta);
+  color: var(--color-ink-soft);
+}
+
+.wordmark {
+  margin-block-start: 3.5rem;
+  padding-block-end: clamp(2rem, 6vw, 5rem);
+  font-size: var(--font-size-wordmark);
+  font-weight: var(--font-weight-black);
+  line-height: var(--font-leading-wordmark);
+  letter-spacing: -0.05em;
+  color: var(--color-highlight);
+  white-space: nowrap;
+}

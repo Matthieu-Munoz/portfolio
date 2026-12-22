@@ -1,0 +1,44 @@
+.rive {
+  block-size: var(--layout-edge);
+  /* Tucked under both neighbours by a hair, so no seam shows at a
+   * fractional position. */
+  margin-block: -0.5px -1px;
+}
+.rive svg {
+  max-inline-size: none;
+}
+
+.ground {
+  color: var(--color-ground);
+}
+.stone {
+  color: var(--color-stone);
+}
+.method {
+  color: var(--color-method);
+}
+.figure {
+  color: var(--color-figure);
+}
+.contact {
+  color: var(--color-contact);
+}
+.forge {
+  color: var(--color-forge);
+}
+
+.onto-stone {
+  background: var(--color-stone);
+}
+.onto-method {
+  background: var(--color-method);
+}
+.onto-figure {
+  background: var(--color-figure);
+}
+.onto-contact {
+  background: var(--color-contact);
+}
+.onto-forge {
+  background: var(--color-forge);
+}

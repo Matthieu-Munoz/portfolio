@@ -1,0 +1,306 @@
+/* CV: one column on phones, two from 56rem, two on A4. */
+
+.cv {
+  padding-block: clamp(2rem, 5vw, 4rem) var(--space-section);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-5);
+  margin-block-start: var(--space-5);
+}
+
+.headline {
+  font-size: var(--font-size-subtitle);
+  line-height: var(--font-leading-tight);
+  letter-spacing: var(--font-tracking-name);
+}
+
+.summary {
+  margin-block-start: var(--space-5);
+  font-size: var(--font-size-lead);
+  line-height: 1.45;
+  max-inline-size: var(--layout-lead);
+  /* Lead size: breaking "TypeScript" reads worse than a ragged edge. */
+  hyphens: manual;
+}
+
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin-block-start: var(--space-5);
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-8);
+  margin-block-start: var(--space-8);
+}
+
+@media (width >= 56rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 1fr);
+    gap: var(--space-8) var(--space-7);
+  }
+}
+
+.main,
+.side {
+  display: grid;
+  gap: var(--space-8);
+  align-content: start;
+}
+
+.partTitle {
+  font-size: var(--font-size-subtitle);
+  line-height: var(--font-leading-tight);
+  padding-block-start: var(--space-4);
+  border-block-start: var(--border-strong) solid var(--color-ink);
+}
+
+/* ---------- Experience and commitments ---------- */
+.entries,
+.schools {
+  display: grid;
+  gap: var(--space-6);
+  margin-block-start: var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  display: grid;
+  gap: var(--space-2);
+}
+
+@media (width >= 40rem) {
+  .entry {
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+}
+
+.period {
+  font-size: var(--font-size-meta);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.entryTitle {
+  font-size: var(--font-size-entry);
+  letter-spacing: var(--font-tracking-entry);
+  line-height: var(--font-leading-snug);
+}
+
+.schoolTitle {
+  margin-block-start: var(--space-1);
+  font-size: var(--font-size-small);
+  letter-spacing: normal;
+  line-height: var(--font-leading-snug);
+}
+
+.org {
+  font-size: var(--font-size-meta);
+  color: var(--color-ink-soft);
+}
+
+.points {
+  display: grid;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+  padding-inline-start: 1.1em;
+  max-inline-size: var(--layout-reading);
+  font-size: var(--font-size-small);
+  line-height: var(--font-leading-snug);
+}
+
+.points li::marker {
+  color: var(--glaze-vert);
+}
+
+/* ---------- Skills and languages ---------- */
+.skills,
+.languages {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-5) 0 0;
+}
+
+.skills dt,
+.languages dt {
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
+}
+
+.skills dd,
+.languages dd {
+  margin: var(--space-1) 0 0;
+  font-size: var(--font-size-small);
+  line-height: var(--font-leading-snug);
+}
+
+.languages > div {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+}
+
+.languages dd {
+  margin: 0;
+  color: var(--color-ink-soft);
+}
+
+/* ---------- Paper ----------
+ * One A4 page. Sizes in points so the screen scale does not leak in.
+ * Flex and block, not grid: Chrome overlaps grid items split across pages.
+ */
+@media print {
+  .cv {
+    padding: 0;
+    font-size: 9pt;
+    line-height: 1.35;
+  }
+
+  /* Room between words, so software reading the PDF does not glue them. */
+  .cv :is(h1, h2, h3) {
+    letter-spacing: 0;
+    word-spacing: 0.12em;
+  }
+
+  /* The page margin is the gutter. */
+  .cv > div {
+    padding-inline: 0;
+  }
+
+  .head {
+    margin-block-start: 1.5mm;
+  }
+
+  .headline {
+    font-size: 11pt;
+  }
+
+  .summary {
+    margin-block-start: 3.5mm;
+    font-size: 10pt;
+    max-inline-size: none;
+  }
+
+  .contacts {
+    margin-block-start: 2mm;
+    gap: 0 5mm;
+    font-size: 9pt;
+  }
+
+  .contacts a {
+    color: #000;
+    text-decoration: none;
+  }
+
+  .grid {
+    display: flex;
+    gap: 7mm;
+    margin-block-start: 5mm;
+  }
+
+  .main {
+    display: block;
+    flex: 1.75 1 0;
+  }
+
+  .side {
+    display: block;
+    flex: 1 1 0;
+  }
+
+  .part + .part {
+    margin-block-start: 4.5mm;
+  }
+
+  .partTitle {
+    font-size: 12pt;
+    padding-block-start: 1mm;
+    border-block-start-width: 1pt;
+    color: #000;
+    break-after: avoid;
+  }
+
+  .entries,
+  .schools {
+    display: block;
+    margin-block-start: 2.5mm;
+  }
+
+  .entry,
+  .schools > li {
+    break-inside: avoid;
+  }
+
+  .entry {
+    display: flex;
+    gap: 3mm;
+  }
+
+  .entry > :first-child {
+    flex: 0 0 22mm;
+  }
+
+  .entry > :last-child {
+    flex: 1 1 0;
+  }
+
+  .entry + .entry,
+  .schools > li + li {
+    margin-block-start: 2.5mm;
+  }
+
+  .period,
+  .org,
+  .languages dd {
+    font-size: 8pt;
+    color: #333;
+  }
+
+  .entryTitle,
+  .schoolTitle {
+    font-size: 9.5pt;
+  }
+
+  .points {
+    display: block;
+    margin-block-start: 1mm;
+    max-inline-size: none;
+    font-size: 9pt;
+    line-height: 1.35;
+  }
+
+  .points li + li {
+    margin-block-start: 0.8mm;
+  }
+
+  .skills,
+  .languages {
+    display: block;
+    margin-block-start: 2.5mm;
+  }
+
+  .skills > * + *,
+  .languages > * + * {
+    margin-block-start: 2mm;
+  }
+
+  .skills dt,
+  .skills dd,
+  .languages dt {
+    font-size: 8.5pt;
+  }
+}

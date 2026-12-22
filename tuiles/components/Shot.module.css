@@ -1,0 +1,31 @@
+.wide {
+  display: grid;
+  gap: 1.25rem;
+  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2.5rem, 5vw, 4rem);
+}
+.image,
+.framed {
+  inline-size: 100%;
+  block-size: auto;
+}
+.wideCaption {
+  max-inline-size: 60ch;
+  font-size: var(--font-size-small);
+  line-height: 1.5;
+  color: var(--color-on-forge-soft);
+}
+
+.phone {
+  display: grid;
+  align-content: start;
+  gap: 0.875rem;
+  max-inline-size: 20rem;
+}
+.framed {
+  border: var(--border-frame) solid var(--color-ink);
+}
+.phoneCaption {
+  font-size: var(--font-size-meta);
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+}

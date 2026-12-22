@@ -1,0 +1,78 @@
+[
+  {
+    "id": "pocket-ce-mois",
+    "file": "pocket-ce-mois.jpg",
+    "device": "phone",
+    "width": 780,
+    "height": 1688,
+    "screen": "Accueil (this month), web app, 390×844 CSS px at 2×, light theme",
+    "shows": "The home screen answers “how much is left?” with one figure, its daily and weekly pace, and shows an overspent line in neutral grey hatching instead of red.",
+    "capturedAt": "2026-12-21",
+    "alt": {
+      "fr": "Accueil de Pocket sur téléphone : « Reste à dépenser » 507,85 € en grand, 19,53 € par jour, puis les lignes du mois, dont Sorties marquée « dépassé » en gris hachuré, sans rouge.",
+      "en": "Pocket’s home screen on a phone: “Reste à dépenser” (left to spend) €507.85 in large type, €19.53 a day, then the month’s lines, with Sorties marked “dépassé” (over) in grey hatching, no red."
+    },
+    "caption": {
+      "fr": "L’accueil répond à « combien il reste ? » ; données d’exemple, décembre 2026.",
+      "en": "Home answers “how much is left?”; example data, December 2026."
+    },
+    "how": "Pocket repo at main b548103d. Add capture/portfolio-shots.spec.ts to apps/web/e2e/ and apply capture/playwright.config.diff (registers it in the seeded project: example world, clock pinned to Thu 10 Dec 2026, production build, throwaway database, fixed test key, no real account). Then: scripts/swarm/test-db.sh up; E2E_SHOTS=<dir> pnpm --filter @pocket/web e2e portfolio-shots.spec.ts; node capture/to-jpeg.mjs <path to node_modules/.pnpm/sharp@*/node_modules> <dir>/portfolio <out> (sRGB, mozjpeg q82). Source PNG: phone-home-light.png (test “phone phone-home-light”, URL /)."
+  },
+  {
+    "id": "pocket-saisie",
+    "file": "pocket-saisie.jpg",
+    "device": "phone",
+    "width": 780,
+    "height": 1688,
+    "screen": "Nouvelle dépense, second step (line picker), web app, 390×844 CSS px at 2×, light theme",
+    "shows": "An expense is logged amount first, then the likely lines come on top with what is left on each, today’s date and the default account already chosen.",
+    "capturedAt": "2026-12-21",
+    "alt": {
+      "fr": "Saisie d’une dépense de 12,40 € : le montant d’abord, puis les lignes les plus probables en tête (Sorties, Courses, Animaux…) avec ce qu’il reste sur chacune ; compte courant et aujourd’hui déjà choisis.",
+      "en": "Logging a €12.40 expense: the amount first, then the likeliest lines on top (Sorties, Courses, Animaux…) with what is left on each; current account and today already chosen."
+    },
+    "caption": {
+      "fr": "Une dépense : le montant, puis la ligne ; données d’exemple, décembre 2026.",
+      "en": "An expense: the amount, then the line; example data, December 2026."
+    },
+    "how": "Pocket repo at main b548103d. Add capture/portfolio-shots.spec.ts to apps/web/e2e/ and apply capture/playwright.config.diff (registers it in the seeded project: example world, clock pinned to Thu 10 Dec 2026, production build, throwaway database, fixed test key, no real account). Then: scripts/swarm/test-db.sh up; E2E_SHOTS=<dir> pnpm --filter @pocket/web e2e portfolio-shots.spec.ts; node capture/to-jpeg.mjs <path to node_modules/.pnpm/sharp@*/node_modules> <dir>/portfolio <out> (sRGB, mozjpeg q82). Source PNG: phone-add-lines.png (test “phone phone-add-lines”: /add, keys 1 2 , 4 0 then Enter, focus cleared)."
+  },
+  {
+    "id": "pocket-web",
+    "file": "pocket-web.jpg",
+    "device": "desktop",
+    "width": 1600,
+    "height": 1000,
+    "screen": "Accueil (this month), web app, 1280×800 CSS px at 1.25×, light theme",
+    "shows": "On the web the same month view adds what is due next and where the current account is heading by the end of the budget month.",
+    "capturedAt": "2026-12-21",
+    "alt": {
+      "fr": "Pocket sur ordinateur, mois de décembre : reste à dépenser 507,85 €, les dépenses du mois ligne par ligne avec Sorties « dépassé », les prochains prélèvements et le solde prévu du compte courant au 4 janvier.",
+      "en": "Pocket on a desktop, December: €507.85 left to spend, the month’s spending line by line with Sorties “dépassé” (over), the next bills, and the current account’s expected balance on 4 January."
+    },
+    "caption": {
+      "fr": "La version web, le même mois ; données d’exemple, décembre 2026.",
+      "en": "The web version, the same month; example data, December 2026."
+    },
+    "how": "Pocket repo at main b548103d. Add capture/portfolio-shots.spec.ts to apps/web/e2e/ and apply capture/playwright.config.diff (registers it in the seeded project: example world, clock pinned to Thu 10 Dec 2026, production build, throwaway database, fixed test key, no real account). Then: scripts/swarm/test-db.sh up; E2E_SHOTS=<dir> pnpm --filter @pocket/web e2e portfolio-shots.spec.ts; node capture/to-jpeg.mjs <path to node_modules/.pnpm/sharp@*/node_modules> <dir>/portfolio <out> (sRGB, mozjpeg q82). Source PNG: desk-home.png (test “desktop desk-home”, URL /)."
+  },
+  {
+    "id": "pocket-ce-mois-nuit",
+    "file": "pocket-ce-mois-nuit.jpg",
+    "device": "phone",
+    "width": 780,
+    "height": 1688,
+    "screen": "Accueil (this month), web app, 390×844 CSS px at 2×, dark theme",
+    "shows": "The home screen in the dark theme, from the same design tokens: ink navy page, the same yellow highlighter on the figure.",
+    "capturedAt": "2026-12-21",
+    "alt": {
+      "fr": "Accueil de Pocket en thème sombre : « Reste à dépenser » 507,85 € sur le trait jaune, 19,53 € par jour, et les lignes du mois, Sorties « dépassé » en gris hachuré.",
+      "en": "Pocket’s home screen in the dark theme: “Reste à dépenser” €507.85 on the yellow highlighter, €19.53 a day, and the month’s lines, Sorties “dépassé” in grey hatching."
+    },
+    "caption": {
+      "fr": "L’accueil en thème sombre ; données d’exemple, décembre 2026.",
+      "en": "Home in the dark theme; example data, December 2026."
+    },
+    "how": "Pocket repo at main b548103d. Add capture/portfolio-shots.spec.ts to apps/web/e2e/ and apply capture/playwright.config.diff (registers it in the seeded project: example world, clock pinned to Thu 10 Dec 2026, production build, throwaway database, fixed test key, no real account). Then: scripts/swarm/test-db.sh up; E2E_SHOTS=<dir> pnpm --filter @pocket/web e2e portfolio-shots.spec.ts; node capture/to-jpeg.mjs <path to node_modules/.pnpm/sharp@*/node_modules> <dir>/portfolio <out> (sRGB, mozjpeg q82). Source PNG: phone-home-dark.png (test “phone phone-home-dark”, URL /, prefers-color-scheme: dark)."
+  }
+]
