@@ -140,7 +140,13 @@ function SectionView({
       const { value, caption, sourceLabel } = section.figure;
       return (
         <Figure
-          value={pick({ fr: value, en: value.replace(/\s%/, "%") }, locale)}
+          value={pick(
+            {
+              fr: value,
+              en: value.replace(/\s%/, "%").replace(/(\d),(\d)/, "$1.$2"),
+            },
+            locale,
+          )}
           caption={t(caption)}
           source={t(sourceLabel)}
           edge={edge}

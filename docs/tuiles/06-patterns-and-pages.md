@@ -123,6 +123,8 @@ ContactBand
 
 Paragraphs are plain strings with two tokens: `[text](https://…)` becomes a link, `{email}` becomes the `site.email` mailto link (or the placeholder if it is null). Update the date in `legal.updated` whenever a section changes.
 
+A section with `contact: true` ends with `PrivateContact`: a button that shows the publisher's postal address and phone number. Both come from the environment and reach the page scrambled. Without them the page shows « à compléter », and the production build refuses to start.
+
 ## English
 
 Same templates with `locale="en"`. Copy is in every `L` value. The `(en)` root layout sets `<html lang="en">`. The header language link points to the same page in the other language (`routes.other`), with `hreflang`. Case study slugs are the same in both languages.

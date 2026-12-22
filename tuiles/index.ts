@@ -38,6 +38,10 @@ export { LostRoof } from "./components/LostRoof";
 export { Mark, type MarkProps } from "./components/Mark";
 export { Note, type NoteProps, Pending } from "./components/Note";
 export {
+  PrivateContact,
+  type PrivateContactProps,
+} from "./components/PrivateContact";
+export {
   ProjectEntry,
   type ProjectEntryProps,
 } from "./components/ProjectEntry";

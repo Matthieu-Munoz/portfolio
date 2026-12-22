@@ -75,12 +75,12 @@ None of these is needed to ship. Ask Matthieu, add his answer to `content/source
 1. **The workshop.** One piece he drew at the Ateliers Saint-Jacques that he can name, and whether a photo can be shown.
 2. **Pocket on Android.** The phone shots are the web app at phone size; a real Android capture (the Pocket repo has `scripts/finish/android-shots.mjs`) would show the Android app.
 3. **ECM.** What was hard, and what changed for the school, would give that page a shape of its own.
-4. **iCarsoft France.** One measured result of the move to Shopify Plus that ALP agrees to publish: load time, orders, or hours saved.
+4. **iCarsoft France.** The page gives the store's load time. Hours saved for the team by one of the apps would say more about the apps themselves; ALP has to agree.
 
 ## CV and legal notice
 
-- `content/cv.ts`: headline, summary, experience and commitments (period, title, organisation, place, bullets), skills groups, education, languages. Facts come from the CV; no phone number and no postal address on the site.
-- `content/legal.ts`: the legal notice sections. Paragraphs use `[text](url)` for links and `{email}` for the contact address. Change `updated` when a section changes.
+- `content/cv.ts`: headline, summary, experience and commitments (period, title, organisation, place, bullets), skills groups, education, languages. Facts come from the CV; no phone number and no postal address on the CV.
+- `content/legal.ts`: the legal notice sections. Paragraphs use `[text](url)` for links and `{email}` for the contact address. Change `updated` when a section changes. The postal address and phone number are not in the repo: see `app/_lib/legal-contact.ts`.
 
 ## Images
 

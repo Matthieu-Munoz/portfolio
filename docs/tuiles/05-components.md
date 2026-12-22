@@ -178,6 +178,10 @@ Copies a value and confirms in a bubble that is also the `role="status"` live re
 
 Never disabled while confirming. The bubble clears after a moment. A repeated message gets a trailing no-break space so VoiceOver reads it again.
 
+## PrivateContact (client)
+
+A button that gives way to a postal address and a phone number. Props: `address`, `phone` (both through `scramble`), `children` (the label). Until the click the page holds them scrambled only, so a scraper reading the HTML finds nothing. Focus moves to the text once shown. Legal notice only.
+
 ## ContactBand
 
 The wine band: one huge word, the address, « Copier l’adresse » and « Écrire un e-mail » stacked on the right. It closes every page but the legal notice and the 404. `email: null` shows a `Pending` placeholder instead of an address and hides the copy button. `id` for the anchor.

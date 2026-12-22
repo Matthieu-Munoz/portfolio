@@ -40,7 +40,7 @@ sudo install -d -o portfolio-deploy -g portfolio-deploy /opt/portfolio
 ssh portfolio-vps 'bash -s' < deploy/setup-vps.sh
 ```
 
-Populate `/opt/portfolio/.env.production` from `.env.production.example` (`WEB_PORT` and `NEXT_PUBLIC_SITE_URL`).
+Populate `/opt/portfolio/.env.production` from `.env.production.example` (`WEB_PORT`, `NEXT_PUBLIC_SITE_URL`, and `LEGAL_ADDRESS` and `LEGAL_PHONE` for the legal notice). The last two are required: the build stops without them. Quote values that contain spaces.
 
 ## 3. Public hostname (Cloudflare Tunnel `vps-main`)
 

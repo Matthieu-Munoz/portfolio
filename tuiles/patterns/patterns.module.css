@@ -250,7 +250,7 @@
   text-underline-offset: 0.3em;
 }
 @media (width < 40rem) {
-  .nextButton {
+  .next .nextButton {
     min-block-size: var(--size-control);
     font-size: var(--font-size-body);
   }

@@ -1,6 +1,6 @@
 import type { CaseStudy } from "../types";
 
-/** Sources: matthieu-interview-2026-12, bio-spec, carrier-hub, icarsoft-apps, icarsoft-compatibility, icarsoft-home, icarsoft-forum. */
+/** Sources: matthieu-interview-2026-12, bio-spec, carrier-hub, icarsoft-apps, icarsoft-compatibility, icarsoft-home, icarsoft-forum, icarsoft-web-performance-2026-12. */
 export const icarsoftFrance: CaseStudy = {
   slug: "icarsoft-france",
   lead: {
@@ -55,6 +55,19 @@ export const icarsoftFrance: CaseStudy = {
           "ALP Distribution sells car diagnostic tools to individuals and to garages. Its store ran on WiziShop, a closed platform: as soon as a need was out of the ordinary, it had to be worked around by hand.",
           "I suggested Shopify Plus, which lets you add your own apps right into the checkout. Management agreed, and I built the new theme with our designer. The switch happened in July 2026, without a hitch, with redirects and structured data to protect search rankings.",
         ],
+      },
+    },
+    {
+      type: "figure",
+      value: "1,25\u00A0s",
+      caption: {
+        fr: "au plus pour afficher le contenu principal aux visiteurs, dans trois chargements de page sur quatre. **La moitié du temps que Google recommande de ne pas dépasser.**",
+        en: "at most to show visitors the main content, on three page loads out of four. **Half the limit Google recommends.**",
+      },
+      source: "icarsoft-web-performance-2026-12",
+      sourceLabel: {
+        fr: "Source : Shopify, sept. à déc. 2026",
+        en: "Source: Shopify, Sept to Dec 2026",
       },
     },
     {

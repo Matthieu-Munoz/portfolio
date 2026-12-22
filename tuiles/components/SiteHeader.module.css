@@ -150,7 +150,8 @@
     align-items: center;
     gap: 1.25rem;
   }
-  .menuButton,
+  /* Two classes: must win over .button whatever order the files load in. */
+  .inner .menuButton,
   .menuOnly {
     display: none;
   }

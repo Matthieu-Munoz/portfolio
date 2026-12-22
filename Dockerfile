@@ -21,6 +21,9 @@ COPY . .
 
 ARG APP_VERSION=dev
 ARG NEXT_PUBLIC_SITE_URL=https://matthieu-mnz.fr
+# Legal notice: read while the page is built, absent from the final image's environment.
+ARG LEGAL_ADDRESS
+ARG LEGAL_PHONE
 
 ENV APP_VERSION=${APP_VERSION} \
     NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}

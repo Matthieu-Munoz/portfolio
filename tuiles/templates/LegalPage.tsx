@@ -1,13 +1,13 @@
-import { type Locale, routes } from "../../content";
-import { Legal } from "../patterns/Legal";
+import { routes } from "../../content";
+import { Legal, type LegalProps } from "../patterns/Legal";
 import { SiteChrome } from "../patterns/SiteChrome";
 
 /** Mentions légales. No contact band: the notice already gives the address. */
 export function LegalPage({
   locale,
+  contact,
   base = "",
-}: {
-  locale: Locale;
+}: LegalProps & {
   base?: string;
 }) {
   const r = routes(locale, base);
@@ -18,7 +18,7 @@ export function LegalPage({
       base={base}
       contact={false}
     >
-      <Legal locale={locale} />
+      <Legal locale={locale} contact={contact} />
     </SiteChrome>
   );
 }

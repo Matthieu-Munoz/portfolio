@@ -9,8 +9,9 @@
  *   document   a file in this repo or one he handed over
  *   page       a public web page, snapshotted by `pnpm sources pages`
  *   repo       a local git repository, measured by `pnpm sources repos`
+ *   report     a figure read in a private tool, with the query and the dates
  */
-export type SourceKind = "statement" | "document" | "page" | "repo";
+export type SourceKind = "statement" | "document" | "page" | "repo" | "report";
 
 export interface Source {
   id: string;
@@ -56,6 +57,13 @@ export const sources: readonly Source[] = [
     title: "Matthieu's freelance status and availability, 22 December 2026",
     trust:
       "Registered as a sole trader (entrepreneur individuel) since 28 April 2025, SIRET 94209833600012, as in the public business register. Takes freelance work on evenings and weekends, remotely, alongside ALP.",
+  },
+  {
+    id: "icarsoft-web-performance-2026-12",
+    kind: "report",
+    title: "Shopify web performance report, iCarsoft France",
+    trust:
+      "Largest Contentful Paint, 75th percentile of real page loads, from 21 September 2026 (first day measured) to 21 December 2026: 1,248 ms. ShopifyQL: FROM web_performance SHOW lcp_p75_ms SINCE 2026-09-01 UNTIL 2026-12-21. No measure exists for the WiziShop site, so it says nothing about before and after. Never the store's traffic, orders or sales.",
   },
   {
     id: "aphantasia-club-association",

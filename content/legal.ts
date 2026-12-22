@@ -7,11 +7,16 @@ import type { L } from "./types";
  *
  * Paragraphs may hold links written as [text](url) and the token {email},
  * which LegalPage turns into a mailto link.
+ *
+ * The publisher's postal address and phone number are not here: this repo is
+ * public. They come from the server's environment (app/_lib/legal-contact.ts).
  */
 
 export interface LegalSection {
   title: L;
   body: L<readonly string[]>;
+  /** Ends with the button that shows the publisher's address and phone. */
+  contact?: boolean;
 }
 
 export const legal = {
@@ -20,8 +25,19 @@ export const legal = {
     fr: "Mise à jour le 22 décembre 2026.",
     en: "Last updated on 22 December 2026.",
   } satisfies L,
+  contact: {
+    show: {
+      fr: "Afficher l’adresse et le téléphone",
+      en: "Show the address and phone number",
+    } satisfies L,
+    noScript: {
+      fr: "L’adresse et le téléphone s’affichent avec JavaScript. Sans lui, demandez-les à {email}.",
+      en: "The address and phone number need JavaScript to show. Without it, ask for them at {email}.",
+    } satisfies L,
+  },
   sections: [
     {
+      contact: true,
       title: { fr: "Éditeur", en: "Publisher" },
       body: {
         fr: [

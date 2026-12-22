@@ -1,8 +1,18 @@
 import type { ReactNode } from "react";
-import { type Locale, legal, pick, site } from "../../content";
+import {
+  type LegalSection,
+  type Locale,
+  legal,
+  pick,
+  site,
+} from "../../content";
 import { Container } from "../components/Layout";
+import { Pending } from "../components/Note";
+import { PrivateContact } from "../components/PrivateContact";
 import { Title } from "../components/Title";
 import styles from "./Legal.module.css";
+
+const sections: readonly LegalSection[] = legal.sections;
 
 const TOKEN = /\[([^\]]+)\]\(([^)\s]+)\)|\{email\}/g;
 
@@ -40,8 +50,15 @@ function rich(
   return out;
 }
 
+export interface LegalProps {
+  locale: Locale;
+  /** The publisher's address and phone, scrambled. null: not provided yet. */
+  contact: { address: string; phone: string } | null;
+}
+
 /** Mentions légales: the title on its line, short sections, the heading beside its text. */
-export function Legal({ locale }: { locale: Locale }) {
+export function Legal({ locale, contact }: LegalProps) {
+  const placeholder = pick(site.contact.emailPlaceholder, locale);
   return (
     <Container className={styles.legal}>
       <Title
@@ -55,19 +72,33 @@ export function Legal({ locale }: { locale: Locale }) {
         {pick(legal.title, locale)}
       </Title>
       <p className={styles.updated}>{pick(legal.updated, locale)}</p>
-      {legal.sections.map((s) => (
+      {sections.map((s) => (
         <section key={s.title.fr} className={styles.section}>
           <h2>{pick(s.title, locale)}</h2>
           <div className={styles.text}>
             {pick(s.body, locale).map((p) => (
-              <p key={p}>
-                {rich(
-                  p,
-                  site.email,
-                  pick(site.contact.emailPlaceholder, locale),
-                )}
-              </p>
+              <p key={p}>{rich(p, site.email, placeholder)}</p>
             ))}
+            {s.contact ? (
+              <div>
+                {contact ? (
+                  <PrivateContact {...contact}>
+                    {pick(legal.contact.show, locale)}
+                  </PrivateContact>
+                ) : (
+                  <Pending />
+                )}
+                <noscript>
+                  <p>
+                    {rich(
+                      pick(legal.contact.noScript, locale),
+                      site.email,
+                      placeholder,
+                    )}
+                  </p>
+                </noscript>
+              </div>
+            ) : null}
           </div>
         </section>
       ))}

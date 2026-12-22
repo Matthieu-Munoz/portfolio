@@ -76,6 +76,7 @@ export type Block =
   | { type: "list"; title: L; intro?: L; items: L<readonly string[]> }
   | {
       type: "figure";
+      /** Written the French way ("1,25 s", "97 %"); the English page adapts it. */
       value: string;
       caption: L;
       /** Id in content/sources.ts the figure can be checked against. */

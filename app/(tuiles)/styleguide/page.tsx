@@ -13,6 +13,7 @@ import { Figure } from "@/tuiles/components/Figure";
 import { Band, Beside, Container, SkipLink } from "@/tuiles/components/Layout";
 import { Mark } from "@/tuiles/components/Mark";
 import { Note, Pending } from "@/tuiles/components/Note";
+import { PrivateContact } from "@/tuiles/components/PrivateContact";
 import { ProjectEntry } from "@/tuiles/components/ProjectEntry";
 import { Roof } from "@/tuiles/components/Roof";
 import { SeedRoof } from "@/tuiles/components/SeedRoof";
@@ -24,6 +25,7 @@ import { Tile, TileList } from "@/tuiles/components/Tile";
 import { Title } from "@/tuiles/components/Title";
 import { Weighted } from "@/tuiles/components/Weighted";
 import { GLAZES, planRoof, ROOF_SHAPES } from "@/tuiles/roof/roof";
+import { scramble } from "@/tuiles/scramble";
 import {
   BANNED,
   checkPairs,
@@ -967,6 +969,19 @@ export default function StyleguidePage() {
                   Copier l’adresse
                 </CopyButton>
               </div>
+            </Sample>
+
+            <Sample
+              title="Coordonnées privées"
+              note="L’adresse et le téléphone n’arrivent que brouillés. Au clic, le bouton laisse la place au texte, qui prend le focus."
+              code={`<PrivateContact address={scramble("…")} phone={scramble("+33 …")}>Afficher l’adresse et le téléphone</PrivateContact>`}
+            >
+              <PrivateContact
+                address={scramble("1 rue de l’Exemple, 21000 Dijon, France")}
+                phone={scramble("+33 0 00 00 00 00")}
+              >
+                Afficher l’adresse et le téléphone
+              </PrivateContact>
             </Sample>
           </Container>
 
