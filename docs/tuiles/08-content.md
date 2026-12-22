@@ -6,13 +6,16 @@ All words live in `content/`, in French and English. Components never hold copy.
 
 Matthieu talks to you, in the first person, the way he would explain a project over a coffee: natural, warm, almost spoken. The model is the Aphantasia Club home page, which he wrote: « Il est usé jusqu’à la corde, et pourtant il marche encore. » Calm and friendly first; precise because the facts are, not because the sentences are clipped.
 
+- **The reader is a client or a recruiter who has never heard of him.** In a few seconds they need: what he does, the proof, whether he is available. The hero and « En bref » answer that and nothing else. Lead with iCarsoft France, the strongest proof. Freelance work is offered alongside the job at ALP.
+- **Results and responsibility before lessons.** « J’ai mené », « j’ai proposé », « j’ai construit », not « j’ai appris ». Claim only what the site shows.
+- **The same fact, the same words.** A role, a status or a date reads the same on the home page, the case study, the career and the CV. An unfinished tool says « en développement » everywhere.
 - **What was done, then how.** A project page says what he built and what it shows about his work. Each project carries one aspect: iCarsoft the business apps around a store, Aphantasia Club building for a sensitive subject, Pocket product thinking and craft, Le Dé Masqué tools for volunteers, ECM front-end from an art director’s mock-ups, Digitale Deluxe taking over other people’s code.
-- **No user counts, no vanity numbers.** Members, traffic, commits, test counts: out. A number stays only when it describes the work itself (53 questions, whole cents).
+- **No user counts, no vanity numbers.** Members, traffic, commits, test counts: out. A number stays only when it describes the work itself (53 questions, five seconds).
 - **No punchline formula.** Do not end paragraphs on a wink. Warmth comes from the way things are told, not from a closing joke. A light line is fine when it is true and comes naturally; one or two on the whole site is plenty.
-- **Aphantasia, once.** It has its project page and one paragraph in « Comment je travaille ». Elsewhere it is not an explanation for anything.
-- **Agents, once.** He writes the spec and the architecture, sets the tests, agents write a large part of the code, he rereads everything. Said once, in « Comment je travaille ». No Rust on the site.
+- **Aphantasia, in its place.** Always defined on first use (« l’absence d’images mentales »). It has its project page, which carries the invitation for talks, and two sentences in « Montrer tôt ». Not in the hero, the SEO text, the contact band or the CV summary.
+- **Agents, once.** Current work only, with Pocket’s public code as the example. He writes the spec and the architecture, sets the tests, agents write a large part of the code, he rereads everything. Said once, in « Comment je travaille ». No Rust on the site.
 - **Honest about who did what.** Say « avec notre designer », « avec Chärlie Langlais », « avec le directeur artistique », « écrit à plusieurs mains » when it is true. Say « en cours » when something is not finished.
-- **The person is allowed in, lightly.** Dijon, board games, the bar, dogs, liking English. Nothing that reads as staged or on the nose.
+- **The person is allowed in, lightly.** Dijon, board games, dogs, liking English. Only what helps a reader who is deciding whether to write.
 - **No selling.** Banned: passionné, expert, full-stack or full-spectrum as a boast, solutions innovantes, sur mesure as a boast, de A à Z, n’hésitez pas, « transformer », « booster », superlatives, exclamation marks, emoji, anything that leans on AI as a selling point.
 - **Privacy.** What belongs to an employer or an association stays private, without a block saying so on every page. No client names from the agency years.
 
@@ -50,7 +53,7 @@ Defined in `content/types.ts`.
 
 **Two weights.** In titles, leads, facts and figure captions, `**` around a few words sets them in black, the rest in regular weight: `Comment **je travaille**`. Mark the words that carry the sentence, once per text, separately in each language. A test checks that the marks are paired.
 
-`content/site.ts` holds site-wide copy: name, seed, url, email, links, role, SEO texts, nav, hero, section titles and intros, the three habits of « Comment je travaille », the « En bref » fiche, contact band, case study labels, footer and « Votre toit », 404, interface labels.
+`content/site.ts` holds site-wide copy: name, seed, url, email, links, role, SEO texts, nav, hero, section titles and intros, the three habits of « Comment je travaille », the four facts of « En bref », contact band, case study labels, footer and « Votre toit », 404, interface labels.
 
 ## The pending workflow
 

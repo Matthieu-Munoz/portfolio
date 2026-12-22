@@ -8,8 +8,8 @@ export const timeline: readonly TimelineEntry[] = [
     org: "ALP Distribution (iCarsoft France)",
     place: "Longvic",
     text: {
-      fr: "Seul développeur d’une équipe de huit. J’ai fait passer la boutique de WiziShop à Shopify Plus, et j’écris les applications qui tournent autour.",
-      en: "The only developer in a team of eight. I moved the store from WiziShop to Shopify Plus, and I write the apps around it.",
+      fr: "Seul développeur d’une équipe de huit, en charge de la technique de bout en bout. J’ai mené le passage de la boutique à Shopify Plus, et j’écris les applications qui la complètent.",
+      en: "The only developer in a team of eight, in charge of the technical side end to end. I led the store’s move to Shopify Plus, and I write the apps that complete it.",
     },
     glaze: "vert",
     bar: {
@@ -28,8 +28,8 @@ export const timeline: readonly TimelineEntry[] = [
     org: "Le Dé Masqué",
     place: "Dijon",
     text: {
-      fr: "Je tiens le bar du café ludique, je siège au conseil, et j’en écris les outils.",
-      en: "I work the bar at the board-game café, sit on its board, and write its tools.",
+      fr: "Je siège au conseil d’administration du café ludique, je tiens parfois le bar, et j’écris les outils internes.",
+      en: "I sit on the board of the board-game café, sometimes work the bar, and write the internal tools.",
     },
     glaze: "lie",
     bar: {
@@ -51,8 +51,8 @@ export const timeline: readonly TimelineEntry[] = [
     org: "Digitale Deluxe",
     place: "Besançon",
     text: {
-      fr: "Une agence web à Besançon, où j’allais en train depuis Dijon. J’y suis entré intégrateur et j’en suis reparti chef de projet.",
-      en: "A web agency in Besançon, which I reached by train from Dijon. I joined as a front-end developer and left as a project lead.",
+      fr: "Refontes, reprises de code et maintenance pour les clients de l’agence. Entré intégrateur, je suis devenu chef de projet, notamment sur la refonte de l’ECM.",
+      en: "Redesigns, code takeovers and maintenance for the agency’s clients. I joined as a web developer and became a project lead, notably on the ECM redesign.",
     },
     glaze: "vert",
     bar: {
@@ -74,8 +74,8 @@ export const timeline: readonly TimelineEntry[] = [
     },
     org: "École O’clock",
     text: {
-      fr: "Ma reconversion, juste après mon arrivée à Dijon : 798 heures de formation, en PHP puis en React. Ensuite, j’ai continué à me former seul, jusqu’à mon entrée chez Digitale Deluxe en octobre.",
-      en: "My career change, just after moving to Dijon: 798 hours of training, in PHP then React. After that I kept learning on my own, until I joined Digitale Deluxe in October.",
+      fr: "Ma reconversion : 798 heures de formation, en PHP puis en React. J’ai ensuite continué à me former seul, jusqu’à mon entrée chez Digitale Deluxe en octobre.",
+      en: "My career change: 798 hours of training, in PHP then React. I then kept learning on my own, until I joined Digitale Deluxe in October.",
     },
     glaze: "ocre",
     bar: {
@@ -91,12 +91,15 @@ export const timeline: readonly TimelineEntry[] = [
     },
   },
   {
-    period: { fr: "2021", en: "2021" },
-    title: { fr: "Cofondateur", en: "Co-founder" },
+    period: { fr: "Depuis 2021", en: "Since 2021" },
+    title: {
+      fr: "Cofondateur, coprésident et responsable technique",
+      en: "Co-founder, co-president and technical lead",
+    },
     org: "Aphantasia Club",
     text: {
-      fr: "Avec Chärlie Langlais, on crée la première association française sur l’aphantasie. J’en monte le premier site le soir, après l’atelier, et ça me plaît plus que mon travail de journée.",
-      en: "With Chärlie Langlais, we start the first French association on aphantasia. I build its first site in the evenings, after the workshop, and enjoy it more than my day job.",
+      fr: "Avec Chärlie Langlais, j’ai cofondé la première association française sur l’aphantasie. J’ai construit son premier site, et c’est ce projet qui m’a donné envie de devenir développeur.",
+      en: "Chärlie Langlais and I founded the first French non-profit on aphantasia. I built its first site, and that project is what made me want to become a developer.",
     },
     glaze: "lie",
     bar: {
@@ -115,8 +118,8 @@ export const timeline: readonly TimelineEntry[] = [
     org: "Les Ateliers Saint-Jacques, Fondation de Coubertin",
     place: "Saint-Rémy-lès-Chevreuse",
     text: {
-      fr: "Un poste créé pour moi après mon stage : dessiner les pièces au bureau d’études, puis programmer et conduire les machines qui les fabriquent.",
-      en: "A position created for me after my internship: drawing the parts in the design office, then programming and running the machines that make them.",
+      fr: "Un poste créé pour moi après mon stage : je dessinais les pièces au bureau d’études, puis je programmais et conduisais les machines qui les fabriquent.",
+      en: "A position created for me after my internship: I drew the parts in the design office, then programmed and ran the machines that make them.",
     },
     glaze: "noir",
     bar: {

@@ -22,14 +22,14 @@ export interface CvSchool {
 }
 
 export const cv = {
-  title: { fr: "CV", en: "Résumé" } satisfies L,
+  title: { fr: "CV", en: "CV" } satisfies L,
   headline: {
     fr: "Lead développeur, Dijon",
     en: "Lead developer, Dijon, France",
   } satisfies L,
   summary: {
-    fr: "Je mène des projets web du cadrage à la mise en production : boutiques Shopify Plus, applications TypeScript, outils pour des associations. Avant le code, quatre ans en bureau d’études dans un atelier de ferronnerie d’art m’ont appris à planifier avant de construire.",
-    en: "I take web projects from scoping to production: Shopify Plus stores, TypeScript apps, tools for associations. Before code, four years in the drawing office of an art metalwork workshop taught me to plan before building.",
+    fr: "Développeur web depuis 2022, je mène des projets du cadrage à la mise en production : boutique Shopify Plus et ses applications, outils internes en TypeScript. Avant le code, quatre ans en bureau d’études dans un atelier de ferronnerie d’art.",
+    en: "Web developer since 2022, I take projects from scoping to production: a Shopify Plus store and its apps, internal tools in TypeScript. Before code, four years in the design office of an art metalwork workshop.",
   } satisfies L,
   print: {
     fr: "Imprimer ou enregistrer en PDF",
@@ -38,7 +38,10 @@ export const cv = {
   contactLabel: { fr: "Coordonnées", en: "Contact details" } satisfies L,
   headings: {
     experience: { fr: "Expérience", en: "Experience" },
-    commitments: { fr: "Engagements", en: "Commitments" },
+    commitments: {
+      fr: "Associations et projet personnel",
+      en: "Non-profits and personal project",
+    },
     skills: { fr: "Compétences", en: "Skills" },
     education: { fr: "Formation", en: "Education" },
     languages: { fr: "Langues", en: "Languages" },
@@ -52,19 +55,21 @@ export const cv = {
       place: "Longvic",
       points: {
         fr: [
-          "Migration de la boutique de WiziShop vers Shopify Plus (Horizon), sans perte de référencement, avec un suivi continu des Core Web Vitals.",
-          "Suite d’applications Shopify sur mesure (TypeScript, React Router, Prisma, PostgreSQL) : packs, transporteurs, promotions par paliers, TVA entre pays, vérification VIES et Sirene, factures Factur-X, avis, rapports véhicules.",
-          "Hub transporteurs au moment du paiement (dates Chronopost, texte par mode de livraison). Outil de compatibilité véhicules : collecteur des données du fabricant, back-office, assistant intégré à la boutique. Forum d’entraide sur Discourse.",
+          "Seul développeur d’une équipe de huit : choix techniques, développement, mise en production.",
+          "Passage de WiziShop à Shopify Plus (Horizon), proposé puis mené : redirections et données structurées pour préserver le référencement, suivi des Core Web Vitals.",
+          "Applications Shopify en TypeScript (React Router, Prisma, PostgreSQL) : livraison, TVA européenne, factures Factur-X, avis ; promotions et packs avec Shopify Functions ; rapports véhicules avec Redis et BullMQ.",
+          "Outil de compatibilité véhicules, forum d’entraide sur Discourse.",
         ],
         en: [
-          "Moved the store from WiziShop to Shopify Plus (Horizon) without losing search ranking, with ongoing Core Web Vitals monitoring.",
-          "A suite of custom Shopify apps (TypeScript, React Router, Prisma, PostgreSQL): bundles, carriers, tiered promotions, cross-border VAT, VIES and Sirene checks, Factur-X invoices, reviews, vehicle reports.",
-          "Carrier hub at checkout (Chronopost dates, text per shipping method). Vehicle compatibility tool: collector for the manufacturer’s data, back office, wizard built into the store. Support forum on Discourse.",
+          "Only developer in a team of eight, in charge of technical choices, development and production.",
+          "Proposed and led the store’s move from WiziShop to Shopify Plus: Horizon theme, redirects and structured data to protect search rankings, Core Web Vitals monitoring.",
+          "Shopify apps in TypeScript (React Router, Prisma, PostgreSQL): delivery, EU VAT, Factur-X invoices, reviews; promotions and bundles with Shopify Functions; vehicle reports with Redis and BullMQ.",
+          "Vehicle compatibility tool, support forum on Discourse.",
         ],
       },
     },
     {
-      period: { fr: "2022–2025", en: "2022–2025" },
+      period: { fr: "Oct. 2022 – avril 2025", en: "Oct. 2022 – April 2025" },
       title: {
         fr: "Développeur intégrateur web, puis chef de projet",
         en: "Web developer, then project lead",
@@ -73,12 +78,12 @@ export const cv = {
       place: "Besançon",
       points: {
         fr: [
-          "Développement front et full-stack, refontes et reprises de code sur plus de quinze plateformes : Next.js, React, Express, WordPress et Timber, Drupal, Joomla, Laravel.",
-          "Gestion de projet et relation client en autonomie, notamment pour l’ECM.",
+          "Refontes, reprises de code et maintenance de plus de quinze plateformes web, avec WordPress (Timber), Drupal, Joomla, SPIP, Laravel, Next.js, React et Express.",
+          "Chef de projet sur la refonte de l’ECM : cadrage, planning, relation client, recette et mise en ligne.",
         ],
         en: [
-          "Front-end and full-stack development, redesigns and code takeovers on more than fifteen platforms: Next.js, React, Express, WordPress and Timber, Drupal, Joomla, Laravel.",
-          "Project management and client relations on my own, including for ECM.",
+          "Redesigns, code takeovers and maintenance of more than fifteen web platforms, with WordPress (Timber), Drupal, Joomla, SPIP, Laravel, Next.js, React and Express.",
+          "Project lead on the ECM redesign: scoping, planning, client relations, acceptance testing and launch.",
         ],
       },
     },
@@ -86,16 +91,16 @@ export const cv = {
       period: { fr: "2017–2021", en: "2017–2021" },
       title: {
         fr: "Technicien d’études, programmeur et opérateur machine",
-        en: "Design technician, machine programmer and operator",
+        en: "Design technician, CNC programmer and machine operator",
       },
       org: "Les Ateliers Saint-Jacques, Fondation de Coubertin",
       place: "Saint-Rémy-lès-Chevreuse",
       points: {
         fr: [
-          "Poste créé pour moi après mon stage de fin de BTS en bureau d’études : conception technique, programmation et conduite des machines, planning, dans une équipe pluridisciplinaire.",
+          "Poste créé pour moi après mon stage de BTS : conception des pièces en bureau d’études, programmation et conduite des machines, planning.",
         ],
         en: [
-          "A position created for me after my final-year internship in the drawing office: technical design, machine programming and operation, scheduling, in a multidisciplinary team.",
+          "A position created for me after my diploma internship: part design in the design office, machine programming and operation, scheduling.",
         ],
       },
     },
@@ -105,33 +110,46 @@ export const cv = {
     {
       period: { fr: "Depuis 2021", en: "Since 2021" },
       title: {
-        fr: "Cofondateur, conférencier et responsable technique",
-        en: "Co-founder, speaker and technical lead",
+        fr: "Cofondateur, coprésident et responsable technique",
+        en: "Co-founder, co-president and technical lead",
       },
       org: "Aphantasia Club",
       points: {
         fr: [
-          "Prises de parole, partenariats de recherche, site de l’association, encyclopédie du spectre et questionnaire A-Quest.",
+          "Site, encyclopédie et questionnaire A-Quest (Next.js, PostgreSQL). Conférences, partenariats de recherche.",
         ],
         en: [
-          "Talks, research partnerships, the association’s site, the spectrum encyclopedia and the A-Quest questionnaire.",
+          "Site, encyclopedia and A-Quest questionnaire (Next.js, PostgreSQL). Talks, research partnerships.",
         ],
       },
     },
     {
       period: { fr: "Depuis 2023", en: "Since 2023" },
       title: {
-        fr: "Administrateur et bénévole",
-        en: "Board member and volunteer",
+        fr: "Administrateur et développeur bénévole",
+        en: "Board member and volunteer developer",
       },
-      org: "Le Dé Masqué, café ludique associatif",
+      org: "Le Dé Masqué",
       place: "Dijon",
       points: {
         fr: [
-          "Conseil d’administration, accueil au bar, outils internes : adhésions, comptoir, planning des bénévoles.",
+          "Outils du café ludique associatif : plannings sur Discord, trombinoscope, appli d’adhésion en développement.",
         ],
         en: [
-          "Board of directors, bar shifts, internal tools: memberships, counter check-in, volunteer schedule.",
+          "Tools for the non-profit board-game café: shifts on Discord, volunteer directory, membership app in development.",
+        ],
+      },
+    },
+    {
+      period: { fr: "Depuis déc. 2026", en: "Since Dec. 2026" },
+      title: { fr: "Pocket, appli de budget", en: "Pocket, a budgeting app" },
+      org: "github.com/Matthieu-Munoz/Pocket",
+      points: {
+        fr: [
+          "Web (Next.js) et Android (Expo), chiffrée de bout en bout, code public.",
+        ],
+        en: [
+          "Web (Next.js) and Android (Expo), end-to-end encrypted, public code.",
         ],
       },
     },
@@ -148,7 +166,9 @@ export const cv = {
         "React Router",
         "Expo (React Native)",
         "Node.js",
+        "Express",
         "PHP",
+        "Laravel",
         "Twig",
         "HTML, CSS, Sass",
         "Tailwind CSS",
@@ -161,6 +181,7 @@ export const cv = {
         "WordPress (Timber)",
         "Drupal",
         "Joomla",
+        "SPIP",
         "Discourse",
       ],
     },
@@ -173,7 +194,7 @@ export const cv = {
         "Prisma",
         "Redis, BullMQ",
         "Docker",
-        "VPS Linux",
+        "Linux (VPS)",
         "Cloudflare",
         "Git",
       ],
@@ -185,14 +206,14 @@ export const cv = {
         "Gestion de projet",
         "Relation client",
         "Figma",
-        "Agents de code, spécification d’abord",
+        "Développement avec agents de code",
       ],
       itemsEn: [
         "Functional scoping",
         "Project management",
         "Client relations",
         "Figma",
-        "Coding agents, spec first",
+        "Development with coding agents",
       ],
     },
   ] as readonly {

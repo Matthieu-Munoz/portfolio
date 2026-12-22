@@ -67,6 +67,14 @@ export const sources: readonly Source[] = [
       "What it does at checkout: Chronopost delivery dates and the text under each shipping method. Lives outside SOURCES_ROOT, so pnpm sources skips it.",
   },
   {
+    id: "icarsoft-apps",
+    kind: "repo",
+    title: "iCarsoft France, the other private Shopify apps",
+    path: "Shopify/Apps",
+    trust:
+      "What each app does and the tools it uses. Lives outside SOURCES_ROOT, so pnpm sources skips it.",
+  },
+  {
     id: "icarsoft-compatibility",
     kind: "repo",
     title: "iCarsoft compatibility database",

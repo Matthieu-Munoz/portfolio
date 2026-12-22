@@ -13,8 +13,8 @@ export const projects: readonly Project[] = [
     role: { fr: "Lead développeur", en: "Lead developer" },
     years: { fr: "depuis 2025", en: "since 2025" },
     summary: {
-      fr: "La boutique du distributeur français d’iCarsoft, que j’ai fait passer de WiziShop à Shopify Plus. Autour, des applications écrites pour l’équipe : livraison, compatibilité véhicules, TVA, factures, et un forum d’entraide.",
-      en: "The store of iCarsoft’s French distributor, which I moved from WiziShop to Shopify Plus. Around it, apps written for the team: delivery, vehicle compatibility, VAT, invoices, and a support forum.",
+      fr: "La boutique du distributeur officiel d’iCarsoft en France. J’ai proposé et mené son passage de WiziShop à Shopify Plus, et j’écris les applications qui la complètent : livraison, compatibilité véhicules, TVA, factures.",
+      en: "The store of iCarsoft’s official French distributor. I proposed and led its move from WiziShop to Shopify Plus, and I write the apps that complete it: delivery, vehicle compatibility, VAT, invoices.",
     },
     url: "https://www.icarsoft-france.fr",
     stack: [
@@ -37,8 +37,8 @@ export const projects: readonly Project[] = [
     },
     years: { fr: "depuis 2021", en: "since 2021" },
     summary: {
-      fr: "L’association française sur l’aphantasie, que j’ai cofondée en 2021 avec Chärlie Langlais. J’en ai construit le site, l’encyclopédie du spectre et la plateforme du questionnaire A-Quest, qui ne demande ni nom ni e-mail.",
-      en: "The French association on aphantasia, which I co-founded in 2021 with Chärlie Langlais. I built its site, its encyclopedia of the spectrum and the platform for the A-Quest survey, which asks for neither name nor email.",
+      fr: "L’association française sur l’aphantasie, l’absence d’images mentales, que j’ai cofondée en 2021. J’en ai construit le site, l’encyclopédie et A-Quest, un questionnaire qui ne demande ni nom ni e-mail.",
+      en: "The French non-profit on aphantasia, the absence of mental images, which I co-founded in 2021. I built its site, its encyclopedia and A-Quest, a questionnaire that asks for neither name nor email.",
     },
     url: "https://aphantasiaclub.com",
     stack: ["Next.js", "TypeScript", "Drizzle", "PostgreSQL", "Docker"],
@@ -52,8 +52,8 @@ export const projects: readonly Project[] = [
     role: { fr: "Projet personnel", en: "Personal project" },
     years: { fr: "2026", en: "2026" },
     summary: {
-      fr: "Mon appli de budget, écrite parce que j’en avais besoin, et pour apprendre le développement Android. Web et Android, chiffrée de bout en bout, et pensée pour noter une dépense en quelques secondes.",
-      en: "My budgeting app, written because I needed one, and to learn Android development. Web and Android, end-to-end encrypted, and made so logging an expense takes a few seconds.",
+      fr: "Une appli de budget pour le web et Android, que j’ai conçue et que j’utilise tous les jours. Chiffrée de bout en bout, elle marche hors ligne, et noter une dépense doit prendre quelques secondes.",
+      en: "A budgeting app for the web and Android, which I designed and use every day. It’s end-to-end encrypted, works offline, and logging an expense should take a few seconds.",
     },
     url: "https://pocket-app.fr",
     repo: "https://github.com/Matthieu-Munoz/Pocket",
@@ -66,13 +66,13 @@ export const projects: readonly Project[] = [
     name: "Le Dé Masqué",
     kind: "association",
     role: {
-      fr: "Administrateur, barman bénévole et développeur",
-      en: "Board member, volunteer barman and developer",
+      fr: "Administrateur et développeur bénévole",
+      en: "Board member and volunteer developer",
     },
     years: { fr: "depuis 2023", en: "since 2023" },
     summary: {
-      fr: "Le café ludique associatif de Dijon, où je tiens le bar. J’en écris aussi les outils, pensés pour des bénévoles : le bot Discord des plannings, un trombinoscope, et une appli d’adhésion en cours de construction.",
-      en: "Dijon’s volunteer-run board-game café, where I work the bar. I also write its tools, made for volunteers: the Discord bot for shifts, a volunteer directory, and a membership app being built.",
+      fr: "Les outils internes du café ludique associatif de Dijon, pensés pour une équipe de bénévoles : un bot Discord pour les plannings, un trombinoscope, et une appli d’adhésion en cours de développement.",
+      en: "The internal tools of Dijon’s non-profit board-game café, made for a team of volunteers: a Discord bot for shifts, a volunteer directory, and a membership app in development.",
     },
     url: "https://de-masque.net",
     stack: ["Next.js", "TypeScript", "SQLite", "Drizzle", "discord.js"],
@@ -90,8 +90,8 @@ export const projects: readonly Project[] = [
     },
     years: { fr: "2023–2025", en: "2023–2025" },
     summary: {
-      fr: "La refonte du site d’une école de commerce, que j’ai menée côté agence : des maquettes du directeur artistique Nicolas Chevailler à un thème WordPress écrit d’abord pour le téléphone.",
-      en: "A business school’s site redesign, which I led on the agency side: from art director Nicolas Chevailler’s mock-ups to a WordPress theme written phone first.",
+      fr: "La refonte du site d’une école de commerce en alternance. Je l’ai menée côté agence, du cadrage à la mise en ligne, et j’ai écrit le thème WordPress, conçu d’abord pour le téléphone.",
+      en: "The redesign of a work-study business school’s site. I led it on the agency side, from scoping to launch, and wrote the WordPress theme, designed mobile first.",
     },
     url: "https://www.ecm-france.fr",
     stack: ["WordPress", "Timber", "Vite", "Tailwind CSS"],
@@ -109,8 +109,8 @@ export const projects: readonly Project[] = [
     },
     years: { fr: "2022–2025", en: "2022–2025" },
     summary: {
-      fr: "Deux ans et demi dans une agence web à Besançon. J’y ai surtout appris à reprendre le code des autres, sur des technologies très différentes, de SPIP à Next.js, puis à mener les projets face aux clients.",
-      en: "Two and a half years at a web agency in Besançon. Mostly, I learned to take over other people’s code, on very different technologies, from SPIP to Next.js, then to lead projects with clients.",
+      fr: "Deux ans et demi en agence web, sur plus de quinze plateformes web : refontes, reprises de code et maintenance, de SPIP à Next.js. Entré intégrateur, j’en suis reparti chef de projet.",
+      en: "Two and a half years at a web agency, on more than fifteen web platforms: redesigns, code takeovers and maintenance, from SPIP to Next.js. I joined as a web developer and left as a project lead.",
     },
     url: "https://www.digitaledeluxe.fr",
     stack: ["WordPress", "Drupal", "Joomla", "SPIP", "Laravel", "Next.js"],

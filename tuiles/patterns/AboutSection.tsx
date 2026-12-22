@@ -2,7 +2,7 @@ import { type Locale, pick, type Routes, site } from "../../content";
 import { Facts } from "../components/Facts";
 import { Section } from "../components/Layout";
 
-/** En bref: the person, in five short facts on the stone band. */
+/** En bref: the person, in four short facts on the stone band. */
 export function AboutSection({
   locale,
   routes: r,

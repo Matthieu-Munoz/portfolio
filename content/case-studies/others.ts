@@ -63,8 +63,8 @@ const shot = (
 export const aphantasiaClub: CaseStudy = {
   slug: "aphantasia-club",
   lead: {
-    fr: "**J’ai découvert mon aphantasie en 2019,** à 22 ans, devant la vidéo d’une artiste d’animation qui expliquait comment elle travaillait sans images mentales. Deux ans plus tard, avec Chärlie Langlais, on créait Aphantasia Club, la première association française sur le sujet. On en est tous les deux coprésidents, et je m’occupe de tout ce qui est numérique.",
-    en: "**I found out I had aphantasia in 2019,** at 22, watching a video by an animation artist who explained how she worked without mental images. Two years later, Chärlie Langlais and I started Aphantasia Club, the first French association on the subject. We are both co-presidents, and I look after everything digital.",
+    fr: "**L’aphantasie, c’est l’absence d’images mentales.** J’ai découvert la mienne en 2019, grâce à la vidéo d’une artiste d’animation. Deux ans plus tard, avec Chärlie Langlais, j’ai cofondé Aphantasia Club, la première association française sur le sujet. Nous en sommes coprésidents, et je m’occupe de toute la partie numérique.",
+    en: "**Aphantasia is the absence of mental images.** I found out about mine in 2019, through a video by an animation artist. Two years later, Chärlie Langlais and I founded Aphantasia Club, the first French non-profit on the subject. We are its co-presidents, and I look after everything digital.",
   },
   facts: [
     role(
@@ -86,8 +86,8 @@ export const aphantasiaClub: CaseStudy = {
         en: "Home page of aphantasiaclub.com: the headline “Nous n’imaginons pas tous de la même façon” in large dark green letters on cream, a short text on the spectrum of mental imagery and a yellow light bulb drawn on the right.",
       },
       {
-        fr: "Le site, ouvert en septembre 2026. On l’a dessiné à deux avec Chärlie, et les textes de cette page d’accueil sont de moi.",
-        en: "The site, opened in September 2026. Chärlie and I designed it together, and the words on this home page are mine.",
+        fr: "Le site, ouvert en septembre 2026. Chärlie et moi l’avons dessiné ensemble.",
+        en: "The site, opened in September 2026. Chärlie and I designed it together.",
       },
     ),
     text(
@@ -96,43 +96,43 @@ export const aphantasiaClub: CaseStudy = {
         en: "From the first site to the new one",
       },
       [
-        "En 2021, je travaillais encore à l’atelier. J’ai monté le premier site de l’association sous WordPress, le soir, et je me suis rendu compte que ça me plaisait plus que mon travail de journée. Il y avait eu un autre projet avant, mais c’est celui-là qui m’a donné envie d’en faire mon métier.",
-        "Le nouveau site a ouvert en septembre 2026. C’est un monorepo Next.js et TypeScript qui réunit le site de l’association, l’encyclopédie du spectre et le questionnaire A-Quest.",
+        "En 2021, j’ai construit le premier site de l’association sous WordPress, sur mon temps libre. C’est ce projet qui m’a donné envie de devenir développeur.",
+        "Je l’ai entièrement remplacé en septembre 2026. Le site de l’association, l’encyclopédie et le questionnaire A-Quest partagent maintenant une même base de code, en Next.js et TypeScript.",
       ],
       [
-        "In 2021 I was still working at the workshop. I built the association’s first site on WordPress in the evenings, and realised I enjoyed it more than my day job. There had been another project before it, but this is the one that made me want to do it for a living.",
-        "The new site opened in September 2026. It’s a Next.js and TypeScript monorepo that brings together the association’s site, the encyclopedia of the spectrum and the A-Quest questionnaire.",
+        "In 2021, I built the association’s first site on WordPress, in my spare time. That project is what made me want to become a developer.",
+        "I replaced it entirely in September 2026. The association’s site, the encyclopedia and the A-Quest questionnaire now share one codebase, in Next.js and TypeScript.",
       ],
     ),
     list(
       { fr: "Ce que j’ai construit", en: "What I built" },
       [
-        "L’encyclopédie du spectre : une page par zone, de l’aphantasie à l’hyperphantasie, avec ce qu’on sait, comment la recherche le mesure, et les limites de chaque chiffre.",
-        "La plateforme d’A-Quest. Le questionnaire, lui, est écrit à plusieurs mains, par un consortium de chercheurs et de personnes concernées que l’association a rejoint en 2025. J’en ai fait l’outil : 53 questions sur huit domaines, la possibilité de reprendre où l’on en était, et une synthèse du profil à la fin, à télécharger en PDF.",
+        "L’encyclopédie de l’imagerie mentale : une page par profil, de l’aphantasie à l’hyperphantasie, avec ce que l’on sait, comment la recherche le mesure, et les limites de chaque chiffre.",
+        "La plateforme d’A-Quest, un questionnaire écrit par un consortium de chercheurs et de personnes concernées, que l’association a rejoint en 2025. On répond à 53 questions sur huit domaines, on peut s’arrêter et reprendre plus tard, et on repart avec une synthèse de son profil en PDF.",
       ],
       [
-        "The encyclopedia of the spectrum: one page per zone, from aphantasia to hyperphantasia, with what we know, how research measures it, and the limits of every figure.",
-        "The A-Quest platform. The questionnaire itself is written by many hands, a consortium of researchers and people with aphantasia that the association joined in 2025. I built the tool: 53 questions across eight domains, a way to pick up where you left off, and a profile summary at the end, downloadable as a PDF.",
+        "The encyclopedia of mental imagery: one page per profile, from aphantasia to hyperphantasia, with what we know, how research measures it, and the limits of every figure.",
+        "The platform for A-Quest, a questionnaire written by a consortium of researchers and people with aphantasia, which the association joined in 2025. People answer 53 questions across eight domains, can stop and pick up later, and leave with a summary of their profile as a PDF.",
       ],
     ),
     text(
       { fr: "L’anonymat d’abord", en: "Anonymity first" },
       [
-        "A-Quest ne demande ni nom, ni adresse e-mail, et ne garde pas l’adresse IP. C’était une conviction avant d’être une obligation : sur un sujet aussi proche de la santé, on doit pouvoir répondre sans se dévoiler. Le RGPD est venu formaliser tout ça.",
+        "A-Quest ne demande ni nom, ni adresse e-mail, et ne garde pas l’adresse IP. Sur un sujet aussi proche de la santé, on doit pouvoir répondre sans se dévoiler : c’était une conviction avant d’être une obligation du RGPD.",
         "Comme les réponses servent aussi la recherche, j’ai écrit noir sur blanc ce que cet anonymat garantit, et ce qu’il ne garantit pas : une combinaison de réponses très rare peut encore désigner quelqu’un.",
       ],
       [
-        "A-Quest asks for no name, no email address, and doesn’t keep IP addresses. It was a conviction before it was an obligation: on a subject this close to health, people should be able to answer without giving themselves away. GDPR then made it formal.",
+        "A-Quest asks for no name and no email address, and doesn’t keep IP addresses. On a subject this close to health, people should be able to answer without giving themselves away: it was a conviction before it was a GDPR obligation.",
         "Since the answers also feed research, I wrote down plainly what this anonymity guarantees, and what it doesn’t: a very rare combination of answers can still point to someone.",
       ],
     ),
     text(
-      { fr: "Sur le terrain", en: "Out and about" },
+      { fr: "Conférences et ateliers", en: "Talks and workshops" },
       [
-        "Avec l’association, on vient présenter l’aphantasie là où on nous invite : une journée d’étude co-organisée avec le LEAD-CNRS en 2025, un atelier et un stand au festival TURFU à Caen en avril 2026, une journée grand public à Dijon en juillet 2026. Si vous organisez quelque chose, écrivez-moi.",
+        "L’association présente aussi l’aphantasie en public : une journée d’étude co-organisée avec le LEAD-CNRS en 2025, un atelier et un stand au festival TURFU à Caen en avril 2026, une journée grand public à Dijon en juillet 2026. Pour une conférence ou un atelier, écrivez-moi.",
       ],
       [
-        "With the association, we come and talk about aphantasia wherever we’re invited: a study day co-organised with the LEAD-CNRS in 2025, a workshop and a stand at the TURFU festival in Caen in April 2026, a public day in Dijon in July 2026. If you’re organising something, write to me.",
+        "The association also presents aphantasia in public: a study day co-organised with the LEAD-CNRS research lab in 2025, a workshop and a stand at the TURFU festival in Caen in April 2026, a public day in Dijon in July 2026. For a talk or a workshop, write to me.",
       ],
     ),
     tools(["Next.js", "TypeScript", "Drizzle", "PostgreSQL", "Docker"]),
@@ -144,8 +144,8 @@ export const aphantasiaClub: CaseStudy = {
 export const pocket: CaseStudy = {
   slug: "pocket",
   lead: {
-    fr: "**J’ai tenu mon budget dans Notion en 2025, puis en 2026, et j’ai abandonné les deux fois.** Plutôt que de tenter une troisième version du tableau, j’ai écrit l’outil dont j’avais besoin. Pocket est une appli de budget pour une seule personne, sur le web et sur Android, et c’était aussi l’occasion d’apprendre le développement Android.",
-    en: "**I kept my budget in Notion in 2025, then again in 2026, and gave up both times.** Rather than try a third version of the table, I wrote the tool I needed. Pocket is a budgeting app for one person, on the web and on Android, and it was also a chance to learn Android development.",
+    fr: "**Une appli de budget pour une seule personne, sur le web et sur Android.** Je l’ai écrite pour remplacer mes tableaux Notion, qui ne me disaient jamais combien il me restait vraiment, et pour apprendre le développement Android.",
+    en: "**A budgeting app for one person, on the web and on Android.** I wrote it to replace my Notion tables, which never told me how much I really had left, and to learn Android development.",
   },
   facts: [
     role("Projet personnel", "Personal project"),
@@ -153,8 +153,8 @@ export const pocket: CaseStudy = {
     {
       term: { fr: "Statut", en: "Status" },
       detail: {
-        fr: "**Je m’en sers tous les jours** ; inscriptions fermées le temps du développement",
-        en: "**I use it every day**; sign-up closed while it’s in development",
+        fr: "**En développement,** et je m’en sers tous les jours. Les inscriptions sont fermées pour l’instant",
+        en: "**In development,** and I use it every day. Sign-up is closed for now",
       },
     },
     online("pocket-app.fr"),
@@ -168,22 +168,19 @@ export const pocket: CaseStudy = {
         en: "Pocket on a desktop, December: €507.85 left to spend, the month’s spending line by line with Sorties “dépassé” (over), the next bills, and the current account’s expected balance on 4 January.",
       },
       {
-        fr: "La version web, sur un mois d’exemple aux données inventées. Mon vrai budget, lui, reste chiffré.",
-        en: "The web version, on a sample month with made-up data. My real budget stays encrypted.",
+        fr: "La version web, sur un mois d’exemple aux données inventées.",
+        en: "The web version, on a sample month with made-up data.",
       },
     ),
     text(
-      {
-        fr: "Pourquoi Notion **n’a pas tenu**",
-        en: "Why Notion **didn’t last**",
-      },
+      { fr: "Le prévu et **le réel**", en: "Planned and **actual**" },
       [
-        "Mes tableaux avaient une ligne par poste et une colonne par mois, remplies d’avance avec le montant prévu. Une estimation et une vraie dépense se ressemblaient, et rien ne disait combien il me restait vraiment. Chaque année repartait de zéro, et l’argent mis de côté pour un voyage finissait compté deux fois : une fois dans l’épargne, une fois en dépense.",
-        "Pocket part de là. L’accueil répond d’abord à une question, « combien il me reste ce mois-ci ? », et le prévu et le réel ne partagent jamais une case.",
+        "Mes tableaux avaient une ligne par poste et une colonne par mois, remplies d’avance. Une estimation et une vraie dépense s’y ressemblaient, et l’argent mis de côté pour un voyage finissait compté deux fois : une fois dans l’épargne, une fois en dépense.",
+        "Pocket sépare toujours le prévu du réel, et son accueil répond d’abord à une question : combien il me reste ce mois-ci ?",
       ],
       [
-        "My tables had one row per budget line and one column per month, filled in ahead with the planned amount. An estimate and a real expense looked the same, and nothing told me how much I really had left. Every year started from scratch, and money saved for a trip ended up counted twice: once as savings, once as spending.",
-        "Pocket starts from there. The home screen answers one question first, “how much do I have left this month?”, and planned and actual never share a cell.",
+        "My tables had one row per budget line and one column per month, filled in ahead. An estimate and a real expense looked the same, and money saved for a trip ended up counted twice: once as savings, once as spending.",
+        "Pocket always keeps planned and actual apart, and its home screen answers one question first: how much do I have left this month?",
       ],
     ),
     shot(
@@ -193,26 +190,26 @@ export const pocket: CaseStudy = {
         en: "Pocket’s home screen on a phone: “Reste à dépenser” (left to spend) €507.85 in large type, €19.53 a day, then the month’s lines, with Sorties marked “dépassé” (over) in grey hatching, no red.",
       },
       {
-        fr: "L’accueil, version web au format téléphone. « Sorties » a dépassé son plan : c’est affiché en gris hachuré, sans alarme.",
-        en: "Home, web version at phone size. “Sorties” went over its plan: it shows in grey hatching, with no alarm.",
+        fr: "L’accueil au format téléphone : le reste à dépenser d’abord, puis le détail du mois.",
+        en: "The home screen at phone size: what’s left to spend first, then the month in detail.",
       },
       { width: 780, height: 1688 },
     ),
     list(
       { fr: "Les choix", en: "The choices" },
       [
-        "Noter une dépense en moins de cinq secondes. C’est le premier principe de la spécification : le montant d’abord, les lignes les plus probables en tête, la date du jour et le compte habituel déjà choisis. Tout ce qui est plus lent est un bug.",
-        "Pas de culpabilité : un dépassement s’affiche en couleurs neutres, avec de quoi le corriger en prenant sur une autre ligne. Pas d’alarme rouge, pas de série à ne pas casser.",
-        "Des montants en centimes entiers, jamais en nombres à virgule, avec un test qui vérifie qu’aucun centime ne se perd en route.",
-        "Le chiffrement de bout en bout : le serveur relaie ce qu’il ne peut pas lire. Chaque appareil garde tout le budget, chiffré, et marche hors ligne. Une phrase de récupération de douze mots, et un QR code pour ajouter un appareil.",
-        "Un jeu de tokens de design partagé entre le web et Android, sur le thème d’un cahier d’écolier : le prévu au crayon, le dépensé à l’encre.",
+        "Le chiffrement de bout en bout. Le serveur transmet des données qu’il ne peut pas lire. Un nouvel appareil s’ajoute avec un QR code, et une phrase de douze mots permet de tout récupérer.",
+        "Le hors-ligne. Chaque appareil garde tout le budget, chiffré, et fonctionne sans connexion.",
+        "Des comptes justes. Les montants sont calculés en centimes entiers, et un test vérifie qu’aucun ne se perd dans les arrondis.",
+        "Pas de culpabilité. Un dépassement s’affiche en couleurs neutres, avec de quoi le corriger en prenant sur une autre ligne.",
+        "Un même design sur le web et Android, inspiré d’un cahier d’écolier : le prévu au crayon, le dépensé à l’encre.",
       ],
       [
-        "Logging an expense in under five seconds. It’s the first principle in the spec: the amount first, the most likely lines on top, today’s date and the usual account already picked. Anything slower is a bug.",
-        "No guilt: going over shows in neutral colours, with a way to fix it by taking from another line. No red alarm, no streak to keep.",
-        "Amounts in whole cents, never floating-point numbers, with a test that checks no cent gets lost along the way.",
-        "End-to-end encryption: the server relays what it can’t read. Every device keeps the whole budget, encrypted, and works offline. A twelve-word recovery phrase, and a QR code to add a device.",
-        "One set of design tokens shared by the web and Android, themed on a school notebook: planned in pencil, spent in ink.",
+        "End-to-end encryption. The server passes along data it can’t read. A new device joins with a QR code, and a twelve-word phrase recovers everything.",
+        "Offline use. Every device keeps the whole budget, encrypted, and works without a connection.",
+        "Sums that add up. Amounts are calculated in whole cents, and a test checks that none gets lost in rounding.",
+        "No guilt. Going over budget shows in neutral colours, with a way to fix it by taking from another line.",
+        "One design on the web and Android, inspired by a school notebook: planned in pencil, spent in ink.",
       ],
     ),
     shot(
@@ -222,33 +219,33 @@ export const pocket: CaseStudy = {
         en: "Logging a €12.40 expense: the amount first, then the likeliest lines on top (Sorties, Courses, Animaux…) with what is left on each; current account and today already chosen.",
       },
       {
-        fr: "Une dépense de 12,40 € : le montant d’abord, puis la ligne. Les plus probables arrivent en tête, avec ce qu’il leur reste.",
-        en: "A €12.40 expense: the amount first, then the line. The most likely ones come first, with what’s left on each.",
+        fr: "Une dépense de 12,40 € : le montant d’abord, puis la ligne du budget, les plus probables en tête.",
+        en: "A €12.40 expense: the amount first, then the budget line, the most likely ones on top.",
       },
       { width: 780, height: 1688 },
     ),
     {
       type: "figure",
-      value: "0",
+      value: "5\u00A0s",
       caption: {
-        fr: "nombre à virgule dans les calculs d’argent. **Tout est compté en centimes entiers.**",
-        en: "floating-point numbers in money maths. **Everything is counted in whole cents.**",
+        fr: "maximum pour noter une dépense : c’est l’objectif que je me suis fixé. **Tout ce qui est plus lent est un bug.**",
+        en: "at most to log an expense: that’s the target I set myself. **Anything slower is a bug.**",
       },
       source: "pocket",
       sourceLabel: {
-        fr: "Source : le dépôt Pocket",
-        en: "Source: the Pocket repository",
+        fr: "Source : la spécification de Pocket",
+        en: "Source: the Pocket spec",
       },
     },
     text(
       { fr: "Web et Android", en: "Web and Android" },
       [
-        "L’application web est en Next.js, l’application Android en Expo, dans un même monorepo TypeScript. C’était mon premier vrai projet Android : il tourne sur mon téléphone, installé en dehors du Play Store.",
-        "La spécification passe avant le code, et ce qui n’y est pas n’est pas construit : pas d’assistant IA, pas de scan de tickets, pas d’app iPhone. Moins de fonctions, mais finies.",
+        "L’application web est en Next.js, l’application Android en Expo, et les deux partagent le même dépôt TypeScript. C’était mon premier vrai projet Android.",
+        "La spécification passe avant le code, et ce qui n’y est pas n’est pas construit : pas d’assistant IA, pas de scan de tickets, pas d’app iPhone.",
       ],
       [
-        "The web app is in Next.js, the Android app in Expo, in one TypeScript monorepo. It was my first real Android project: it runs on my phone, installed outside the Play Store.",
-        "The spec comes before the code, and what isn’t in it doesn’t get built: no AI assistant, no receipt scanning, no iPhone app. Fewer features, but finished ones.",
+        "The web app is in Next.js, the Android app in Expo, and both share one TypeScript repository. It was my first real Android project.",
+        "The spec comes before the code, and what isn’t in it doesn’t get built: no AI assistant, no receipt scanning, no iPhone app.",
       ],
     ),
     tools([
@@ -268,13 +265,13 @@ export const pocket: CaseStudy = {
 export const leDeMasque: CaseStudy = {
   slug: "le-de-masque",
   lead: {
-    fr: "**Le Dé Masqué, c’est le café ludique associatif de Dijon.** J’y suis d’abord venu pour jouer, peu après mon arrivée en ville, puis je suis passé derrière le bar, et au conseil d’administration. Comme je vois le café de l’intérieur, j’en écris aussi les outils.",
-    en: "**Le Dé Masqué is Dijon’s volunteer-run board-game café.** I first came to play, soon after moving to the city, then went behind the bar, and onto the board. Since I see the café from the inside, I also write its tools.",
+    fr: "**Le Dé Masqué est le café ludique associatif de Dijon,** tenu uniquement par des bénévoles. J’en fais partie depuis 2023, au bar et au conseil d’administration, et j’écris les outils internes dont l’équipe a besoin.",
+    en: "**Le Dé Masqué is Dijon’s non-profit board-game café,** run entirely by volunteers. I’ve been one of them since 2023, at the bar and on the board, and I write the internal tools the team needs.",
   },
   facts: [
     role(
-      "Administrateur, barman bénévole et développeur",
-      "Board member, volunteer barman and developer",
+      "Administrateur et développeur bénévole",
+      "Board member and volunteer developer",
     ),
     period("Depuis 2023", "Since 2023"),
     online("de-masque.net"),
@@ -287,34 +284,32 @@ export const leDeMasque: CaseStudy = {
         en: "Home page of de-masque.net: the title “Café ludique associatif dijonnais” in thick black letters, the Dé’s masked mascot, a short welcome text and two photos of players at the café’s tables.",
       },
       {
-        fr: "Le site public du café. Les outils dont parle cette page sont internes.",
-        en: "The café’s public site. The tools on this page are internal.",
+        fr: "Le site public du café. Les outils présentés ici sont réservés aux bénévoles.",
+        en: "The café’s public site. The tools described here are for volunteers only.",
       },
     ),
     text(
       { fr: "Des outils pour des bénévoles", en: "Tools for volunteers" },
       [
-        "Plus de 700 jeux, trois salles, et uniquement des bénévoles pour accueillir, servir et expliquer les règles. Une soirée au bar, c’est ouvrir, accueillir les gens, expliquer des jeux, servir et fermer.",
-        "Les bénévoles sont là pour le jeu et pour les gens, pas pour apprendre un logiciel. Alors chaque outil reprend une habitude qui existe déjà au café et la rend plus simple, sans changer la façon de faire.",
+        "Avec plus de 700 jeux et trois salles, une soirée demande déjà beaucoup : ouvrir, accueillir, servir, expliquer les règles, fermer. Personne ne vient là pour apprendre un logiciel.",
+        "Chaque outil part donc d’une habitude qui existe déjà au café et la rend plus simple, sans changer la façon de faire.",
       ],
       [
-        "Over 700 games, three rooms, and only volunteers to welcome people, serve and explain the rules. An evening at the bar means opening up, welcoming people, explaining games, serving and closing.",
-        "Volunteers are there for the games and the people, not to learn software. So every tool takes a habit the café already has and makes it simpler, without changing how things are done.",
+        "With over 700 games and three rooms, an evening already asks a lot: opening up, welcoming people, serving, explaining the rules, closing. Nobody comes to learn software.",
+        "So every tool starts from a habit the café already has and makes it simpler, without changing how things are done.",
       ],
     ),
     list(
       { fr: "Les outils", en: "The tools" },
       [
-        "Un bot Discord pour les plannings, puisque c’est déjà sur Discord que les bénévoles se parlent. Commencé en novembre 2023, c’est le plus ancien de mes outils, et il est toujours entretenu.",
-        "Un trombinoscope des bénévoles, avec connexion par Discord, un studio photo qui retire la localisation des images, et un mode « Qui est-ce ? » pour apprendre les visages des nouveaux.",
-        "Une appli d’adhésion, en cours de construction, pour remplacer les carnets papier. La fiche se remplit sur le téléphone de la personne ou sur la tablette du café, un ou une bénévole la valide au comptoir, et le registre se consulte par nom. Le paiement et la carte restent au comptoir, comme avant : on change le support, pas les étapes.",
-        "Un outil ponctuel pour ne pas perdre les anciens carnets : deux modèles lisent chaque fiche, les prénoms sont comparés à la liste de l’INSEE, et des bénévoles relisent ce qui reste douteux.",
+        "Un bot Discord pour les plannings, là où les bénévoles se parlent déjà. Commencé en novembre 2023, il est toujours entretenu.",
+        "Un trombinoscope avec connexion par Discord. Il retire la localisation des photos, et son mode « Qui est-ce ? » aide à retenir le visage des nouveaux.",
+        "Une appli d’adhésion pour remplacer les carnets papier, encore en développement. La personne remplit sa fiche sur son téléphone ou sur la tablette du café, et l’équipe la valide au comptoir. Le paiement et la carte ne bougent pas : on change le support, pas les étapes.",
       ],
       [
-        "A Discord bot for shifts, since Discord is already where the volunteers talk. Started in November 2023, it’s the oldest of my tools, and still maintained.",
-        "A volunteer directory, with Discord sign-in, a photo studio that strips location data from pictures, and a “Guess Who?” mode to learn the new faces.",
-        "A membership app, still being built, to replace the paper booklets. The form is filled in on the person’s phone or the café’s tablet, a volunteer approves it at the counter, and the register can be searched by name. Payment and the card stay at the counter, as before: we change the medium, not the steps.",
-        "A one-off tool so the old booklets aren’t lost: two models read each form, first names are checked against the INSEE list, and volunteers review whatever is still unclear.",
+        "A Discord bot for shifts, where the volunteers already talk. Started in November 2023, it’s still maintained.",
+        "A volunteer directory with Discord sign-in. It strips location data from photos, and its “Guess Who?” mode helps people remember new faces.",
+        "A membership app to replace the paper booklets, still in development. People fill in the form on their phone or on the café’s tablet, and the team approves it at the counter. Payment and the card stay as they are: we change the medium, not the steps.",
       ],
     ),
     tools([
@@ -333,8 +328,8 @@ export const leDeMasque: CaseStudy = {
 export const ecmFrance: CaseStudy = {
   slug: "ecm-france",
   lead: {
-    fr: "**La refonte du site de l’ECM, une école de commerce,** quand j’étais chez Digitale Deluxe. J’ai mené le projet face à l’école, et j’ai écrit le thème WordPress à partir des maquettes du directeur artistique Nicolas Chevailler.",
-    en: "**The redesign of ECM’s site, a business school,** while I was at Digitale Deluxe. I led the project with the school, and wrote the WordPress theme from art director Nicolas Chevailler’s mock-ups.",
+    fr: "**J’ai mené la refonte du site de l’ECM, une école de commerce en alternance,** quand je travaillais chez Digitale Deluxe. J’étais l’interlocuteur de l’école, et j’ai écrit le thème WordPress à partir des maquettes du directeur artistique Nicolas Chevailler.",
+    en: "**I led the redesign of the website of ECM, a work-study business school,** while working at Digitale Deluxe. I was the school’s contact, and I wrote the WordPress theme from art director Nicolas Chevailler’s mock-ups.",
   },
   facts: [
     role("Chef de projet et développeur", "Project lead and developer"),
@@ -358,27 +353,27 @@ export const ecmFrance: CaseStudy = {
       },
     ),
     text(
-      { fr: "L’école", en: "The school" },
+      { fr: "Mener le projet", en: "Leading the project" },
       [
-        "L’ECM forme en alternance, du bac au bac+5, à Dijon, Besançon, Strasbourg et dans d’autres villes. Elle voulait refaire son site de bout en bout.",
-        "C’est le projet sur lequel je suis passé chef de projet : le cadrage, le planning, la recette et la mise en ligne passaient par moi, en plus du code.",
+        "L’ECM forme en alternance, du bac au bac+5, à Dijon, Besançon, Strasbourg et dans d’autres villes. Elle voulait refaire son site en entier.",
+        "C’est avec ce projet que je suis devenu chef de projet. En plus du code, j’ai pris en charge le cadrage, le planning, la recette et la mise en ligne.",
       ],
       [
-        "ECM offers work-study programmes, from first year to master’s level, in Dijon, Besançon, Strasbourg and other cities. It wanted its site redone from top to bottom.",
-        "It’s the project where I became a project lead: scoping, planning, acceptance testing and launch went through me, on top of the code.",
+        "ECM offers work-study programmes, from first year to master’s level, in Dijon, Besançon, Strasbourg and other cities. It wanted its whole site redone.",
+        "This is the project that made me a project lead. On top of the code, I handled scoping, planning, acceptance testing and launch.",
       ],
     ),
     list(
       { fr: "De la maquette au site", en: "From mock-up to site" },
       [
-        "Traduit les maquettes de Nicolas Chevailler en un thème WordPress sur mesure, avec Timber et Twig pour les gabarits, Vite et Tailwind pour le front.",
-        "Écrit le thème d’abord pour le téléphone, puis élargi jusqu’à l’ordinateur.",
-        "Modélisé les contenus de l’école en types de contenu sur mesure.",
+        "Un thème WordPress écrit pour l’école à partir des maquettes, avec Timber et Twig pour les gabarits, Vite et Tailwind CSS pour l’interface.",
+        "Une conception mobile d’abord : chaque page est pensée pour le téléphone, puis élargie jusqu’à l’ordinateur.",
+        "Des types de contenu propres à l’école, plutôt que des pages toutes faites.",
       ],
       [
-        "Turned Nicolas Chevailler’s mock-ups into a custom WordPress theme, with Timber and Twig for the templates, Vite and Tailwind for the front end.",
-        "Wrote the theme for phones first, then widened it up to desktop.",
-        "Modelled the school’s content as custom post types.",
+        "A WordPress theme written for the school from the mock-ups, with Timber and Twig for the templates, Vite and Tailwind CSS for the interface.",
+        "Mobile-first design: every page is made for the phone, then widened up to desktop.",
+        "Content types specific to the school, rather than ready-made pages.",
       ],
     ),
     shot(
@@ -402,8 +397,8 @@ export const ecmFrance: CaseStudy = {
 export const digitaleDeluxe: CaseStudy = {
   slug: "digitale-deluxe",
   lead: {
-    fr: "**Deux ans et demi dans une agence web à Besançon,** où j’allais en train depuis Dijon. J’y suis entré intégrateur, tout juste sorti de formation, et j’en suis reparti chef de projet.",
-    en: "**Two and a half years at a web agency in Besançon,** which I reached by train from Dijon. I joined as a front-end developer, fresh out of training, and left as a project lead.",
+    fr: "**Deux ans et demi dans une agence web à Besançon,** sur plus de quinze plateformes web. J’y suis entré intégrateur après ma formation, et j’en suis reparti chef de projet.",
+    en: "**Two and a half years at a web agency in Besançon,** on more than fifteen web platforms. I joined as a web developer after my training, and left as a project lead.",
   },
   facts: [
     role(
@@ -426,29 +421,27 @@ export const digitaleDeluxe: CaseStudy = {
       },
     ),
     text(
-      { fr: "Le code des autres", en: "Other people’s code" },
+      { fr: "Reprendre l’existant", en: "Taking over existing code" },
       [
-        "En sortant de formation, je savais écrire du PHP et du React. L’agence m’a appris le reste : livrer pour quelqu’un d’autre, à une date, sur la technologie que le client a déjà.",
-        "Souvent, ça voulait dire reprendre un site écrit par quelqu’un d’autre, parfois des années plus tôt, en WordPress, Drupal, Joomla, SPIP ou Laravel. J’y ai appris à lire un code existant, à comprendre pourquoi il est comme il est, et à le faire évoluer sans tout casser.",
+        "Beaucoup de projets commençaient par un site écrit par quelqu’un d’autre, parfois des années plus tôt, en WordPress, Drupal, Joomla, SPIP ou Laravel. Il fallait le comprendre vite, le faire évoluer et livrer à la date prévue, sur la technologie du client.",
       ],
       [
-        "Coming out of training, I could write PHP and React. The agency taught me the rest: delivering for someone else, by a date, on whatever technology the client already has.",
-        "Often that meant taking over a site someone else had written, sometimes years earlier, in WordPress, Drupal, Joomla, SPIP or Laravel. I learned to read existing code, to understand why it is the way it is, and to move it forward without breaking everything.",
+        "Many projects started with a site someone else had written, sometimes years earlier, in WordPress, Drupal, Joomla, SPIP or Laravel. The job was to understand it quickly, move it forward and deliver on time, on the client’s technology.",
       ],
     ),
     list(
       { fr: "Le travail", en: "The work" },
       [
-        "Plus de quinze plateformes en un peu plus de deux ans : refontes complètes, reprises de code existant, maintenance au long cours.",
-        "Des clients très différents : réseaux associatifs nationaux et régionaux, institutions culturelles et universitaires, immobilier.",
-        "Le passage à chef de projet : le cadrage, le planning, la recette et la mise en ligne, face au client, notamment sur l’ECM.",
-        "Le site de l’agence, construit avec l’équipe en Next.js, sur Radix UI pour l’accessibilité au clavier, avec des pages statiques et un référencement technique soigné.",
+        "Des refontes complètes, des reprises de code et de la maintenance au long cours.",
+        "Des clients variés : réseaux associatifs nationaux et régionaux, institutions culturelles et universitaires, immobilier.",
+        "La gestion de projet face au client : cadrage, planning, recette et mise en ligne, notamment pour l’ECM.",
+        "Le site de l’agence, construit en équipe avec Next.js : navigation au clavier, pages statiques et référencement technique.",
       ],
       [
-        "More than fifteen platforms in just over two years: full redesigns, takeovers of existing code, long-term maintenance.",
-        "Very different clients: national and regional association networks, cultural and academic institutions, real estate.",
-        "Becoming a project lead: scoping, planning, acceptance testing and launch, facing the client, notably on ECM.",
-        "The agency’s own site, built with the team in Next.js, on Radix UI for keyboard accessibility, with static pages and careful technical SEO.",
+        "Full redesigns, code takeovers and long-term maintenance.",
+        "A range of clients: national and regional non-profit networks, cultural and academic institutions, real estate.",
+        "Client-facing project management: scoping, planning, acceptance testing and launch, notably for ECM.",
+        "The agency’s own site, built as a team with Next.js: keyboard navigation, static pages and technical SEO.",
       ],
     ),
     tools([

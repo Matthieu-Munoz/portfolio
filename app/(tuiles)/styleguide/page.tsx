@@ -988,9 +988,9 @@ export default function StyleguidePage() {
             </p>
           </Container>
           <Figure
-            value="0"
-            caption="nombre à virgule dans les calculs d’argent. **Tout est compté en centimes entiers.**"
-            source="Source : le dépôt Pocket"
+            value={"5\u00A0s"}
+            caption="maximum pour noter une dépense : c’est l’objectif que je me suis fixé. **Tout ce qui est plus lent est un bug.**"
+            source="Source : la spécification de Pocket"
             edge="ground"
           />
 

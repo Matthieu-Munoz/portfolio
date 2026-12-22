@@ -17,19 +17,19 @@ export interface LegalSection {
 export const legal = {
   title: { fr: "Mentions légales", en: "Legal notice" } satisfies L,
   updated: {
-    fr: "Mise à jour le 21 décembre 2026.",
-    en: "Last updated on 21 December 2026.",
+    fr: "Mise à jour le 22 décembre 2026.",
+    en: "Last updated on 22 December 2026.",
   } satisfies L,
   sections: [
     {
       title: { fr: "Éditeur", en: "Publisher" },
       body: {
         fr: [
-          "Ce site est le portfolio personnel de Matthieu Munoz, développeur à Dijon. Il n’a pas de but commercial.",
+          "Ce site est le portfolio personnel de Matthieu Munoz, développeur à Dijon.",
           "Directeur de la publication : Matthieu Munoz. Contact : {email}.",
         ],
         en: [
-          "This site is the personal portfolio of Matthieu Munoz, a developer in Dijon, France. It has no commercial purpose.",
+          "This site is the personal portfolio of Matthieu Munoz, a developer in Dijon, France.",
           "Publication director: Matthieu Munoz. Contact: {email}.",
         ],
       },

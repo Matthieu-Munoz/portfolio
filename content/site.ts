@@ -28,8 +28,8 @@ export const site = {
       en: "Matthieu Munoz, lead developer in Dijon",
     },
     description: {
-      fr: "Lead développeur à Dijon : boutiques Shopify Plus, applications web et Android en TypeScript, outils pour des associations. Ouvert aux missions en freelance et aux interventions sur l’aphantasie.",
-      en: "Lead developer in Dijon, France: Shopify Plus stores, web and Android apps in TypeScript, tools for associations. Open to freelance work and to talks on aphantasia.",
+      fr: "Lead développeur à Dijon : migration vers Shopify Plus, applications Shopify et outils internes en TypeScript, du cadrage à la mise en production. Ouvert aux missions en freelance.",
+      en: "Lead developer in Dijon, France: Shopify Plus migration, Shopify apps and internal tools in TypeScript, from scoping to production. Open to freelance projects.",
     },
   } satisfies Record<string, L>,
 
@@ -37,27 +37,27 @@ export const site = {
     projects: { fr: "Projets", en: "Projects" },
     journey: { fr: "Parcours", en: "Career" },
     contact: { fr: "Contact", en: "Contact" },
-    cv: { fr: "CV", en: "Résumé" },
+    cv: { fr: "CV", en: "CV" },
   } satisfies Record<string, L>,
 
   hero: {
     lead: {
-      fr: "**Je suis lead développeur à Dijon.** Je construis des boutiques Shopify et les applications qui tournent autour, des outils pour des associations, et parfois une appli juste pour moi, surtout en TypeScript. Avant le web, j’ai passé quatre ans dans un atelier de ferronnerie d’art, à dessiner des pièces et à programmer les machines qui les fabriquaient.",
-      en: "**I’m a lead developer in Dijon, France.** I build Shopify stores and the apps around them, tools for associations, and now and then an app just for me, mostly in TypeScript. Before the web, I spent four years in an art metalwork workshop, drawing parts and programming the machines that made them.",
+      fr: "**Je suis lead développeur à Dijon,** et je mène des projets web du cadrage à la mise en production. J’ai fait passer la boutique iCarsoft France sur Shopify Plus, et j’écris les applications qui la complètent : livraison, compatibilité véhicules, TVA, factures. Avant le web, j’ai passé quatre ans dans un atelier de ferronnerie d’art, à dessiner des pièces et à programmer les machines qui les fabriquaient.",
+      en: "**I’m a lead developer in Dijon, France,** and I take web projects from scoping to production. I moved the iCarsoft France store to Shopify Plus, and I write the apps that complete it: delivery, vehicle compatibility, VAT, invoices. Before the web, I spent four years in an art metalwork workshop, drawing parts and programming the machines that made them.",
     },
     status: {
-      fr: "Chez ALP Distribution depuis avril 2025, et ouvert aux missions en freelance, sur Shopify ou ailleurs. Toujours partant aussi pour venir parler d’aphantasie.",
-      en: "At ALP Distribution since April 2025, and open to freelance work, on Shopify or elsewhere. Always happy to come and talk about aphantasia, too.",
+      fr: "En poste chez ALP Distribution, et ouvert à côté aux missions en freelance : boutique Shopify, application web, outil interne ou site existant à reprendre.",
+      en: "Employed at ALP Distribution, and open to freelance projects alongside: a Shopify store, a web app, an internal tool or an existing site to take over.",
     },
     primary: { fr: "Voir les projets", en: "See the projects" },
-    secondary: { fr: "Lire le CV", en: "Read the résumé" },
+    secondary: { fr: "Lire le CV", en: "Read the CV" },
   } satisfies Record<string, L>,
 
   projects: {
     title: { fr: "Projets", en: "Projects" },
     intro: {
-      fr: "Mon travail chez ALP, deux associations dont je fais partie, une appli écrite pour moi, et mes années d’agence. Chacun montre une facette de ma façon de travailler.",
-      en: "My work at ALP, two associations I belong to, an app I wrote for myself, and my agency years. Each one shows a different side of how I work.",
+      fr: "Une boutique Shopify Plus et ses applications, des outils pour deux associations, une appli de budget, et mes années en agence.",
+      en: "A Shopify Plus store and its apps, tools for two non-profits, a budgeting app, and my agency years.",
     },
     read: { fr: "Lire le projet", en: "Read the project" },
     skyline: {
@@ -69,38 +69,38 @@ export const site = {
   method: {
     title: { fr: "Comment **je travaille**", en: "How **I work**" },
     intro: {
-      fr: "Trois choses qu’on retrouve dans tous mes projets.",
-      en: "Three things you’ll find in all my projects.",
+      fr: "De la première discussion à la mise en production.",
+      en: "From the first conversation to production.",
     },
     items: [
       {
         title: {
           fr: "Comprendre le métier d’abord",
-          en: "Understand the trade first",
+          en: "Understand the business first",
         },
         body: {
-          fr: "Chaque application part d’un vrai besoin : celui du service client, de la logistique, des bénévoles d’un café, ou le mien. Avant d’écrire du code, je prends le temps de comprendre le sujet à fond, que ce soit la TVA entre pays, les règles d’un transporteur ou une fiche d’adhésion. Ensuite je reviens vers ceux qui s’en servent, et on ajuste ensemble.",
-          en: "Every app starts from a real need: customer service’s, logistics’, a café’s volunteers’, or my own. Before writing code, I take the time to understand the subject properly, whether it’s VAT between countries, a carrier’s rules or a membership form. Then I go back to the people who use it, and we adjust together.",
+          fr: "Avant d’écrire du code, je prends le temps de comprendre le sujet : la TVA entre pays, les règles d’un transporteur, une adhésion au comptoir d’un café. Je travaille directement avec les personnes qui se serviront de l’outil, et leurs retours décident de la suite.",
+          en: "Before writing code, I take the time to understand the subject: VAT between countries, a carrier’s rules, signing up a member at a café counter. I work directly with the people who will use the tool, and their feedback decides what comes next.",
         },
       },
       {
         title: {
-          fr: "Le voir pour savoir",
-          en: "Seeing it to know it",
+          fr: "Montrer tôt",
+          en: "Show it early",
         },
         body: {
-          fr: "J’ai l’aphantasie : je n’ai pas d’images mentales. Je ne peux pas imaginer un écran avant qu’il existe, alors je le mets vite sous mes yeux, avec une maquette ou une première version. Dès que je le vois, je sais ce qui ne va pas, et en général comment le corriger.",
-          en: "I have aphantasia: I don’t have mental images. I can’t picture a screen before it exists, so I get one in front of me quickly, a mock-up or a first version. As soon as I see it, I know what’s wrong, and usually how to fix it.",
+          fr: "Une maquette, puis une première version : je mets vite quelque chose de concret sous les yeux de tout le monde, pour corriger tant que c’est simple. C’est aussi ma façon de penser. Je suis aphantasique, sans images mentales : je juge un écran en le voyant, pas en l’imaginant.",
+          en: "A mock-up, then a first version: I quickly put something concrete in front of everyone, so we can fix it while it’s still easy. It’s also how I think. I have aphantasia, meaning no mental images: I judge a screen by seeing it, not by imagining it.",
         },
       },
       {
         title: {
-          fr: "Des agents, et tout relire",
-          en: "Agents, and reading everything",
+          fr: "Des agents de code, tout relu",
+          en: "Coding agents, all reviewed",
         },
         body: {
-          fr: "J’utilise des agents de code tous les jours. J’écris la spécification, je choisis l’architecture et je pose les tests ; ils écrivent une bonne partie du code, et je relis tout. C’est un outil puissant, à condition de savoir où l’on va.",
-          en: "I use coding agents every day. I write the spec, choose the architecture and set the tests; they write a good part of the code, and I read all of it. It’s a powerful tool, as long as you know where you’re going.",
+          fr: "J’utilise des agents de code tous les jours. J’écris la spécification, je choisis l’architecture et je pose les tests ; ils écrivent une bonne partie du code, et je relis tout. Ce qui part en production reste sous ma responsabilité. Pocket, dont le code est public, est construit de cette façon.",
+          en: "I use coding agents every day. I write the spec, choose the architecture and set the tests; they write a good part of the code, and I read all of it. What goes to production is my responsibility. Pocket, whose code is public, is built this way.",
         },
       },
     ],
@@ -109,8 +109,8 @@ export const site = {
   journey: {
     title: { fr: "Parcours", en: "Career" },
     intro: {
-      fr: "J’ai commencé dans l’industrie : un bac STI, un BTS, puis quatre ans au bureau d’études d’un atelier de ferronnerie d’art. En 2021, je me suis installé à Dijon et j’ai changé de métier.",
-      en: "I started out in industry: a technical baccalauréat, a design diploma, then four years in the design office of an art metalwork workshop. In 2021 I moved to Dijon and changed careers.",
+      fr: "Développeur web depuis 2022, lead depuis 2025. Avant ça, une formation en conception industrielle, puis quatre ans au bureau d’études d’un atelier de ferronnerie d’art.",
+      en: "Web developer since 2022, lead since 2025. Before that, training in industrial design, then four years in the design office of an art metalwork workshop.",
     },
     drawing: {
       fr: "Le parcours dessiné à l’échelle, de 2012 à aujourd’hui",
@@ -135,36 +135,29 @@ export const site = {
       {
         term: { fr: "Basé à", en: "Based in" },
         detail: {
-          fr: "Dijon, depuis 2021. Je suis venu pour mon mari, qui est né ici, et je suis resté pour la ville.",
-          en: "Dijon, since 2021. I came for my husband, who was born here, and stayed for the city.",
+          fr: "Dijon, depuis 2021.",
+          en: "Dijon, France, since 2021.",
+        },
+      },
+      {
+        term: { fr: "Au quotidien", en: "Day to day" },
+        detail: {
+          fr: "TypeScript, React, Next.js, Shopify Plus et PostgreSQL.",
+          en: "TypeScript, React, Next.js, Shopify Plus and PostgreSQL.",
         },
       },
       {
         term: { fr: "Langues", en: "Languages" },
         detail: {
-          fr: "Français, et anglais (C1), que j’aime beaucoup pratiquer.",
-          en: "French, and English (C1), which I really enjoy using.",
+          fr: "Français, et anglais (C1), que j’aime pratiquer.",
+          en: "French, and English (C1), which I enjoy using.",
         },
       },
       {
-        term: { fr: "Le soir", en: "Evenings" },
+        term: { fr: "À côté", en: "Outside work" },
         detail: {
-          fr: "Certains soirs derrière le bar du Dé Masqué, le café ludique associatif de Dijon.",
-          en: "Some evenings behind the bar at Le Dé Masqué, Dijon’s volunteer-run board-game café.",
-        },
-      },
-      {
-        term: { fr: "J’aime", en: "I like" },
-        detail: {
-          fr: "Les jeux de société, les chiens, et les gens qui posent des questions.",
-          en: "Board games, dogs, and people who ask questions.",
-        },
-      },
-      {
-        term: { fr: "Mon défaut", en: "My flaw" },
-        detail: {
-          fr: "Je suis très exigeant avec mon propre travail, et il m’arrive de trop le remettre en question.",
-          en: "I’m very demanding with my own work, and I sometimes second-guess it too much.",
+          fr: "Les jeux de société, les chiens, et deux associations où je suis bénévole.",
+          en: "Board games, dogs, and two non-profits where I volunteer.",
         },
       },
     ],
@@ -173,8 +166,8 @@ export const site = {
   contact: {
     title: { fr: "Écrire", en: "Get in touch" },
     lead: {
-      fr: "Une mission en freelance, sur Shopify ou non, un outil pour une association, une intervention sur l’aphantasie, ou simplement une question : écrivez-moi, je réponds à chaque message.",
-      en: "A freelance job, on Shopify or not, a tool for an association, a talk on aphantasia, or just a question: write to me, I answer every message.",
+      fr: "Un projet en freelance, ou simplement une question ? Dites-moi où vous en êtes, ce qui bloque et pour quand. Je réponds à chaque message.",
+      en: "A freelance project, or just a question? Tell me where you stand, what’s blocking you and by when. I answer every message.",
     },
     copy: { fr: "Copier l’adresse", en: "Copy address" },
     copied: { fr: "Adresse copiée.", en: "Address copied." },
@@ -202,8 +195,8 @@ export const site = {
     legal: { fr: "Mentions légales", en: "Legal notice" },
     roofTitle: { fr: "Votre toit", en: "Your roof" },
     roofLabel: {
-      fr: "Chaque projet a un toit tiré de son nom. Tapez le vôtre.",
-      en: "Every project has a roof drawn from its name. Type yours.",
+      fr: "Ici, chaque projet a un toit dessiné à partir de son nom. Tapez votre nom pour voir le vôtre.",
+      en: "Here, every project has a roof drawn from its name. Type your name to see yours.",
     },
     roofSeed: { fr: "Dijon", en: "Dijon" },
   } satisfies Record<string, L>,
